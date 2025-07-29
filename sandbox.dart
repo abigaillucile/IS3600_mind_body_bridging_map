@@ -18,6 +18,8 @@ class MyApp extends StatelessWidget {
 }
 
 class MyCustomPage extends StatelessWidget {
+  const MyCustomPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Container(
