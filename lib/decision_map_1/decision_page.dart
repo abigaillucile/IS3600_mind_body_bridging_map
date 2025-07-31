@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import 'package:attempt1/thought_page.dart';
+import 'package:attempt1/decision_map_1/thought_page_1.dart';
 
 class DecisionPage extends StatefulWidget {
   const DecisionPage({super.key});

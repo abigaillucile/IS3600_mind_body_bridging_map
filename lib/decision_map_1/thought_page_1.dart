@@ -1,13 +1,13 @@
-// lib/thought_page.dart
+// lib/decision_map_1/thought_page_1.dart
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:attempt1/reflection1.dart'; // <--- Updated import to reflection1.dart
+import 'package:attempt1/decision_map_1/reflection_pages/reflection1.dart'; // UPDATED PATH
 
-class ThoughtPage extends StatefulWidget {
+class ThoughtPage extends StatefulWidget { // Renamed class to ThoughtPage to match previous usage
   final String? decisionText;
   final DateTime initialTimestamp;
 
-  const ThoughtPage({
+  ThoughtPage({ // Removed 'const' from the constructor
     super.key,
     this.decisionText,
     required this.initialTimestamp,
@@ -29,10 +29,6 @@ class _ThoughtPageState extends State<ThoughtPage> {
     _thoughtFocusNode.addListener(_handleFocusChange);
 
     // TODO: Future Database Integration - Load existing thoughts for this decision
-    // When you implement a database, this is where you would load previously
-    // saved thoughts associated with the decisionText and initialTimestamp.
-    // Example: _loadThoughtsFromDatabase(widget.decisionText, widget.initialTimestamp);
-    // This would populate the _thoughts list.
   }
 
   void _handleFocusChange() {
@@ -56,9 +52,6 @@ class _ThoughtPageState extends State<ThoughtPage> {
         _isAddingThought = false;
       });
       // TODO: Future Database Integration - Save the new thought to the database
-      // This is where you would save 'newThought' along with 'widget.decisionText'
-      // and 'widget.initialTimestamp' to your Firestore database.
-      // Example: _saveThoughtToDatabase(newThought, widget.decisionText, widget.initialTimestamp);
     } else {
       setState(() {
         _isAddingThought = false;
@@ -97,12 +90,12 @@ class _ThoughtPageState extends State<ThoughtPage> {
             ),
           ),
         ),
-        // leading: IconButton(
-        //   icon: const Icon(Icons.menu, size: 45, color: Colors.white),
-        //   onPressed: () {
-        //     // TODO: Implement drawer functionality
-        //   },
-        // ),
+        leading: IconButton( // Corrected leading widget
+          icon: const Icon(Icons.menu, size: 45, color: Colors.white),
+          onPressed: () {
+            Scaffold.of(context).openDrawer();
+          },
+        ),
         actions: [
           Padding(
             padding: const EdgeInsets.only(top: 0.0, right: 16.0),
@@ -110,7 +103,11 @@ class _ThoughtPageState extends State<ThoughtPage> {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => const Reflection1()), // <--- Navigates to Reflection1Page
+                  MaterialPageRoute(
+                    builder: (context) => Reflection1Page(
+                      initialTimestamp: widget.initialTimestamp,
+                    ),
+                  ),
                 );
               },
               style: ElevatedButton.styleFrom(
@@ -133,11 +130,10 @@ class _ThoughtPageState extends State<ThoughtPage> {
           ),
         ],
       ),
-      
       drawer: Drawer(
         child: Column(children: [DrawerHeader(child: Text('Menu'))],)
       ),
-      body: SingleChildScrollView( // <--- Added SingleChildScrollView for overall page scrollability
+      body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 40.0, vertical: 20.0),
           child: Column(
@@ -214,29 +210,24 @@ class _ThoughtPageState extends State<ThoughtPage> {
                   ),
                 ),
               ),
-              // Spacing after the decision oval, before the first thought/button
-              const SizedBox(height: 10), // <--- Adjusted spacing here
+              const SizedBox(height: 10),
 
-              // Display existing thoughts and the next "Add a thought" button
-              // No Expanded here, as the SingleChildScrollView is wrapping the whole body
               Column(
                 children: _thoughts.map((thought) =>
                     Padding(
-                      padding: const EdgeInsets.only(bottom: 10.0), // <--- Adjusted spacing between thoughts
+                      padding: const EdgeInsets.only(bottom: 10.0),
                       child: _buildSavedThoughtContainer(thought),
                     )
                 ).toList(),
               ),
 
-              // Conditional "Add a thought" button or TextField
-              // Added SizedBox to ensure spacing between last thought and new button/input
-              if (_thoughts.isNotEmpty) const SizedBox(height: 10), // Space if there are existing thoughts
+              if (_thoughts.isNotEmpty) const SizedBox(height: 10),
               if (!_isAddingThought)
                 _buildAddThoughtButton()
               else
                 _buildThoughtInputField(),
 
-              const SizedBox(height: 20), // General space at the bottom
+              const SizedBox(height: 20),
             ],
           ),
         ),
