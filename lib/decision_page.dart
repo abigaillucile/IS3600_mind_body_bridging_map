@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import 'package:attempt1/thought_page.dart'; 
+import 'package:attempt1/thought_page.dart';
 
 class DecisionPage extends StatefulWidget {
   const DecisionPage({super.key});
@@ -14,6 +14,16 @@ class DecisionPage extends StatefulWidget {
 class _DecisionPageState extends State<DecisionPage> {
   final TextEditingController _decisionController = TextEditingController();
 
+  // Store the timestamp when the DecisionPage is first created
+  // This will be passed to subsequent pages to maintain consistency.
+  late DateTime _initialTimestamp;
+
+  @override
+  void initState() {
+    super.initState();
+    _initialTimestamp = DateTime.now(); // Capture the current time
+  }
+
   @override
   void dispose() {
     _decisionController.dispose();
@@ -22,9 +32,9 @@ class _DecisionPageState extends State<DecisionPage> {
 
   @override
   Widget build(BuildContext context) {
-    DateTime now = DateTime.now();
-    String formattedDate = DateFormat('MM/dd/yyyy').format(now);
-    String formattedTime = DateFormat('hh:mm a').format(now);
+    // Use the stored initial timestamp for display
+    String formattedDate = DateFormat('MM/dd/yyyy').format(_initialTimestamp);
+    String formattedTime = DateFormat('hh:mm a').format(_initialTimestamp);
 
     return Scaffold(
       appBar: AppBar(
@@ -34,7 +44,7 @@ class _DecisionPageState extends State<DecisionPage> {
         title: const Padding(
           padding: EdgeInsets.only(top: 30.0),
           child: Text(
-            'Decision',
+            'Decision Map 1', // Changed title as requested
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Colors.white,
@@ -44,29 +54,25 @@ class _DecisionPageState extends State<DecisionPage> {
             ),
           ),
         ),
-        // leading: IconButton(
-        //   icon: const Icon(Icons.menu, size: 45, color: Colors.white),
-        //   onPressed: () {
-        //     // TODO: Implement drawer functionality
-        //   },
-        // ),
         actions: [
           Padding(
             padding: const EdgeInsets.only(top: 0.0, right: 16.0),
             child: ElevatedButton(
               onPressed: () {
-                // Navigate to the ThoughtPage and pass the input text
+                // Navigate to the ThoughtPage and pass both the decision text
+                // and the initial timestamp.
                 Navigator.push(
                   context,
                   MaterialPageRoute(
                     builder: (context) => ThoughtPage(
-                      decisionText: _decisionController.text, // Pass the text
+                      decisionText: _decisionController.text,
+                      initialTimestamp: _initialTimestamp, // Pass the DateTime object
                     ),
                   ),
                 );
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: Color.fromARGB(255, 73, 153, 218),
+                backgroundColor: const Color.fromARGB(255, 73, 153, 218),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -153,7 +159,7 @@ class _DecisionPageState extends State<DecisionPage> {
                     TextField(
                       controller: _decisionController,
                       textAlign: TextAlign.center,
-                      maxLines: null, // Allows multiple lines of input
+                      maxLines: null,
                       decoration: InputDecoration(
                         hintText: 'Write your decision here...',
                         hintStyle: TextStyle(
@@ -162,9 +168,9 @@ class _DecisionPageState extends State<DecisionPage> {
                           fontFamily: 'Karla',
                           fontWeight: FontWeight.w400,
                         ),
-                        border: InputBorder.none, // Removes the default underline
-                        isDense: true, // Reduces vertical space
-                        contentPadding: EdgeInsets.zero, // Removes internal padding
+                        border: InputBorder.none,
+                        isDense: true,
+                        contentPadding: EdgeInsets.zero,
                       ),
                       style: const TextStyle(
                         color: Colors.black,
