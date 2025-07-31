@@ -51,7 +51,7 @@ class _MyHomePageState extends State<MyHomePage> {
               width: 353,
               height: 87,
               child: Text(
-                'Welcome Jessica!',
+                'Welcome!',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.black,
@@ -80,7 +80,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 padding: const EdgeInsets.symmetric(vertical: 15.0),
               ),
               child: const Text(
-                'Continue your Active-Decision Making Workbook here',
+                'Begin an Active-Decision Making Workbook here',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.black,
