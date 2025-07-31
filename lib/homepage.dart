@@ -1,5 +1,7 @@
-// lib/view/pages/homepage.dart
+// lib/homepage.dart (or lib/view/pages/homepage.dart depending on your structure)
 import 'package:flutter/material.dart';
+
+import 'package:attempt1/decision_page.dart'; // Import the DecisionPage
 
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
@@ -32,21 +34,9 @@ class _MyHomePageState extends State<MyHomePage> {
               fontSize: 30,
               fontFamily: 'Karla',
               fontWeight: FontWeight.w700,
-              // shadows: [
-              //   Shadow(
-              //     offset: Offset(1, 1),
-              //     blurRadius: 4,
-              //     color: Color(0xFF000000),
-              //   ),
-              // ],
             ),
           ),
         ),
-        // title: Text('Home', style: TextStyle(color: Colors.white)),
-        // leading: IconButton(
-        //   icon: Icon(Icons.menu, size: 45, color: Colors.white),
-        //   onPressed: () {},
-        // ),
       ),
       drawer: Drawer(
         child: Column(children: [DrawerHeader(child: Text('Menu'))],)
@@ -75,7 +65,11 @@ class _MyHomePageState extends State<MyHomePage> {
             // ------------- continue/start button ---------------
             ElevatedButton(
               onPressed: () {
-                print('Previous Workbooks ElevatedButton tapped!');
+                // Navigate to the DecisionPage when the button is pressed
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const DecisionPage()),
+                );
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFFDDDDDD),
@@ -108,16 +102,14 @@ class _MyHomePageState extends State<MyHomePage> {
                 ),
               ),
               child: const Center(
-                // Add Center to ensure the Text is centered vertically too
                 child: Text(
                   'Previous Workbooks',
                   textAlign: TextAlign.center,
-                  maxLines: null, // Allow it to wrap infinitly
-                  overflow: TextOverflow
-                      .clip, // Text will be clipped if it exceeds maxLines
+                  maxLines: null,
+                  overflow: TextOverflow.clip,
                   style: TextStyle(
                     color: Colors.black,
-                    fontSize: 18, // Your base font size
+                    fontSize: 18,
                     fontFamily: 'Karla',
                     fontWeight: FontWeight.w700,
                   ),
