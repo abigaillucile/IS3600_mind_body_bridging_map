@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:attempt1/decision_map_2/thought_page_2.dart'; // Import the new thought page
 
 // You might navigate back to homepage or a new flow from here
 // import 'package:attempt1/homepage.dart';
 
 class DecisionMap2Page extends StatefulWidget {
   final DateTime initialTimestamp;
+  // It's assumed decisionText is passed from previous pages,
+  // but DecisionMap2Page itself doesn't explicitly receive it in its constructor.
+  // It will need to be retrieved from a shared state or database in a real app.
+  // For now, we'll assume it's accessible or passed implicitly for the next step.
 
   DecisionMap2Page({super.key, required this.initialTimestamp});
 
@@ -14,6 +19,10 @@ class DecisionMap2Page extends StatefulWidget {
 }
 
 class _DecisionMap2PageState extends State<DecisionMap2Page> {
+  // For demonstration, we'll assume the decisionText can be accessed or re-passed.
+  // In a real app, you'd likely fetch it from a database or a shared state management solution.
+  String _decisionText = "Your previous decision goes here (from DB/state)"; // Placeholder
+
   @override
   Widget build(BuildContext context) {
     String formattedDate = DateFormat('MM/dd/yyyy').format(widget.initialTimestamp);
@@ -27,17 +36,17 @@ class _DecisionMap2PageState extends State<DecisionMap2Page> {
         title: const Padding(
           padding: EdgeInsets.only(top: 30.0),
           child: Text(
-            'Decision Map 2',
+            'Decision Map 2 Instruction',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Colors.white,
-              fontSize: 20,
+              fontSize: 25,
               fontFamily: 'Karla',
               fontWeight: FontWeight.w700,
             ),
           ),
         ),
-        leading: IconButton( // <--- Added drawer icon here
+        leading: IconButton(
           icon: const Icon(Icons.menu, size: 45, color: Colors.white),
           onPressed: () {
             Scaffold.of(context).openDrawer();
@@ -78,12 +87,12 @@ class _DecisionMap2PageState extends State<DecisionMap2Page> {
               const SizedBox(height: 20),
               // Instruction Text
               const Text(
-                'Before you continue, open yourself to your senses. Listen to background sounds, experience your body\'s pressure on your seat, feel your feet on the floor, and feel the pen in your hand. Notice your breath. As you do this, gently begin to listening to background sounds and tuning in to your senses. Once you feel settled, transition to the next page and start writing whatever comes to mind about the decision around the oval. Watch the ink go onto the paper, feel the pen in your hand, and listen to any background sounds. Write for a couple of minutes.',
+                'Before you continue, open yourself to your senses. Listen to background sounds, experience your body\'s pressure on your seat, feel your feet on the floor, and notice your fingers as you type. As you do this, gently begin to listening to background sounds and tuning in to your senses. Once you feel settled, transition to the next page and start writing whatever comes to mind about the decision around the oval. Watch the ink go onto the paper, feel the pen in your hand, and listen to any background sounds. Write for a couple of minutes.',
                 style: TextStyle(
                   color: Colors.black,
-                  fontSize: 14,
+                  fontSize: 20,
                   fontFamily: 'Karla',
-                  fontWeight: FontWeight.w400,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(height: 50),
@@ -91,8 +100,18 @@ class _DecisionMap2PageState extends State<DecisionMap2Page> {
               Center(
                 child: ElevatedButton(
                   onPressed: () {
-                    // TODO: Implement navigation to the next Decision Map 2 step
-                    print('Decision Map 2 Next Step button tapped!');
+                    // Navigate to thought_page_2.dart, passing the original decision and timestamp
+                    // TODO: Future Database Integration - Retrieve actual decisionText from DB/state
+                    // For now, using a placeholder or assuming it's available.
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => ThoughtPage2(
+                          decisionText: _decisionText, // This needs to be the actual decision from Map 1
+                          initialTimestamp: widget.initialTimestamp,
+                        ),
+                      ),
+                    );
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color.fromARGB(255, 73, 153, 218),
