@@ -84,7 +84,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.black,
-                  fontSize: 22,
+                  fontSize: 20,
                   fontFamily: 'Karla',
                   fontWeight: FontWeight.w700,
                 ),

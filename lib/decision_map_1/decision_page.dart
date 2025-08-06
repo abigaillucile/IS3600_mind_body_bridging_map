@@ -51,79 +51,79 @@ class _DecisionPageState extends State<DecisionPage> {
             ),
           ),
         ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(top: 0.0, right: 16.0),
-            child: ElevatedButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => ThoughtPage(
-                      decisionText: _decisionController.text,
-                      initialTimestamp: _initialTimestamp,
-                    ),
-                  ),
-                );
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color.fromARGB(255, 73, 153, 218),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
-              ),
-              child: const Row(
-                children: [
-                  Text(
-                    'Next Step',
-                    style: TextStyle(color: Colors.white, fontSize: 16),
-                  ),
-                  Icon(Icons.arrow_forward, color: Colors.white, size: 16),
-                ],
-              ),
-            ),
-          ),
-        ],
+        // actions: [
+        //   Padding(
+        //     padding: const EdgeInsets.only(top: 0.0, right: 16.0),
+        //     child: ElevatedButton(
+        //       onPressed: () {
+        //         Navigator.push(
+        //           context,
+        //           MaterialPageRoute(
+        //             builder: (context) => ThoughtPage(
+        //               decisionText: _decisionController.text,
+        //               initialTimestamp: _initialTimestamp,
+        //             ),
+        //           ),
+        //         );
+        //       },
+        //       style: ElevatedButton.styleFrom(
+        //         backgroundColor: const Color.fromARGB(255, 73, 153, 218),
+        //         shape: RoundedRectangleBorder(
+        //           borderRadius: BorderRadius.circular(10),
+        //         ),
+        //         padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+        //       ),
+        //       child: const Row(
+        //         children: [
+        //           Text(
+        //             'Next Step',
+        //             style: TextStyle(color: Colors.white, fontSize: 16),
+        //           ),
+        //           Icon(Icons.arrow_forward, color: Colors.white, size: 16),
+        //         ],
+        //       ),
+        //     ),
+        //   ),
+        // ],
       ),
       drawer: Drawer(
         child: Column(children: [DrawerHeader(child: Text('Menu'))],)
       ),
       body: SingleChildScrollView( // <--- Added SingleChildScrollView here
         child: Padding(
-          padding: const EdgeInsets.all(40.0),
+          padding: const EdgeInsets.symmetric(horizontal: 40.0, vertical: 20.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Timestamp
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    formattedDate,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontFamily: 'Karla',
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                  Text(
-                    formattedTime,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontFamily: 'Karla',
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                ],
-              ),
+              // Row(
+              //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //   children: [
+              //     Text(
+              //       formattedDate,
+              //       style: const TextStyle(
+              //         fontSize: 16,
+              //         fontFamily: 'Karla',
+              //         fontWeight: FontWeight.w400,
+              //       ),
+              //     ),
+              //     Text(
+              //       formattedTime,
+              //       style: const TextStyle(
+              //         fontSize: 16,
+              //         fontFamily: 'Karla',
+              //         fontWeight: FontWeight.w400,
+              //       ),
+              //     ),
+              //   ],
+              // ),
               const SizedBox(height: 20),
               // Text Instruction
               const Text(
-                'Think of a current decision that you have to make. Write it in the oval below.',
+                'Think of a current decision that you have to make. Type it in the oval below.',
                 style: TextStyle(
                   color: Colors.black,
-                  fontSize: 20,
+                  fontSize: 18,
                   fontFamily: 'Karla',
                   fontWeight: FontWeight.w700,
                 ),
@@ -179,6 +179,45 @@ class _DecisionPageState extends State<DecisionPage> {
                   ),
                 ),
               ),
+              const SizedBox(height: 50),
+              // "Next Step" Button in the body, centered
+              Center(
+                child: ElevatedButton(
+                  onPressed: () {
+                    // Navigate to thought_page_2.dart, passing the original decision and timestamp
+                    // TODO: Future Database Integration - Retrieve actual decisionText from DB/state
+                    // For now, using a placeholder or assuming it's available.
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                    builder: (context) => ThoughtPage(
+                      decisionText: _decisionController.text,
+                      initialTimestamp: _initialTimestamp,
+                    ),
+                  ),
+                    );
+                  },
+                  // next step button 
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color.fromARGB(255, 73, 153, 218),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+                  ),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Next Step',
+                        style: TextStyle(color: Colors.white, fontSize: 16),
+                      ),
+                      Icon(Icons.arrow_forward, color: Colors.white, size: 16),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
             ],
           ),
         ),
