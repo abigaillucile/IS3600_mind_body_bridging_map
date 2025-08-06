@@ -1,31 +1,37 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart'; // Still needed if you use it elsewhere, but not for this page's timestamp
+import 'package:intl/intl.dart';
 import 'package:attempt1/decision_map_1/reflection_pages/reflection2.dart';
 
 class Reflection1Page extends StatefulWidget {
-  // Removed initialTimestamp as it's no longer displayed here
-  // If you need to pass it to the next page, it should still be passed from thought_page.dart
-  // and received here, then passed on. For now, removing display.
-  final DateTime initialTimestamp; // Keep this to pass to next pages
+  final DateTime initialTimestamp;
 
-  Reflection1Page({super.key, required this.initialTimestamp}); // Removed 'const'
+  Reflection1Page({super.key, required this.initialTimestamp});
 
   @override
   State<Reflection1Page> createState() => _Reflection1PageState();
 }
 
 class _Reflection1PageState extends State<Reflection1Page> {
-  final TextEditingController _responseController = TextEditingController();
+  // Use a double for the slider value, initialized to the middle point.
+  double _sliderValue = 3.0;
+  // A map to get the label for each integer value of the slider.
+  final Map<double, String> _sliderLabels = {
+    1.0: 'Cluttered',
+    2.0: 'Mostly Cluttered',
+    3.0: 'Neutral',
+    4.0: 'Mostly Clear',
+    5.0: 'Clear',
+  };
 
   @override
   void dispose() {
-    _responseController.dispose();
+    // There's no controller to dispose of for the slider,
+    // but good practice to keep this here if other controllers are added.
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    // Removed timestamp formatting variables
     String formattedDate = DateFormat('MM/dd/yyyy').format(widget.initialTimestamp);
     String formattedTime = DateFormat('hh:mm a').format(widget.initialTimestamp);
 
@@ -58,12 +64,12 @@ class _Reflection1PageState extends State<Reflection1Page> {
             padding: const EdgeInsets.only(top: 0.0, right: 16.0),
             child: ElevatedButton(
               onPressed: () {
-                // TODO: Future Database Integration - Save response for Q1
+                // TODO: Future Database Integration - Save slider response for Q1
                 Navigator.push(
                   context,
                   MaterialPageRoute(
                     builder: (context) => Reflection2Page(
-                      initialTimestamp: widget.initialTimestamp, // Pass timestamp
+                      initialTimestamp: widget.initialTimestamp,
                     ),
                   ),
                 );
@@ -97,10 +103,9 @@ class _Reflection1PageState extends State<Reflection1Page> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Removed Timestamp Row
-              const SizedBox(height: 20), // Adjusted spacing after removed timestamp
+              const SizedBox(height: 20),
               // Question Number - NOW CENTERED
-              Center( // <--- Added Center widget
+              Center(
                 child: const Text(
                   '1 of 4',
                   style: TextStyle(
@@ -123,8 +128,9 @@ class _Reflection1PageState extends State<Reflection1Page> {
                 ),
               ),
               const SizedBox(height: 30),
-              // Response Text Box
+              // --- START SLIDER REPLACEMENT ---
               Container(
+                // The same container styling as the original text box
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
                 decoration: BoxDecoration(
@@ -132,31 +138,52 @@ class _Reflection1PageState extends State<Reflection1Page> {
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(color: Colors.grey.shade400),
                 ),
-                child: TextField(
-                  controller: _responseController,
-                  textAlign: TextAlign.start,
-                  maxLines: null,
-                  keyboardType: TextInputType.multiline,
-                  decoration: const InputDecoration(
-                    hintText: 'Write your response here...',
-                    hintStyle: TextStyle(
-                      color: Colors.grey,
-                      fontSize: 18,
-                      fontFamily: 'Karla',
-                      fontWeight: FontWeight.w400,
+                child: Column(
+                  children: [
+                    // A Text widget to show the current selected label
+                    Text(
+                      _sliderLabels[_sliderValue]!,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontFamily: 'Karla',
+                        fontWeight: FontWeight.w400,
+                      ),
                     ),
-                    border: InputBorder.none,
-                    isDense: true,
-                    contentPadding: EdgeInsets.zero,
-                  ),
-                  style: const TextStyle(
-                    color: Colors.black,
-                    fontSize: 18,
-                    fontFamily: 'Karla',
-                    fontWeight: FontWeight.w400,
-                  ),
+                    const SizedBox(height: 15),
+                    Slider(
+                      value: _sliderValue,
+                      min: 1.0,
+                      max: 5.0,
+                      // The 'divisions' property makes the slider "snap"
+                      // to discrete integer values. 5 points means 4 divisions.
+                      divisions: 4,
+                      // The 'label' property shows a tooltip when dragging.
+                      onChanged: (double newValue) {
+                        setState(() {
+                          _sliderValue = newValue;
+                        });
+                      },
+                      activeColor: const Color(0xFF4682B4),
+                      inactiveColor: Colors.grey.shade300,
+                    ),
+                    // Row to show "Cluttered" and "Clear" labels at the ends
+                    const Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Cluttered',
+                          style: TextStyle(fontSize: 14, color: Colors.black54),
+                        ),
+                        Text(
+                          'Clear',
+                          style: TextStyle(fontSize: 14, color: Colors.black54),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
+              // --- END SLIDER REPLACEMENT ---
               const SizedBox(height: 20),
             ],
           ),
