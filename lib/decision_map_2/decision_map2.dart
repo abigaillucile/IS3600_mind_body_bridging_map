@@ -12,7 +12,7 @@ class DecisionMap2Page extends StatefulWidget {
   // It will need to be retrieved from a shared state or database in a real app.
   // For now, we'll assume it's accessible or passed implicitly for the next step.
 
-  DecisionMap2Page({super.key, required this.initialTimestamp});
+  const DecisionMap2Page({super.key, required this.initialTimestamp});
 
   @override
   State<DecisionMap2Page> createState() => _DecisionMap2PageState();
@@ -21,7 +21,7 @@ class DecisionMap2Page extends StatefulWidget {
 class _DecisionMap2PageState extends State<DecisionMap2Page> {
   // For demonstration, we'll assume the decisionText can be accessed or re-passed.
   // In a real app, you'd likely fetch it from a database or a shared state management solution.
-  String _decisionText = "Your previous decision goes here (from DB/state)"; // Placeholder
+  final String _decisionText = "Your previous decision goes here (from DB/state)"; // Placeholder
 
   @override
   Widget build(BuildContext context) {

@@ -6,7 +6,7 @@ class ThoughtPage2 extends StatefulWidget { // Renamed class to ThoughtPage2
   final String? decisionText;
   final DateTime initialTimestamp;
 
-  ThoughtPage2({ // Removed 'const' from the constructor
+  const ThoughtPage2({ // Removed 'const' from the constructor
     super.key,
     this.decisionText,
     required this.initialTimestamp,

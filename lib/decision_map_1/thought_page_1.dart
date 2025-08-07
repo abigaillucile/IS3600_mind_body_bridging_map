@@ -7,7 +7,7 @@ class ThoughtPage extends StatefulWidget {
   final String? decisionText;
   final DateTime initialTimestamp;
 
-  ThoughtPage({
+  const ThoughtPage({
     super.key,
     this.decisionText,
     required this.initialTimestamp,

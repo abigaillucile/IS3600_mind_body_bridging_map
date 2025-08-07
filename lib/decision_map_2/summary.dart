@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 class SummaryPage extends StatelessWidget {
   final DateTime initialTimestamp;
 
-  SummaryPage({super.key, required this.initialTimestamp}); // Removed 'const'
+  const SummaryPage({super.key, required this.initialTimestamp}); // Removed 'const'
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +50,7 @@ class SummaryPage extends StatelessWidget {
                 style: TextStyle(fontSize: 18, fontStyle: FontStyle.italic),
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 50),
               ElevatedButton(
                 onPressed: () {
                   // Navigate back to the home page or start a new workbook

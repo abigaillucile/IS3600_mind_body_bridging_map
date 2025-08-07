@@ -5,18 +5,28 @@ import 'package:attempt1/decision_map_1/reflection_pages/reflection3.dart';
 class Reflection2Page extends StatefulWidget {
   final DateTime initialTimestamp;
 
-  Reflection2Page({super.key, required this.initialTimestamp});
+  const Reflection2Page({super.key, required this.initialTimestamp});
 
   @override
   State<Reflection2Page> createState() => _Reflection2PageState();
 }
 
 class _Reflection2PageState extends State<Reflection2Page> {
-  final TextEditingController _responseController = TextEditingController();
+  // Use a double for the slider value, initialized to the middle point.
+  double _sliderValue = 3.0;
+  // A map to get the label for each integer value of the slider.
+  final Map<double, String> _sliderLabels = {
+    1.0: 'Tense',
+    2.0: 'Mostly Tense',
+    3.0: 'Neutral',
+    4.0: 'Mostly Relaxed',
+    5.0: 'Relaxed',
+  };
 
   @override
   void dispose() {
-    _responseController.dispose();
+    // There's no controller to dispose of for the slider,
+    // but good practice to keep this here if other controllers are added.
     super.dispose();
   }
 
@@ -43,53 +53,13 @@ class _Reflection2PageState extends State<Reflection2Page> {
             ),
           ),
         ),
-        leading: IconButton(
-          icon: const Icon(Icons.menu, size: 45, color: Colors.white),
-          onPressed: () {
-            Scaffold.of(context).openDrawer();
-          },
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(top: 0.0, right: 16.0),
-            child: ElevatedButton(
-              onPressed: () {
-                // TODO: Future Database Integration - Save response for Q2
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => Reflection3Page(
-                      initialTimestamp: widget.initialTimestamp,
-                    ),
-                  ),
-                );
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color.fromARGB(255, 73, 153, 218),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
-              ),
-              child: const Row(
-                children: [
-                  Text(
-                    'Next Question',
-                    style: TextStyle(color: Colors.white, fontSize: 16),
-                  ),
-                  Icon(Icons.arrow_forward, color: Colors.white, size: 16),
-                ],
-              ),
-            ),
-          ),
-        ],
       ),
       drawer: Drawer(
         child: Column(children: [DrawerHeader(child: Text('Menu'))],)
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 40.0, vertical: 20.0),
+          padding: const EdgeInsets.symmetric(horizontal: 50.0, vertical: 20.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -101,7 +71,7 @@ class _Reflection2PageState extends State<Reflection2Page> {
                   '2 of 4',
                   style: TextStyle(
                     color: Colors.black,
-                    fontSize: 20,
+                    fontSize: 18,
                     fontFamily: 'Karla',
                     fontWeight: FontWeight.w700,
                   ),
@@ -119,8 +89,9 @@ class _Reflection2PageState extends State<Reflection2Page> {
                 ),
               ),
               const SizedBox(height: 30),
-              // Response Text Box
+              // --- START SLIDER REPLACEMENT ---
               Container(
+                // The same container styling as the original text box
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
                 decoration: BoxDecoration(
@@ -128,28 +99,86 @@ class _Reflection2PageState extends State<Reflection2Page> {
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(color: Colors.grey.shade400),
                 ),
-                child: TextField(
-                  controller: _responseController,
-                  textAlign: TextAlign.start,
-                  maxLines: null,
-                  keyboardType: TextInputType.multiline,
-                  decoration: const InputDecoration(
-                    hintText: 'Write your response here...',
-                    hintStyle: TextStyle(
-                      color: Colors.grey,
-                      fontSize: 18,
-                      fontFamily: 'Karla',
-                      fontWeight: FontWeight.w400,
+                child: Column(
+                  children: [
+                    // A Text widget to show the current selected label
+                    Text(
+                      _sliderLabels[_sliderValue]!,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontFamily: 'Karla',
+                        fontWeight: FontWeight.w400,
+                      ),
                     ),
-                    border: InputBorder.none,
-                    isDense: true,
-                    contentPadding: EdgeInsets.zero,
+                    const SizedBox(height: 15),
+                    Slider(
+                      value: _sliderValue,
+                      min: 1.0,
+                      max: 5.0,
+                      // The 'divisions' property makes the slider "snap"
+                      // to discrete integer values. 5 points means 4 divisions.
+                      divisions: 4,
+                      // The 'label' property shows a tooltip when dragging.
+                      onChanged: (double newValue) {
+                        setState(() {
+                          _sliderValue = newValue;
+                        });
+                      },
+                      activeColor: const Color(0xFF4682B4),
+                      inactiveColor: Colors.grey.shade300,
+                    ),
+                    // Row to show "Cluttered" and "Clear" labels at the ends
+                    const Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Tense',
+                          style: TextStyle(fontSize: 14, color: Colors.black54),
+                        ),
+                        Text(
+                          'Relaxed',
+                          style: TextStyle(fontSize: 14, color: Colors.black54),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              // --- END SLIDER REPLACEMENT ---
+              const SizedBox(height: 40),
+              Center(
+                child: ElevatedButton(
+                  onPressed: () {
+                    // Navigate to thought_page_2.dart, passing the original decision and timestamp
+                    // TODO: Future Database Integration - Retrieve actual decisionText from DB/state
+                    // For now, using a placeholder or assuming it's available.
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                    builder: (context) => Reflection3Page(
+                      // decisionText: _decisionController.text,
+                      initialTimestamp: widget.initialTimestamp,
+                    ),
                   ),
-                  style: const TextStyle(
-                    color: Colors.black,
-                    fontSize: 18,
-                    fontFamily: 'Karla',
-                    fontWeight: FontWeight.w400,
+                    );
+                  },
+                  // next question button 
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color.fromARGB(255, 73, 153, 218),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+                  ),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Next Question',
+                        style: TextStyle(color: Colors.white, fontSize: 16),
+                      ),
+                      Icon(Icons.arrow_forward, color: Colors.white, size: 16),
+                    ],
                   ),
                 ),
               ),

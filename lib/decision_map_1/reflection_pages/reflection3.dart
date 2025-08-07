@@ -5,7 +5,7 @@ import 'package:attempt1/decision_map_1/reflection_pages/reflection4.dart';
 class Reflection3Page extends StatefulWidget {
   final DateTime initialTimestamp;
 
-  Reflection3Page({super.key, required this.initialTimestamp});
+  const Reflection3Page({super.key, required this.initialTimestamp});
 
   @override
   State<Reflection3Page> createState() => _Reflection3PageState();
@@ -43,53 +43,13 @@ class _Reflection3PageState extends State<Reflection3Page> {
             ),
           ),
         ),
-        leading: IconButton(
-          icon: const Icon(Icons.menu, size: 45, color: Colors.white),
-          onPressed: () {
-            Scaffold.of(context).openDrawer();
-          },
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(top: 0.0, right: 16.0),
-            child: ElevatedButton(
-              onPressed: () {
-                // TODO: Future Database Integration - Save response for Q3
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => Reflection4Page(
-                      initialTimestamp: widget.initialTimestamp,
-                    ),
-                  ),
-                );
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color.fromARGB(255, 73, 153, 218),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
-              ),
-              child: const Row(
-                children: [
-                  Text(
-                    'Next Question',
-                    style: TextStyle(color: Colors.white, fontSize: 16),
-                  ),
-                  Icon(Icons.arrow_forward, color: Colors.white, size: 16),
-                ],
-              ),
-            ),
-          ),
-        ],
       ),
       drawer: Drawer(
         child: Column(children: [DrawerHeader(child: Text('Menu'))],)
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 40.0, vertical: 20.0),
+          padding: const EdgeInsets.symmetric(horizontal: 50.0, vertical: 20.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -113,7 +73,7 @@ class _Reflection3PageState extends State<Reflection3Page> {
                 'List how and where your body is tense?',
                 style: TextStyle(
                   color: Colors.black,
-                  fontSize: 20,
+                  fontSize: 18,
                   fontFamily: 'Karla',
                   fontWeight: FontWeight.w700,
                 ),
@@ -137,7 +97,7 @@ class _Reflection3PageState extends State<Reflection3Page> {
                     hintText: 'Write your response here...',
                     hintStyle: TextStyle(
                       color: Colors.grey,
-                      fontSize: 18,
+                      fontSize: 15,
                       fontFamily: 'Karla',
                       fontWeight: FontWeight.w400,
                     ),
@@ -150,6 +110,43 @@ class _Reflection3PageState extends State<Reflection3Page> {
                     fontSize: 18,
                     fontFamily: 'Karla',
                     fontWeight: FontWeight.w400,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 40),
+              Center(
+                child: ElevatedButton(
+                  onPressed: () {
+                    // Navigate to thought_page_2.dart, passing the original decision and timestamp
+                    // TODO: Future Database Integration - Retrieve actual decisionText from DB/state
+                    // For now, using a placeholder or assuming it's available.
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                    builder: (context) => Reflection4Page(
+                      // decisionText: _decisionController.text,
+                      initialTimestamp: widget.initialTimestamp,
+                    ),
+                  ),
+                    );
+                  },
+                  // next step button 
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color.fromARGB(255, 73, 153, 218),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+                  ),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Next Question',
+                        style: TextStyle(color: Colors.white, fontSize: 16),
+                      ),
+                      Icon(Icons.arrow_forward, color: Colors.white, size: 16),
+                    ],
                   ),
                 ),
               ),
