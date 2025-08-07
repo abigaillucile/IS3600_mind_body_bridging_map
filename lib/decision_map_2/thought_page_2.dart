@@ -92,88 +92,27 @@ class _ThoughtPage2State extends State<ThoughtPage2> { // Renamed State class
               color: Colors.white,
               fontSize: 25,
               fontFamily: 'Karla',
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w400,
             ),
           ),
         ),
-        leading: IconButton(
-          icon: const Icon(Icons.menu, size: 45, color: Colors.white),
-          onPressed: () {
-            Scaffold.of(context).openDrawer();
-          },
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(top: 0.0, right: 16.0),
-            child: ElevatedButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => Reflection5Page( // Navigates to Reflection5Page
-                      initialTimestamp: widget.initialTimestamp,
-                    ),
-                  ),
-                );
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color.fromARGB(255, 73, 153, 218),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
-              ),
-              child: const Row(
-                children: [
-                  Text(
-                    'Reflection',
-                    style: TextStyle(color: Colors.white, fontSize: 16),
-                  ),
-                  Icon(Icons.arrow_forward, color: Colors.white, size: 16),
-                ],
-              ),
-            ),
-          ),
-        ],
       ),
       drawer: Drawer(
         child: Column(children: [DrawerHeader(child: Text('Menu'))],)
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 40.0, vertical: 20.0),
+          padding: const EdgeInsets.symmetric(horizontal: 50.0, vertical: 20.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Timestamp
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    formattedDate,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontFamily: 'Karla',
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                  Text(
-                    formattedTime,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontFamily: 'Karla',
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                ],
-              ),
               const SizedBox(height: 20),
               // Text Instruction
               const Text(
                 'Next, take a couple of minutes to jot down whatever thoughts that come to mind about the decision around the oval. Be as specific as you can. Work quickly, without self-editing or any judgment.',
                 style: TextStyle(
                   color: Colors.black,
-                  fontSize: 20,
+                  fontSize: 18,
                   fontFamily: 'Karla',
                   fontWeight: FontWeight.w700,
                 ),
@@ -233,7 +172,40 @@ class _ThoughtPage2State extends State<ThoughtPage2> { // Renamed State class
               else
                 _buildThoughtInputField(),
 
-              const SizedBox(height: 20),
+              const SizedBox(height: 30),
+              // The reflection button is now part of the scrollable content
+                Center(
+                  child: ElevatedButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => Reflection5Page(
+                            initialTimestamp: widget.initialTimestamp,
+                          ),
+                        ),
+                      );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color.fromARGB(255, 73, 153, 218),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+                    ),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'Reflection',
+                          style: TextStyle(color: Colors.white, fontSize: 16),
+                        ),
+                        Icon(Icons.arrow_forward, color: Colors.white, size: 16),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 20),
             ],
           ),
         ),

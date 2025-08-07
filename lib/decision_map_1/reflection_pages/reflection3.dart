@@ -39,7 +39,7 @@ class _Reflection3PageState extends State<Reflection3Page> {
               color: Colors.white,
               fontSize: 25,
               fontFamily: 'Karla',
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w400,
             ),
           ),
         ),

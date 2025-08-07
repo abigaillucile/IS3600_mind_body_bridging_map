@@ -33,7 +33,7 @@ class _MyHomePageState extends State<MyHomePage> {
               color: Colors.white,
               fontSize: 30,
               fontFamily: 'Karla',
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w400,
             ),
           ),
         ),

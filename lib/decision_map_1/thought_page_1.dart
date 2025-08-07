@@ -91,7 +91,7 @@ class _ThoughtPageState extends State<ThoughtPage> {
               color: Colors.white,
               fontSize: 25,
               fontFamily: 'Karla',
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w400,
             ),
           ),
         ),
@@ -99,14 +99,13 @@ class _ThoughtPageState extends State<ThoughtPage> {
       drawer: Drawer(
         child: Column(children: [DrawerHeader(child: Text('Menu'))]),
       ),
-      // The entire body content is now wrapped in a SingleChildScrollView.
       body: GestureDetector(
         onTap: () {
           FocusScope.of(context).unfocus();
         },
         child: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 40.0, vertical: 20.0),
+            padding: const EdgeInsets.symmetric(horizontal: 50.0, vertical: 20.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -176,7 +175,7 @@ class _ThoughtPageState extends State<ThoughtPage> {
                   _buildAddThoughtButton()
                 else
                   _buildThoughtInputField(),
-                const SizedBox(height: 20),
+                const SizedBox(height: 30),
                 // The reflection button is now part of the scrollable content
                 Center(
                   child: ElevatedButton(

@@ -7,21 +7,21 @@ import 'package:attempt1/decision_map_2/thought_page_2.dart'; // Import the new 
 
 class DecisionMap2Page extends StatefulWidget {
   final DateTime initialTimestamp;
-  // It's assumed decisionText is passed from previous pages,
-  // but DecisionMap2Page itself doesn't explicitly receive it in its constructor.
-  // It will need to be retrieved from a shared state or database in a real app.
-  // For now, we'll assume it's accessible or passed implicitly for the next step.
+  final String? decisionText; // New parameter to receive the decision text
 
-  const DecisionMap2Page({super.key, required this.initialTimestamp});
+  const DecisionMap2Page({
+    super.key,
+    required this.initialTimestamp,
+    this.decisionText, // Now it can receive the decision text
+  });
 
   @override
   State<DecisionMap2Page> createState() => _DecisionMap2PageState();
 }
 
 class _DecisionMap2PageState extends State<DecisionMap2Page> {
-  // For demonstration, we'll assume the decisionText can be accessed or re-passed.
-  // In a real app, you'd likely fetch it from a database or a shared state management solution.
-  final String _decisionText = "Your previous decision goes here (from DB/state)"; // Placeholder
+  // Now _decisionText is retrieved from the widget's properties, not a placeholder
+  String get _decisionText => widget.decisionText ?? "No decision entered";
 
   @override
   Widget build(BuildContext context) {
@@ -36,21 +36,15 @@ class _DecisionMap2PageState extends State<DecisionMap2Page> {
         title: const Padding(
           padding: EdgeInsets.only(top: 30.0),
           child: Text(
-            'Decision Map 2 Instruction',
+            'Decision Map 2',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Colors.white,
               fontSize: 25,
               fontFamily: 'Karla',
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w400,
             ),
           ),
-        ),
-        leading: IconButton(
-          icon: const Icon(Icons.menu, size: 45, color: Colors.white),
-          onPressed: () {
-            Scaffold.of(context).openDrawer();
-          },
         ),
       ),
       drawer: Drawer(
@@ -58,7 +52,7 @@ class _DecisionMap2PageState extends State<DecisionMap2Page> {
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 40.0, vertical: 20.0),
+          padding: const EdgeInsets.symmetric(horizontal: 50.0, vertical: 20.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -90,9 +84,9 @@ class _DecisionMap2PageState extends State<DecisionMap2Page> {
                 'Before you continue, open yourself to your senses. Listen to background sounds, experience your body\'s pressure on your seat, feel your feet on the floor, and notice your fingers as you type. As you do this, gently begin to listening to background sounds and tuning in to your senses. Once you feel settled, transition to the next page and start writing whatever comes to mind about the decision around the oval. Watch the ink go onto the paper, feel the pen in your hand, and listen to any background sounds. Write for a couple of minutes.',
                 style: TextStyle(
                   color: Colors.black,
-                  fontSize: 20,
+                  fontSize: 18,
                   fontFamily: 'Karla',
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w400,
                 ),
               ),
               const SizedBox(height: 50),

@@ -49,7 +49,7 @@ class _Reflection1PageState extends State<Reflection1Page> {
               color: Colors.white,
               fontSize: 25,
               fontFamily: 'Karla',
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w400,
             ),
           ),
         ),
