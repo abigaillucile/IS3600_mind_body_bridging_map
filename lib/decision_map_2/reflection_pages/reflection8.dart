@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:attempt1/decision_map_2/summary.dart'; // Placeholder for the final page
+import 'package:attempt1/decision_map_2/summary.dart';
+import 'package:attempt1/models/decision_session.dart';
 
 class Reflection8Page extends StatefulWidget {
   final DateTime initialTimestamp;
@@ -22,8 +23,12 @@ class _Reflection8PageState extends State<Reflection8Page> {
 
   @override
   Widget build(BuildContext context) {
-    String formattedDate = DateFormat('MM/dd/yyyy').format(widget.initialTimestamp);
-    String formattedTime = DateFormat('hh:mm a').format(widget.initialTimestamp);
+    String formattedDate = DateFormat(
+      'MM/dd/yyyy',
+    ).format(widget.initialTimestamp);
+    String formattedTime = DateFormat(
+      'hh:mm a',
+    ).format(widget.initialTimestamp);
 
     return Scaffold(
       appBar: AppBar(
@@ -45,7 +50,7 @@ class _Reflection8PageState extends State<Reflection8Page> {
         ),
       ),
       drawer: Drawer(
-        child: Column(children: [DrawerHeader(child: Text('Menu'))],)
+        child: Column(children: [DrawerHeader(child: Text('Menu'))]),
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -78,7 +83,10 @@ class _Reflection8PageState extends State<Reflection8Page> {
               const SizedBox(height: 30),
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
+                padding: const EdgeInsets.symmetric(
+                  vertical: 20.0,
+                  horizontal: 20.0,
+                ),
                 decoration: BoxDecoration(
                   color: const Color(0xFFDDDDDD),
                   borderRadius: BorderRadius.circular(10),
@@ -113,26 +121,26 @@ class _Reflection8PageState extends State<Reflection8Page> {
               Center(
                 child: ElevatedButton(
                   onPressed: () {
-                    // Navigate to thought_page_2.dart, passing the original decision and timestamp
-                    // TODO: Future Database Integration - Retrieve actual decisionText from DB/state
-                    // For now, using a placeholder or assuming it's available.
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                    builder: (context) => SummaryPage(
-                      // decisionText: _decisionController.text,
-                      initialTimestamp: widget.initialTimestamp,
-                    ),
-                  ),
+                        builder: (context) => SummaryPage(
+                          initialTimestamp: widget.initialTimestamp,
+                        ),
+                      ),
                     );
                   },
-                  // next step button 
+
+                  // next step button
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color.fromARGB(255, 73, 153, 218),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 15,
+                      vertical: 8,
+                    ),
                   ),
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:attempt1/decision_map_1/reflection_pages/reflection4.dart';
+import 'package:attempt1/models/decision_session.dart';
 
 class Reflection3Page extends StatefulWidget {
   final DateTime initialTimestamp;
@@ -22,8 +23,12 @@ class _Reflection3PageState extends State<Reflection3Page> {
 
   @override
   Widget build(BuildContext context) {
-    String formattedDate = DateFormat('MM/dd/yyyy').format(widget.initialTimestamp);
-    String formattedTime = DateFormat('hh:mm a').format(widget.initialTimestamp);
+    String formattedDate = DateFormat(
+      'MM/dd/yyyy',
+    ).format(widget.initialTimestamp);
+    String formattedTime = DateFormat(
+      'hh:mm a',
+    ).format(widget.initialTimestamp);
 
     return Scaffold(
       appBar: AppBar(
@@ -45,7 +50,7 @@ class _Reflection3PageState extends State<Reflection3Page> {
         ),
       ),
       drawer: Drawer(
-        child: Column(children: [DrawerHeader(child: Text('Menu'))],)
+        child: Column(children: [DrawerHeader(child: Text('Menu'))]),
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -54,9 +59,12 @@ class _Reflection3PageState extends State<Reflection3Page> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Removed Timestamp Row
-              const SizedBox(height: 20), // Adjusted spacing after removed timestamp
+              const SizedBox(
+                height: 20,
+              ), // Adjusted spacing after removed timestamp
               // Question Number - NOW CENTERED
-              Center( // <--- Added Center widget
+              Center(
+                // <--- Added Center widget
                 child: const Text(
                   '3 of 4',
                   style: TextStyle(
@@ -82,7 +90,10 @@ class _Reflection3PageState extends State<Reflection3Page> {
               // Response Text Box
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
+                padding: const EdgeInsets.symmetric(
+                  vertical: 20.0,
+                  horizontal: 20.0,
+                ),
                 decoration: BoxDecoration(
                   color: const Color(0xFFDDDDDD),
                   borderRadius: BorderRadius.circular(10),
@@ -117,26 +128,28 @@ class _Reflection3PageState extends State<Reflection3Page> {
               Center(
                 child: ElevatedButton(
                   onPressed: () {
-                    // Navigate to thought_page_2.dart, passing the original decision and timestamp
-                    // TODO: Future Database Integration - Retrieve actual decisionText from DB/state
-                    // For now, using a placeholder or assuming it's available.
+                    DecisionSession.instance.reflections['reflection3'] =
+                        _responseController.text.trim();
+
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                    builder: (context) => Reflection4Page(
-                      // decisionText: _decisionController.text,
-                      initialTimestamp: widget.initialTimestamp,
-                    ),
-                  ),
+                        builder: (context) => Reflection4Page(
+                          initialTimestamp: widget.initialTimestamp,
+                        ),
+                      ),
                     );
                   },
-                  // next step button 
+                  // next step button
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color.fromARGB(255, 73, 153, 218),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 15,
+                      vertical: 8,
+                    ),
                   ),
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,

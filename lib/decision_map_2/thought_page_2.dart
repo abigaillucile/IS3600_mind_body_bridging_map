@@ -1,22 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:attempt1/decision_map_2/reflection_pages/reflection5.dart'; // Import the new reflection page
+import 'package:attempt1/models/decision_session.dart';
+import 'package:attempt1/decision_map_2/reflection_pages/reflection5.dart';
 
-class ThoughtPage2 extends StatefulWidget { // Renamed class to ThoughtPage2
+class ThoughtPage2 extends StatefulWidget {
   final String? decisionText;
   final DateTime initialTimestamp;
 
-  const ThoughtPage2({ // Removed 'const' from the constructor
+  const ThoughtPage2({
     super.key,
     this.decisionText,
     required this.initialTimestamp,
   });
 
   @override
-  State<ThoughtPage2> createState() => _ThoughtPage2State(); // Renamed State class
+  State<ThoughtPage2> createState() => _ThoughtPage2State();
 }
 
-class _ThoughtPage2State extends State<ThoughtPage2> { // Renamed State class
+class _ThoughtPage2State extends State<ThoughtPage2> {
   final List<String> _thoughts = [];
   final TextEditingController _thoughtController = TextEditingController();
   bool _isAddingThought = false;
@@ -26,11 +27,6 @@ class _ThoughtPage2State extends State<ThoughtPage2> { // Renamed State class
   void initState() {
     super.initState();
     _thoughtFocusNode.addListener(_handleFocusChange);
-
-    // TODO: Future Database Integration - Load existing thoughts for THIS Decision Map (Map 2)
-    // This is where you would load previously saved thoughts specifically for Decision Map 2.
-    // Ensure these are stored under a different field/collection than Map 1 thoughts.
-    // Example: _loadThoughtsForMap2FromDatabase(widget.decisionText, widget.initialTimestamp);
   }
 
   void _handleFocusChange() {
@@ -48,16 +44,13 @@ class _ThoughtPage2State extends State<ThoughtPage2> { // Renamed State class
   void _addThought() {
     final String newThought = _thoughtController.text.trim();
     if (newThought.isNotEmpty) {
+      DecisionSession.instance.thoughts2.add(newThought); // ✅ Save to singleton
+
       setState(() {
         _thoughts.add(newThought);
         _thoughtController.clear();
         _isAddingThought = false;
       });
-      // TODO: Future Database Integration - Save the new thought to the database for THIS Decision Map (Map 2)
-      // This is where you would save 'newThought' along with 'widget.decisionText'
-      // and 'widget.initialTimestamp' to your Firestore database, ensuring it's
-      // categorized under Decision Map 2's data.
-      // Example: _saveThoughtForMap2ToDatabase(newThought, widget.decisionText, widget.initialTimestamp);
     } else {
       setState(() {
         _isAddingThought = false;
@@ -86,7 +79,7 @@ class _ThoughtPage2State extends State<ThoughtPage2> { // Renamed State class
         title: const Padding(
           padding: EdgeInsets.only(top: 30.0),
           child: Text(
-            'Decision Map 2', // Changed app bar title for Map 2
+            'Decision Map 2',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Colors.white,
@@ -98,7 +91,7 @@ class _ThoughtPage2State extends State<ThoughtPage2> { // Renamed State class
         ),
       ),
       drawer: Drawer(
-        child: Column(children: [DrawerHeader(child: Text('Menu'))],)
+        child: Column(children: [DrawerHeader(child: Text('Menu'))]),
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -107,7 +100,6 @@ class _ThoughtPage2State extends State<ThoughtPage2> { // Renamed State class
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 20),
-              // Text Instruction
               const Text(
                 'Next, take a couple of minutes to jot down whatever thoughts that come to mind about the decision around the oval. Be as specific as you can. Work quickly, without self-editing or any judgment.',
                 style: TextStyle(
@@ -118,7 +110,6 @@ class _ThoughtPage2State extends State<ThoughtPage2> { // Renamed State class
                 ),
               ),
               const SizedBox(height: 30),
-              // Oval Decision Display (uneditable)
               Center(
                 child: Container(
                   width: double.infinity,
@@ -142,7 +133,7 @@ class _ThoughtPage2State extends State<ThoughtPage2> { // Renamed State class
                       ),
                       const SizedBox(height: 10),
                       Text(
-                        widget.decisionText ?? 'No decision entered.', // Display passed decision
+                        widget.decisionText ?? 'No decision entered.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: Colors.grey.shade800,
@@ -156,56 +147,52 @@ class _ThoughtPage2State extends State<ThoughtPage2> { // Renamed State class
                 ),
               ),
               const SizedBox(height: 10),
-
               Column(
-                children: _thoughts.map((thought) =>
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 10.0),
-                      child: _buildSavedThoughtContainer(thought),
-                    )
-                ).toList(),
+                children: _thoughts
+                    .map((thought) => Padding(
+                          padding: const EdgeInsets.only(bottom: 10.0),
+                          child: _buildSavedThoughtContainer(thought),
+                        ))
+                    .toList(),
               ),
-
               if (_thoughts.isNotEmpty) const SizedBox(height: 10),
               if (!_isAddingThought)
                 _buildAddThoughtButton()
               else
                 _buildThoughtInputField(),
-
               const SizedBox(height: 30),
-              // The reflection button is now part of the scrollable content
-                Center(
-                  child: ElevatedButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => Reflection5Page(
-                            initialTimestamp: widget.initialTimestamp,
-                          ),
+              Center(
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => Reflection5Page(
+                          initialTimestamp: widget.initialTimestamp,
                         ),
-                      );
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color.fromARGB(255, 73, 153, 218),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
                       ),
-                      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color.fromARGB(255, 73, 153, 218),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
                     ),
-                    child: const Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          'Reflection',
-                          style: TextStyle(color: Colors.white, fontSize: 16),
-                        ),
-                        Icon(Icons.arrow_forward, color: Colors.white, size: 16),
-                      ],
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+                  ),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Reflection',
+                        style: TextStyle(color: Colors.white, fontSize: 16),
+                      ),
+                      Icon(Icons.arrow_forward, color: Colors.white, size: 16),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 20),
+              ),
+              const SizedBox(height: 20),
             ],
           ),
         ),
@@ -284,9 +271,7 @@ class _ThoughtPage2State extends State<ThoughtPage2> { // Renamed State class
         textAlign: TextAlign.start,
         maxLines: null,
         keyboardType: TextInputType.multiline,
-        onSubmitted: (value) {
-          _addThought();
-        },
+        onSubmitted: (_) => _addThought(),
         decoration: const InputDecoration(
           border: InputBorder.none,
           isDense: true,

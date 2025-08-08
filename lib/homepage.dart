@@ -1,7 +1,6 @@
-// lib/homepage.dart (or lib/view/pages/homepage.dart depending on your structure)
 import 'package:flutter/material.dart';
-
-import 'package:attempt1/decision_map_1/decision_page.dart'; // Import the DecisionPage
+import 'package:attempt1/decision_map_1/decision_page.dart';
+import 'package:attempt1/models/decision_session.dart'; // ✅ Add this
 
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
@@ -12,6 +11,34 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+  Future<void> _showConfirmationDialog(BuildContext context) async {
+    bool? confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text("Start New Workbook?"),
+        content: const Text("This will delete your current progress."),
+        actions: [
+          TextButton(
+            child: const Text("Cancel"),
+            onPressed: () => Navigator.of(context).pop(false),
+          ),
+          TextButton(
+            child: const Text("Start New"),
+            onPressed: () => Navigator.of(context).pop(true),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true) {
+      DecisionSession.instance.reset(); // ✅ Reset session
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => const DecisionPage()),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -20,15 +47,12 @@ class _MyHomePageState extends State<MyHomePage> {
         backgroundColor: const Color(0xFF4682B4),
         centerTitle: true,
         title: const Padding(
-          padding: EdgeInsets.only(
-            top: 25.0,
-          ), // the higher the value the lower the text
+          padding: EdgeInsets.only(top: 25.0),
           child: Text(
             'Home',
             textAlign: TextAlign.center,
-            maxLines: 2, // <--- Limit to 2 lines
-            overflow: TextOverflow
-                .ellipsis, // <--- Add ellipsis if it overflows horizontally
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
             style: TextStyle(
               color: Colors.white,
               fontSize: 30,
@@ -39,14 +63,12 @@ class _MyHomePageState extends State<MyHomePage> {
         ),
       ),
       drawer: Drawer(
-        child: Column(children: [DrawerHeader(child: Text('Menu'))],)
+        child: Column(children: [DrawerHeader(child: Text('Menu'))]),
       ),
       body: Container(
         padding: const EdgeInsets.all(50.0),
         child: Column(
-          //stacks all the boxes
           children: [
-            // --------- Welcome Message -----------
             const SizedBox(
               width: 353,
               height: 87,
@@ -61,16 +83,8 @@ class _MyHomePageState extends State<MyHomePage> {
                 ),
               ),
             ),
-
-            // ------------- continue/start button ---------------
             ElevatedButton(
-              onPressed: () {
-                // Navigate to the DecisionPage when the button is pressed
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const DecisionPage()),
-                );
-              },
+              onPressed: () => _showConfirmationDialog(context), // ✅ Updated
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFFDDDDDD),
                 shape: RoundedRectangleBorder(
@@ -90,8 +104,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 ),
               ),
             ),
-            const SizedBox(height: 40), // Spacer between the wigets
-            //---------------- Previous Workbooks -----------------
+            const SizedBox(height: 40),
             Container(
               width: 356,
               height: 33,
@@ -105,8 +118,6 @@ class _MyHomePageState extends State<MyHomePage> {
                 child: Text(
                   'Previous Workbooks',
                   textAlign: TextAlign.center,
-                  maxLines: null,
-                  overflow: TextOverflow.clip,
                   style: TextStyle(
                     color: Colors.black,
                     fontSize: 18,

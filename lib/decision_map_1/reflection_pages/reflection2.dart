@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:attempt1/decision_map_1/reflection_pages/reflection3.dart';
+import 'package:attempt1/models/decision_session.dart';
 
 class Reflection2Page extends StatefulWidget {
   final DateTime initialTimestamp;
@@ -149,17 +150,16 @@ class _Reflection2PageState extends State<Reflection2Page> {
               Center(
                 child: ElevatedButton(
                   onPressed: () {
-                    // Navigate to thought_page_2.dart, passing the original decision and timestamp
-                    // TODO: Future Database Integration - Retrieve actual decisionText from DB/state
-                    // For now, using a placeholder or assuming it's available.
+                    DecisionSession.instance.reflections['reflection2'] =
+                        _sliderLabels[_sliderValue] ?? '';
+
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                    builder: (context) => Reflection3Page(
-                      // decisionText: _decisionController.text,
-                      initialTimestamp: widget.initialTimestamp,
-                    ),
-                  ),
+                        builder: (context) => Reflection3Page(
+                          initialTimestamp: widget.initialTimestamp,
+                        ),
+                      ),
                     );
                   },
                   // next question button 

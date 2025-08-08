@@ -1,7 +1,7 @@
 // lib/decision_page.dart
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-
+import 'package:attempt1/models/decision_session.dart';
 import 'package:attempt1/decision_map_1/thought_page_1.dart';
 
 class DecisionPage extends StatefulWidget {
@@ -128,19 +128,19 @@ class _DecisionPageState extends State<DecisionPage> {
               Center(
                 child: ElevatedButton(
                   onPressed: () {
-                    // Navigate to thought_page_2.dart, passing the original decision and timestamp
-                    // TODO: Future Database Integration - Retrieve actual decisionText from DB/state
-                    // For now, using a placeholder or assuming it's available.
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                    builder: (context) => ThoughtPage(
-                      decisionText: _decisionController.text,
-                      initialTimestamp: _initialTimestamp,
-                    ),
-                  ),
-                    );
-                  },
+  DecisionSession.instance.decisionText = _decisionController.text;
+  DecisionSession.instance.timestamp = _initialTimestamp;
+
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => ThoughtPage(
+        decisionText: _decisionController.text,
+        initialTimestamp: _initialTimestamp,
+      ),
+    ),
+  );
+},
                   // next step button 
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color.fromARGB(255, 73, 153, 218),

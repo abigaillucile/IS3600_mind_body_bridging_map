@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:attempt1/decision_map_1/reflection_pages/reflection1.dart';
+import 'package:attempt1/models/decision_session.dart';
 
 class ThoughtPage extends StatefulWidget {
   final String? decisionText;
@@ -42,23 +43,22 @@ class _ThoughtPageState extends State<ThoughtPage> {
   }
 
   void _addThought() {
-    final String newThought = _thoughtController.text.trim();
-    if (newThought.isNotEmpty) {
-      // This is where you would save the thought to your database.
-      // For now, we'll just add it to the local list.
-      print("Saving thought to database: $newThought");
+  final String newThought = _thoughtController.text.trim();
+  if (newThought.isNotEmpty) {
+    // 🔧 This is the correct spot to add:
+    DecisionSession.instance.thoughts1.add(newThought);
 
-      setState(() {
-        _thoughts.add(newThought);
-        _thoughtController.clear();
-        _isAddingThought = false;
-      });
-    } else {
-      setState(() {
-        _isAddingThought = false;
-      });
-    }
+    setState(() {
+      _thoughts.add(newThought);
+      _thoughtController.clear();
+      _isAddingThought = false;
+    });
+  } else {
+    setState(() {
+      _isAddingThought = false;
+    });
   }
+}
 
   @override
   void dispose() {
@@ -185,6 +185,7 @@ class _ThoughtPageState extends State<ThoughtPage> {
                         MaterialPageRoute(
                           builder: (context) => Reflection1Page(
                             initialTimestamp: widget.initialTimestamp,
+                            
                           ),
                         ),
                       );
