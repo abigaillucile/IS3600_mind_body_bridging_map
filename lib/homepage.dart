@@ -38,29 +38,32 @@ class _MyHomePageState extends State<MyHomePage> {
       );
     }
   }
-
+ 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        toolbarHeight: 90.0,
+        title: const Text('Home'),
         backgroundColor: const Color(0xFF4682B4),
-        centerTitle: true,
-        title: const Padding(
-          padding: EdgeInsets.only(top: 25.0),
-          child: Text(
-            'Home',
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 30,
-              fontFamily: 'Karla',
-              fontWeight: FontWeight.w400,
-            ),
-          ),
-        ),
+        foregroundColor: Colors.white,
+        // toolbarHeight: 90.0,
+        // backgroundColor: const Color(0xFF4682B4),
+        // centerTitle: true,
+        // title: const Padding(
+        //   padding: EdgeInsets.only(top: 25.0),
+        //   child: Text(
+        //     'Home',
+        //     textAlign: TextAlign.center,
+        //     maxLines: 2,
+        //     overflow: TextOverflow.ellipsis,
+        //     style: TextStyle(
+        //       color: Colors.white,
+        //       fontSize: 30,
+        //       fontFamily: 'Karla',
+        //       fontWeight: FontWeight.w400,
+        //     ),
+        //   ),
+        // ),
       ),
       drawer: Drawer(
         child: Column(children: [DrawerHeader(child: Text('Menu'))]),
@@ -122,7 +125,7 @@ class _MyHomePageState extends State<MyHomePage> {
                     color: Colors.black,
                     fontSize: 18,
                     fontFamily: 'Karla',
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w400,
                   ),
                 ),
               ),

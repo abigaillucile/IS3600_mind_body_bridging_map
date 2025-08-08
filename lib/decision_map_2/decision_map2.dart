@@ -32,22 +32,25 @@ class _DecisionMap2PageState extends State<DecisionMap2Page> {
 
     return Scaffold(
       appBar: AppBar(
-        toolbarHeight: 90.0,
+        title: const Text('Decision Map 2'),
         backgroundColor: const Color(0xFF4682B4),
-        centerTitle: true,
-        title: const Padding(
-          padding: EdgeInsets.only(top: 30.0),
-          child: Text(
-            'Decision Map 2',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 25,
-              fontFamily: 'Karla',
-              fontWeight: FontWeight.w400,
-            ),
-          ),
-        ),
+        foregroundColor: Colors.white,
+        // toolbarHeight: 90.0,
+        // backgroundColor: const Color(0xFF4682B4),
+        // centerTitle: true,
+        // title: const Padding(
+        //   padding: EdgeInsets.only(top: 30.0),
+        //   child: Text(
+        //     'Decision Map 2',
+        //     textAlign: TextAlign.center,
+        //     style: TextStyle(
+        //       color: Colors.white,
+        //       fontSize: 25,
+        //       fontFamily: 'Karla',
+        //       fontWeight: FontWeight.w400,
+        //     ),
+        //   ),
+        // ),
       ),
       drawer: Drawer(
         child: Column(children: [DrawerHeader(child: Text('Menu'))],)

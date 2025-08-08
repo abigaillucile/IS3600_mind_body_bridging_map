@@ -34,22 +34,25 @@ class _Reflection4PageState extends State<Reflection4Page> {
 
     return Scaffold(
       appBar: AppBar(
-        toolbarHeight: 90.0,
+        title: const Text('Reflection'),
         backgroundColor: const Color(0xFF4682B4),
-        centerTitle: true,
-        title: const Padding(
-          padding: EdgeInsets.only(top: 30.0),
-          child: Text(
-            'Reflection',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 25,
-              fontFamily: 'Karla',
-              fontWeight: FontWeight.w400,
-            ),
-          ),
-        ),
+        foregroundColor: Colors.white,
+        // toolbarHeight: 90.0,
+        // backgroundColor: const Color(0xFF4682B4),
+        // centerTitle: true,
+        // title: const Padding(
+        //   padding: EdgeInsets.only(top: 30.0),
+        //   child: Text(
+        //     'Reflection',
+        //     textAlign: TextAlign.center,
+        //     style: TextStyle(
+        //       color: Colors.white,
+        //       fontSize: 25,
+        //       fontFamily: 'Karla',
+        //       fontWeight: FontWeight.w400,
+        //     ),
+        //   ),
+        // ),
       ),
       drawer: Drawer(
         child: Column(children: [DrawerHeader(child: Text('Menu'))]),
@@ -88,7 +91,7 @@ class _Reflection4PageState extends State<Reflection4Page> {
                   color: Colors.black,
                   fontSize: 18,
                   fontFamily: 'Karla',
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w400,
                 ),
               ),
               const SizedBox(height: 30),
@@ -102,7 +105,7 @@ class _Reflection4PageState extends State<Reflection4Page> {
                 decoration: BoxDecoration(
                   color: const Color(0xFFDDDDDD),
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: Colors.grey.shade400),
+                  // border: Border.all(color: Colors.grey.shade400),
                 ),
                 child: TextField(
                   controller: _responseController,
