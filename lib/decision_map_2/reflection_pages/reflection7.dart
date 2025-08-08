@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:attempt1/decision_map_2/reflection_pages/reflection8.dart'; // Import next reflection page
 import 'package:attempt1/models/decision_session.dart';
 
@@ -23,12 +22,12 @@ class _Reflection7PageState extends State<Reflection7Page> {
 
   @override
   Widget build(BuildContext context) {
-    String formattedDate = DateFormat(
-      'MM/dd/yyyy',
-    ).format(widget.initialTimestamp);
-    String formattedTime = DateFormat(
-      'hh:mm a',
-    ).format(widget.initialTimestamp);
+    // String formattedDate = DateFormat(
+    //   'MM/dd/yyyy',
+    // ).format(widget.initialTimestamp);
+    // String formattedTime = DateFormat(
+    //   'hh:mm a',
+    // ).format(widget.initialTimestamp);
 
     return Scaffold(
       appBar: AppBar(

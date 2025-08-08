@@ -1,6 +1,5 @@
 // lib/decision_map_1/thought_page_1.dart
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:attempt1/decision_map_1/reflection_pages/reflection1.dart';
 import 'package:attempt1/models/decision_session.dart';
 
@@ -70,12 +69,12 @@ class _ThoughtPageState extends State<ThoughtPage> {
 
   @override
   Widget build(BuildContext context) {
-    String formattedDate = DateFormat(
-      'MM/dd/yyyy',
-    ).format(widget.initialTimestamp);
-    String formattedTime = DateFormat(
-      'hh:mm a',
-    ).format(widget.initialTimestamp);
+    // String formattedDate = DateFormat(
+    //   'MM/dd/yyyy',
+    // ).format(widget.initialTimestamp);
+    // String formattedTime = DateFormat(
+    //   'hh:mm a',
+    // ).format(widget.initialTimestamp);
 
     return Scaffold(
       appBar: AppBar(
@@ -114,7 +113,7 @@ class _ThoughtPageState extends State<ThoughtPage> {
               children: [
                 const SizedBox(height: 20),
                 const Text(
-                  'Next, take a couple of minutes to jot down whatever thoughts that come to mind about the decision around the oval. Be as specific as you can. Work quickly, without self-editing or any judgment.',
+                  'Next, take a couple of minutes to jot down whatever thoughts that come to mind about your decision. Be as specific as you can, placing each thought in its own thought box. Work quickly, without self-editing or any judgment.',
                   style: TextStyle(
                     color: Colors.black,
                     fontSize: 18,

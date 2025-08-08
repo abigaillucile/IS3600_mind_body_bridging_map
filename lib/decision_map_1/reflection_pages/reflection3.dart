@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:attempt1/decision_map_1/reflection_pages/reflection4.dart';
 import 'package:attempt1/models/decision_session.dart';
 
@@ -23,12 +22,12 @@ class _Reflection3PageState extends State<Reflection3Page> {
 
   @override
   Widget build(BuildContext context) {
-    String formattedDate = DateFormat(
-      'MM/dd/yyyy',
-    ).format(widget.initialTimestamp);
-    String formattedTime = DateFormat(
-      'hh:mm a',
-    ).format(widget.initialTimestamp);
+    // String formattedDate = DateFormat(
+    //   'MM/dd/yyyy',
+    // ).format(widget.initialTimestamp);
+    // String formattedTime = DateFormat(
+    //   'hh:mm a',
+    // ).format(widget.initialTimestamp);
 
     return Scaffold(
       appBar: AppBar(
@@ -83,7 +82,7 @@ class _Reflection3PageState extends State<Reflection3Page> {
               const Text(
                 'List how and where your body is tense:',
                 style: TextStyle(
-                  color: Colors.black,
+                  color: Colors.black, 
                   fontSize: 18,
                   fontFamily: 'Karla',
                   fontWeight: FontWeight.w400,

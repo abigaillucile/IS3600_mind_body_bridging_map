@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:attempt1/decision_map_2/summary.dart';
 
 class Reflection8Page extends StatefulWidget {
@@ -22,12 +21,12 @@ class _Reflection8PageState extends State<Reflection8Page> {
 
   @override
   Widget build(BuildContext context) {
-    String formattedDate = DateFormat(
-      'MM/dd/yyyy',
-    ).format(widget.initialTimestamp);
-    String formattedTime = DateFormat(
-      'hh:mm a',
-    ).format(widget.initialTimestamp);
+    // String formattedDate = DateFormat(
+    //   'MM/dd/yyyy',
+    // ).format(widget.initialTimestamp);
+    // String formattedTime = DateFormat(
+    //   'hh:mm a',
+    // ).format(widget.initialTimestamp);
 
     return Scaffold(
       appBar: AppBar(
@@ -77,7 +76,7 @@ class _Reflection8PageState extends State<Reflection8Page> {
                 'Is your decision-making ability better after you do the maps? Describe how:',
                 style: TextStyle(
                   color: Colors.black,
-                  fontSize: 20,
+                  fontSize: 18,
                   fontFamily: 'Karla',
                   fontWeight: FontWeight.w400,
                 ),

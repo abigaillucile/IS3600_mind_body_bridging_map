@@ -1,6 +1,5 @@
 // lib/decision_page.dart
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:attempt1/models/decision_session.dart';
 import 'package:attempt1/decision_map_1/thought_page_1.dart';
 
@@ -30,8 +29,8 @@ class _DecisionPageState extends State<DecisionPage> {
 
   @override
   Widget build(BuildContext context) {
-    String formattedDate = DateFormat('MM/dd/yyyy').format(_initialTimestamp);
-    String formattedTime = DateFormat('hh:mm a').format(_initialTimestamp);
+    // String formattedDate = DateFormat('MM/dd/yyyy').format(_initialTimestamp);
+    // String formattedTime = DateFormat('hh:mm a').format(_initialTimestamp);
 
     return Scaffold(
       appBar: AppBar(

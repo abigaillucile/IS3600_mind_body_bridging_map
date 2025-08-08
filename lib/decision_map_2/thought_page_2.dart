@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:attempt1/models/decision_session.dart';
 import 'package:attempt1/decision_map_2/reflection_pages/reflection5.dart';
 
@@ -44,7 +43,8 @@ class _ThoughtPage2State extends State<ThoughtPage2> {
   void _addThought() {
     final String newThought = _thoughtController.text.trim();
     if (newThought.isNotEmpty) {
-      DecisionSession.instance.thoughts2.add(newThought); // ✅ Save to singleton
+      // Save to singleton
+      DecisionSession.instance.thoughts2.add(newThought);
 
       setState(() {
         _thoughts.add(newThought);
@@ -68,135 +68,126 @@ class _ThoughtPage2State extends State<ThoughtPage2> {
 
   @override
   Widget build(BuildContext context) {
-    String formattedDate = DateFormat('MM/dd/yyyy').format(widget.initialTimestamp);
-    String formattedTime = DateFormat('hh:mm a').format(widget.initialTimestamp);
+    // Prefer the passed decisionText; fall back to singleton; else placeholder.
+    final String decisionToShow =
+        (widget.decisionText?.trim().isNotEmpty == true)
+            ? widget.decisionText!.trim()
+            : (DecisionSession.instance.decisionText.isNotEmpty
+                ? DecisionSession.instance.decisionText
+                : 'No decision entered.');
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('Decision Map 2'),
         backgroundColor: const Color(0xFF4682B4),
         foregroundColor: Colors.white,
-        // toolbarHeight: 90.0,
-        // backgroundColor: const Color(0xFF4682B4),
-        // centerTitle: true,
-        // title: const Padding(
-        //   padding: EdgeInsets.only(top: 30.0),
-        //   child: Text(
-        //     'Decision Map 2',
-        //     textAlign: TextAlign.center,
-        //     style: TextStyle(
-        //       color: Colors.white,
-        //       fontSize: 25,
-        //       fontFamily: 'Karla',
-        //       fontWeight: FontWeight.w400,
-        //     ),
-        //   ),
-        // ),
       ),
       drawer: Drawer(
-        child: Column(children: [DrawerHeader(child: Text('Menu'))]),
+        child: Column(children: const [DrawerHeader(child: Text('Menu'))]),
       ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 50.0, vertical: 20.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 20),
-              const Text(
-                'Next, take a couple of minutes to jot down whatever thoughts that come to mind about the decision around the oval. Be as specific as you can. Work quickly, without self-editing or any judgment.',
-                style: TextStyle(
-                  color: Colors.black,
-                  fontSize: 18,
-                  fontFamily: 'Karla',
-                  fontWeight: FontWeight.w400,
-                ),
-              ),
-              const SizedBox(height: 30),
-              Center(
-                child: Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFDDDDDD),
-                    borderRadius: BorderRadius.circular(50),
-                    // border: Border.all(color: Colors.grey.shade400),
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Text(
-                        'Decision',
-                        style: TextStyle(
-                          color: Colors.black,
-                          fontSize: 20,
-                          fontFamily: 'Karla',
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      Text(
-                        widget.decisionText ?? 'No decision entered.',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Colors.grey.shade800,
-                          fontSize: 18,
-                          fontFamily: 'Karla',
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                    ],
+      body: GestureDetector( // ← match Map 1 behavior
+        onTap: () => FocusScope.of(context).unfocus(),
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 50.0, vertical: 20.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 20),
+                const Text(
+                  'Next, take a couple of minutes to jot down whatever thoughts that come to mind about your decision. Be as specific as you can, placing each thought in its own thought box. Work quickly, without self-editing or any judgment.',
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 18,
+                    fontFamily: 'Karla',
+                    fontWeight: FontWeight.w400,
                   ),
                 ),
-              ),
-              const SizedBox(height: 10),
-              Column(
-                children: _thoughts
-                    .map((thought) => Padding(
-                          padding: const EdgeInsets.only(bottom: 10.0),
-                          child: _buildSavedThoughtContainer(thought),
-                        ))
-                    .toList(),
-              ),
-              if (_thoughts.isNotEmpty) const SizedBox(height: 10),
-              if (!_isAddingThought)
-                _buildAddThoughtButton()
-              else
-                _buildThoughtInputField(),
-              const SizedBox(height: 30),
-              Center(
-                child: ElevatedButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => Reflection5Page(
-                          initialTimestamp: widget.initialTimestamp,
-                        ),
-                      ),
-                    );
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color.fromARGB(255, 73, 153, 218),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
+                const SizedBox(height: 30),
+                Center(
+                  child: Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFDDDDDD),
+                      borderRadius: BorderRadius.circular(50),
                     ),
-                    padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
-                  ),
-                  child: const Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        'Reflection',
-                        style: TextStyle(color: Colors.white, fontSize: 16),
-                      ),
-                      Icon(Icons.arrow_forward, color: Colors.white, size: 16),
-                    ],
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Text(
+                          'Decision',
+                          style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 20,
+                            fontFamily: 'Karla',
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          decisionToShow,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Colors.grey.shade800,
+                            fontSize: 18,
+                            fontFamily: 'Karla',
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 20),
-            ],
+                const SizedBox(height: 10),
+                Column(
+                  children: _thoughts
+                      .map((thought) => Padding(
+                            padding: const EdgeInsets.only(bottom: 10.0),
+                            child: _buildSavedThoughtContainer(thought),
+                          ))
+                      .toList(),
+                ),
+                if (_thoughts.isNotEmpty) const SizedBox(height: 10),
+                if (!_isAddingThought)
+                  _buildAddThoughtButton()
+                else
+                  _buildThoughtInputField(),
+                const SizedBox(height: 30),
+                Center(
+                  child: ElevatedButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => Reflection5Page(
+                            initialTimestamp: widget.initialTimestamp,
+                          ),
+                        ),
+                      );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color.fromARGB(255, 73, 153, 218),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+                    ),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'Reflection',
+                          style: TextStyle(color: Colors.white, fontSize: 16),
+                        ),
+                        Icon(Icons.arrow_forward, color: Colors.white, size: 16),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 20),
+              ],
+            ),
           ),
         ),
       ),
@@ -274,7 +265,10 @@ class _ThoughtPage2State extends State<ThoughtPage2> {
         textAlign: TextAlign.start,
         maxLines: null,
         keyboardType: TextInputType.multiline,
-        onSubmitted: (_) => _addThought(),
+        onSubmitted: (value) {           // ← match Map 1 behavior
+          _addThought();
+          FocusScope.of(context).unfocus();
+        },
         decoration: const InputDecoration(
           border: InputBorder.none,
           isDense: true,
