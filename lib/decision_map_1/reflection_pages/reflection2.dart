@@ -74,7 +74,7 @@ class _Reflection2PageState extends State<Reflection2Page> {
                     color: Colors.black,
                     fontSize: 18,
                     fontFamily: 'Karla',
-                    fontWeight: FontWeight.w400,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),

@@ -1,7 +1,7 @@
+import 'package:attempt1/decision_map_2/decision_map2.dart';
 import 'package:attempt1/decision_map_2/reflection_pages/reflection5.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:attempt1/decision_map_2/decision_map2.dart';
 import 'package:attempt1/models/decision_session.dart';
 
 
@@ -139,7 +139,7 @@ class _Reflection4PageState extends State<Reflection4Page> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => Reflection5Page(
+                        builder: (context) => DecisionMap2Page(
                           initialTimestamp: widget.initialTimestamp,
                         ),
                       ),

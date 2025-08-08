@@ -1,6 +1,8 @@
+import 'package:attempt1/models/decision_session.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:attempt1/decision_map_2/thought_page_2.dart'; // Import the new thought page
+import 'package:attempt1/decision_map_2/thought_page_2.dart'; 
+
 
 // You might navigate back to homepage or a new flow from here
 // import 'package:attempt1/homepage.dart';
@@ -101,8 +103,8 @@ class _DecisionMap2PageState extends State<DecisionMap2Page> {
                       context,
                       MaterialPageRoute(
                         builder: (context) => ThoughtPage2(
-                          decisionText: _decisionText, // This needs to be the actual decision from Map 1
-                          initialTimestamp: widget.initialTimestamp,
+                          decisionText: DecisionSession.instance.decisionText,
+      initialTimestamp: DecisionSession.instance.timestamp!,
                         ),
                       ),
                     );

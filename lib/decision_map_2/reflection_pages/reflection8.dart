@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:attempt1/decision_map_2/summary.dart';
-import 'package:attempt1/models/decision_session.dart';
 
 class Reflection8Page extends StatefulWidget {
   final DateTime initialTimestamp;
