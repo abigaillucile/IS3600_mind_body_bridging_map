@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "465656470575",
+    "project_id": "admdatabase-13fa6",
+    "storage_bucket": "admdatabase-13fa6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:465656470575:android:438fedcdca3ab63df43ada",
+        "android_client_info": {
+          "package_name": "com.example.attempt1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBfwg18MCNEpaZshPqrdGDwwwXCPF662ak"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

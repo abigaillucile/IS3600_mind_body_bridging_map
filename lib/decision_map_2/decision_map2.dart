@@ -99,7 +99,6 @@ class _DecisionMap2PageState extends State<DecisionMap2Page> {
                 child: ElevatedButton(
                   onPressed: () {
                     // Navigate to thought_page_2.dart, passing the original decision and timestamp
-                    // TODO: Future Database Integration - Retrieve actual decisionText from DB/state
                     // For now, using a placeholder or assuming it's available.
                     Navigator.push(
                       context,

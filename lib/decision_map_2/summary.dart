@@ -64,7 +64,7 @@ class SummaryPage extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                 ),
                 child: const Text(
-                  'Start New Workbook',
+                  'Finish',
                   style: TextStyle(color: Colors.white, fontSize: 18),
                 ),
               ),

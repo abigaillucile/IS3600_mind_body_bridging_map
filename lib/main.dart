@@ -1,10 +1,14 @@
 // lib/main.dart
 import 'package:flutter/material.dart';
-import 'package:attempt1/homepage.dart'; // Assuming admApp is your project name
+import 'package:attempt1/homepage.dart'; 
+import 'data/firebase_bootstrap.dart';
 
-void main() {
+
+void main() async {
+  await FirebaseBootstrap.init();
   runApp(const MyApp());
 }
+
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
