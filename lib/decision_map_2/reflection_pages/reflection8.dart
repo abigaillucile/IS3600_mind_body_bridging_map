@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:attempt1/decision_map_2/summary.dart';
+import 'package:attempt1/services/session_repository.dart';
 
 class Reflection8Page extends StatefulWidget {
   final DateTime initialTimestamp;
@@ -121,16 +122,59 @@ class _Reflection8PageState extends State<Reflection8Page> {
               const SizedBox(height: 40),
               Center(
                 child: ElevatedButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => SummaryPage(
-                          initialTimestamp: widget.initialTimestamp,
-                        ),
-                      ),
-                    );
-                  },
+                  onPressed: () async {
+  // Save the last reflection answer first (you already added this earlier):
+  // DecisionSession.instance.reflections['reflection8'] =
+  //     _responseController.text.trim();
+
+  // Show a simple blocking loader
+  showDialog(
+    context: context,
+    barrierDismissible: false,
+    builder: (_) => const Center(child: CircularProgressIndicator()),
+  );
+
+  try {
+    await SessionRepository.instance.submitCurrentSession();
+
+    // Dismiss the loader
+    if (context.mounted) Navigator.of(context).pop();
+
+    // Navigate to Summary (use the original timestamp)
+    if (context.mounted) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => SummaryPage(
+            initialTimestamp: widget.initialTimestamp,
+          ),
+        ),
+      );
+    }
+
+    // NOTE: We do NOT reset here. Keep your existing reset on Summary’s
+    // "Start New Workbook" button. That way, nothing is cleared before upload.
+
+  } catch (e) {
+    if (context.mounted) Navigator.of(context).pop(); // close loader
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not save session: $e')),
+      );
+    }
+  }
+},
+                  // onPressed: () {
+                  
+                  //   Navigator.push(
+                  //     context,
+                  //     MaterialPageRoute(
+                  //       builder: (context) => SummaryPage(
+                  //         initialTimestamp: widget.initialTimestamp,
+                  //       ),
+                  //     ),
+                  //   );
+                  // },
 
                   // next step button
                   style: ElevatedButton.styleFrom(

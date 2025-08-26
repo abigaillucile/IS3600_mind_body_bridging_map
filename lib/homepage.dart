@@ -1,6 +1,7 @@
+// lib/homepage.dart
 import 'package:flutter/material.dart';
 import 'package:attempt1/decision_map_1/decision_page.dart';
-import 'package:attempt1/models/decision_session.dart'; // ✅ Add this
+// import 'package:attempt1/models/decision_session.dart'; // ❌ remove
 
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
@@ -11,34 +12,8 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  Future<void> _showConfirmationDialog(BuildContext context) async {
-    bool? confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text("Start New Workbook?"),
-        content: const Text("This will delete your current progress."),
-        actions: [
-          TextButton(
-            child: const Text("Cancel"),
-            onPressed: () => Navigator.of(context).pop(false),
-          ),
-          TextButton(
-            child: const Text("Start New"),
-            onPressed: () => Navigator.of(context).pop(true),
-          ),
-        ],
-      ),
-    );
+  // ❌ Remove the _showConfirmationDialog method
 
-    if (confirmed == true) {
-      DecisionSession.instance.reset(); // ✅ Reset session
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (context) => const DecisionPage()),
-      );
-    }
-  }
- 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -46,27 +21,9 @@ class _MyHomePageState extends State<MyHomePage> {
         title: const Text('Home'),
         backgroundColor: const Color(0xFF4682B4),
         foregroundColor: Colors.white,
-        // toolbarHeight: 90.0,
-        // backgroundColor: const Color(0xFF4682B4),
-        // centerTitle: true,
-        // title: const Padding(
-        //   padding: EdgeInsets.only(top: 25.0),
-        //   child: Text(
-        //     'Home',
-        //     textAlign: TextAlign.center,
-        //     maxLines: 2,
-        //     overflow: TextOverflow.ellipsis,
-        //     style: TextStyle(
-        //       color: Colors.white,
-        //       fontSize: 30,
-        //       fontFamily: 'Karla',
-        //       fontWeight: FontWeight.w400,
-        //     ),
-        //   ),
-        // ),
       ),
       drawer: Drawer(
-        child: Column(children: [DrawerHeader(child: Text('Menu'))]),
+        child: Column(children: const [DrawerHeader(child: Text('Menu'))]),
       ),
       body: Container(
         padding: const EdgeInsets.all(50.0),
@@ -87,7 +44,13 @@ class _MyHomePageState extends State<MyHomePage> {
               ),
             ),
             ElevatedButton(
-              onPressed: () => _showConfirmationDialog(context), // ✅ Updated
+              // ✅ Directly navigate to DecisionPage
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const DecisionPage()),
+                );
+              },
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFFDDDDDD),
                 shape: RoundedRectangleBorder(

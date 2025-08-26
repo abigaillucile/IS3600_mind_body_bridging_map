@@ -2,10 +2,20 @@
 import 'package:flutter/material.dart';
 import 'package:attempt1/homepage.dart'; 
 import 'data/firebase_bootstrap.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 
-void main() async {
-  await FirebaseBootstrap.init();
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
+
+  // Ensure we always have a user (anonymous for now).
+  final auth = FirebaseAuth.instance;
+  if (auth.currentUser == null) {
+    await auth.signInAnonymously();
+  }
+
   runApp(const MyApp());
 }
 
