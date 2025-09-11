@@ -10,7 +10,7 @@ class DecisionSession {
   List<String> thoughts2 = [];
 
   // Reflections
-  Map<String, String> reflections = {
+  Map<String, dynamic> reflections = {
     'reflection1': '',
     'reflection2': '',
     'reflection3': '',
