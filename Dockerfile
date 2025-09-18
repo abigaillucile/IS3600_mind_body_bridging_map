@@ -9,8 +9,8 @@
     RUN flutter config --enable-web
     RUN flutter pub get
     # You can drop --web-renderer if you prefer auto; canvaskit is fastest for most apps
-    RUN flutter build web --release --web-renderer canvaskit --pwa-strategy=none
-    
+    RUN flutter build web --release
+
     # ---- Run stage: serve with nginx on $PORT (8080) ----
     FROM nginx:alpine
     # Copy compiled web assets
