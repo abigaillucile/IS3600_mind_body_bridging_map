@@ -65,22 +65,22 @@ class SummaryPage extends StatelessWidget {
                     style: TextStyle(color: Colors.white, fontSize: 16),
                   ),
                 ),
-                const SizedBox(height: 20),
-                ElevatedButton(
-                  onPressed: () async {
-                    await PdfService.instance.downloadCombinedTextPdf();
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF4682B4),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                  child: const Text(
-                    'Download Text Report PDF',
-                    style: TextStyle(color: Colors.white, fontSize: 16),
-                  ),
-                ),
+                // const SizedBox(height: 20),
+                // ElevatedButton(
+                //   onPressed: () async {
+                //     await PdfService.instance.downloadCombinedTextPdf();
+                //   },
+                //   style: ElevatedButton.styleFrom(
+                //     backgroundColor: const Color(0xFF4682B4),
+                //     shape: RoundedRectangleBorder(
+                //       borderRadius: BorderRadius.circular(10),
+                //     ),
+                //   ),
+                //   child: const Text(
+                //     'Download Text Report PDF',
+                //     style: TextStyle(color: Colors.white, fontSize: 16),
+                //   ),
+                // ),
                 const SizedBox(height: 50),
                 ElevatedButton(
                   onPressed: () {
