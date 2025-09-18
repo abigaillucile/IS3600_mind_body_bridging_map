@@ -1,0 +1,14 @@
+.git
+.gitignore
+.buildlog
+.dart_tool
+.packages
+pubspec.lock
+build
+ios
+android
+linux
+macos
+windows
+test
+*.md
