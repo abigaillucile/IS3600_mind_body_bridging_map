@@ -1,4 +1,3 @@
-import 'dart:typed_data';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:file_saver/file_saver.dart';
@@ -45,7 +44,10 @@ class PdfService {
     // Save the PDF
     final fileName = _generateFileName('Diagram');
     final bytes = await pdf.save();
-    await FileSaver.instance.saveFile(fileName, bytes, 'pdf');
+    await FileSaver.instance.saveFile(name: fileName,
+  bytes: bytes,
+  fileExtension: 'pdf',
+  mimeType: MimeType.pdf,);
   }
 
   /// Generates and downloads the Text Report PDF
@@ -72,7 +74,7 @@ class PdfService {
               'Thoughts:',
               ...session.thoughts1.map((thought) => '- $thought'),
               'Reflections:',
-              ...['1', '2', '3', '4'].map((key) => '${key}. ${session.reflections[key] ?? ''}'),
+              ...['1', '2', '3', '4'].map((key) => '$key. ${session.reflections[key] ?? ''}'),
             ],
           ),
           _buildTextReportSection(
@@ -91,7 +93,9 @@ class PdfService {
     // Save the PDF
     final fileName = _generateFileName('Report');
     final bytes = await pdf.save();
-    await FileSaver.instance.saveFile(fileName, bytes, 'pdf');
+    await FileSaver.instance.saveFile(name: fileName, bytes: bytes,
+  fileExtension: 'pdf',
+  mimeType: MimeType.pdf,);
   }
 
   /// Helper method to build a diagram page
