@@ -74,7 +74,7 @@ class _Reflection6PageState extends State<Reflection6Page> {
               ),
               const SizedBox(height: 10),
               const Text(
-                'Describe how you recognize each of your thinking modes on your maps and in daily life:',
+                'Describe the changes in your thinking, feeling, and actions between map 1 and map 2:',
                 style: TextStyle(
                   color: Colors.black,
                   fontSize: 18,

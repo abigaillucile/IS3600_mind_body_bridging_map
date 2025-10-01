@@ -85,7 +85,7 @@ class _DecisionMap2PageState extends State<DecisionMap2Page> {
               const SizedBox(height: 20),
               // Instruction Text
               const Text(
-                'Before you continue, open yourself to your senses. Listen to background sounds, experience your body\'s pressure on your seat, feel your feet on the floor, and notice your fingers as you hold your phone and type. As you do this, gently begin to listening to background sounds and tuning in to your senses. Once you feel settled, transition to the next page and start writing whatever comes to mind about the decision around the oval. Write for a couple of minutes.',
+                'Before you continue, open yourself to your senses. Listen to background sounds, experience your body’s pressure on your seat, feel your feet on the floor, and notice your fingers as you hold your phone. If you have thoughts, gently return to listening to background sounds and tuning in to your senses. Once you feel settled, transition to the next page and start writing whatever comes to mind about the decision in the thought bubbles. Watch the words appear on the screen, keep feeling the phone in your hand, and listen to any background sounds. Write for a couple of minutes.',
                 style: TextStyle(
                   color: Colors.black,
                   fontSize: 18,
