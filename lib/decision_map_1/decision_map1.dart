@@ -34,14 +34,45 @@ class _DecisionMap1PageState extends State<DecisionMap1Page> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: const [
               SizedBox(height: 20),
-              Text(
-                'Welcome! A reminder before you begin:\nWhen you’re doing the exercises, the importance of the decision that you choose to work on doesn’t matter. In fact, it helps to include a variety of decisions as they arise in your life, from mundane to very significant. The aim of mind-body mapping is not to strive for a perfect outcome, mindfulness, or a quiet mind, but rather to do the exercises and gain awareness of your dominate thinking mode. The transformative power of this training comes from consistently doing mind-body mapping exercises and recognizing the signs of your impaired functioning thinking mode. These scientifically designed exercises, done consistently, will automatically rewire your brain, liberate your innate decision-making abilities, and optimize your performance in daily activities. When you are ready to begin, click “continue.”',
-                style: TextStyle(
-                  color: Colors.black,
-                  fontSize: 18,
-                  fontFamily: 'Karla',
-                  fontWeight: FontWeight.w400,
+              Text.rich(
+                TextSpan(
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 18,
+                    fontFamily: 'Karla',
+                    fontWeight: FontWeight.w400, // default weight
+                  ),
+                  children: [
+                    // Bold 1
+                    TextSpan(
+                      text: 'Welcome! A reminder before you begin:\n',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+
+                    // Normal lead-in
+                    TextSpan(text: 'When you’re doing the exercises, '),
+
+                    // Bold 2
+                    TextSpan(
+                      text:
+                          'the importance of the decision that you choose to work on doesn’t matter.',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+
+                    // Rest normal
+                    TextSpan(
+                      text:
+                          ' In fact, it helps to include a variety of decisions as they arise in your life, from mundane to very significant. The aim of mind-body mapping is not to strive for a perfect outcome, mindfulness, or a quiet mind, but rather to do the exercises and gain awareness of your dominate thinking mode. The transformative power of this training comes from consistently doing mind-body mapping exercises and recognizing the signs of your impaired functioning thinking mode. These scientifically designed exercises, done consistently, will automatically rewire your brain, liberate your innate decision-making abilities, and optimize your performance in daily activities. ',
+                    ),
+
+                    // Bold 3
+                    TextSpan(
+                      text: 'When you are ready to begin, click ‘continue.’',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                  ],
                 ),
+                textAlign: TextAlign.left,
               ),
               SizedBox(height: 50),
             ],
@@ -58,9 +89,8 @@ class _DecisionMap1PageState extends State<DecisionMap1Page> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => DecisionPage(
-                      initialTimestamp: _initialTimestamp,
-                    ),
+                    builder: (_) =>
+                        DecisionPage(initialTimestamp: _initialTimestamp),
                   ),
                 );
               },
@@ -69,12 +99,18 @@ class _DecisionMap1PageState extends State<DecisionMap1Page> {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
-                padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 15,
+                  vertical: 8,
+                ),
               ),
               child: const Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('Continue', style: TextStyle(color: Colors.white, fontSize: 16)),
+                  Text(
+                    'Continue',
+                    style: TextStyle(color: Colors.white, fontSize: 16),
+                  ),
                   Icon(Icons.arrow_forward, color: Colors.white, size: 16),
                 ],
               ),
