@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:attempt1/decision_map_2/reflection_pages/reflection8.dart'; // Import next reflection page
+import 'package:attempt1/decision_map_2/reflection_pages/reflection8.dart'; 
 import 'package:attempt1/models/decision_session.dart';
 
+// was refelction 5
 class Reflection7Page extends StatefulWidget {
   final DateTime initialTimestamp;
 
@@ -22,21 +23,33 @@ class _Reflection7PageState extends State<Reflection7Page> {
 
   @override
   Widget build(BuildContext context) {
-    // String formattedDate = DateFormat(
-    //   'MM/dd/yyyy',
-    // ).format(widget.initialTimestamp);
-    // String formattedTime = DateFormat(
-    //   'hh:mm a',
-    // ).format(widget.initialTimestamp);
+    // String formattedDate = DateFormat('MM/dd/yyyy').format(widget.initialTimestamp);
+    // String formattedTime = DateFormat('hh:mm a').format(widget.initialTimestamp);
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('Reflection'),
         backgroundColor: const Color(0xFF4682B4),
         foregroundColor: Colors.white,
+        // toolbarHeight: 90.0,
+        // backgroundColor: const Color(0xFF4682B4),
+        // centerTitle: true,
+        // title: const Padding(
+        //   padding: EdgeInsets.only(top: 30.0),
+        //   child: Text(
+        //     'Reflection',
+        //     textAlign: TextAlign.center,
+        //     style: TextStyle(
+        //       color: Colors.white,
+        //       fontSize: 25,
+        //       fontFamily: 'Karla',
+        //       fontWeight: FontWeight.w700,
+        //     ),
+        //   ),
+        // ),
       ),
       drawer: Drawer(
-        child: Column(children: [DrawerHeader(child: Text('Menu'))]),
+        child: Column(children: [DrawerHeader(child: Text('Menu'))],)
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -47,7 +60,7 @@ class _Reflection7PageState extends State<Reflection7Page> {
               const SizedBox(height: 20),
               Center(
                 child: const Text(
-                  '3 of 4',
+                  '3 of 7',
                   style: TextStyle(
                     color: Colors.black,
                     fontSize: 20,
@@ -58,7 +71,7 @@ class _Reflection7PageState extends State<Reflection7Page> {
               ),
               const SizedBox(height: 10),
               const Text(
-                'Describe how being familiar with your two thinking modes positively impacts your decision-making:',
+                'Describe any difference in mind clutter between Map 1 and Map 2:',
                 style: TextStyle(
                   color: Colors.black,
                   fontSize: 18,
@@ -69,10 +82,7 @@ class _Reflection7PageState extends State<Reflection7Page> {
               const SizedBox(height: 30),
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(
-                  vertical: 20.0,
-                  horizontal: 20.0,
-                ),
+                padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
                 decoration: BoxDecoration(
                   color: const Color(0xFFDDDDDD),
                   borderRadius: BorderRadius.circular(10),
@@ -107,29 +117,26 @@ class _Reflection7PageState extends State<Reflection7Page> {
               Center(
                 child: ElevatedButton(
                   onPressed: () {
-                    DecisionSession.instance.reflections['reflection7'] =
-                        _responseController.text.trim();
+  DecisionSession.instance.reflections['reflection7'] =
+      _responseController.text.trim();
 
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => Reflection8Page(
-                          initialTimestamp: widget.initialTimestamp,
-                        ),
-                      ),
-                    );
-                  },
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => Reflection8Page(
+        initialTimestamp: widget.initialTimestamp,
+      ),
+    ),
+  );
+},
 
-                  // next step button
+                  // next step button 
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color.fromARGB(255, 73, 153, 218),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 15,
-                      vertical: 8,
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
                   ),
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
@@ -143,6 +150,7 @@ class _Reflection7PageState extends State<Reflection7Page> {
                   ),
                 ),
               ),
+                const SizedBox(height: 20),
             ],
           ),
         ),
