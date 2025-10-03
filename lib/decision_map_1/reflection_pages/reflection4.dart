@@ -84,7 +84,7 @@ class _Reflection4PageState extends State<Reflection4Page> {
               const SizedBox(height: 10),
               // Question Prompt
               const Text(
-                'Describe what the impaired functioning/thinking mode does to your thoughts, feelings, and actions:',
+                'Describe what the impaired functioning thinking mode does to your thoughts, feelings, and actions:',
                 style: TextStyle(
                   color: Colors.black,
                   fontSize: 18,

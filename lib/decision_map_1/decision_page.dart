@@ -4,7 +4,8 @@ import 'package:attempt1/models/decision_session.dart';
 import 'package:attempt1/decision_map_1/thought_page_1.dart';
 
 class DecisionPage extends StatefulWidget {
-  const DecisionPage({super.key});
+  const DecisionPage({super.key, this.initialTimestamp}); // ← accepts optional timestamp
+  final DateTime? initialTimestamp;                        // ← added field
 
   @override
   State<DecisionPage> createState() => _DecisionPageState();
@@ -18,7 +19,8 @@ class _DecisionPageState extends State<DecisionPage> {
   @override
   void initState() {
     super.initState();
-    _initialTimestamp = DateTime.now();
+    // Use the timestamp passed from DecisionMap1Page, or fall back to "now"
+    _initialTimestamp = widget.initialTimestamp ?? DateTime.now(); // ← updated
   }
 
   @override
@@ -29,30 +31,12 @@ class _DecisionPageState extends State<DecisionPage> {
 
   @override
   Widget build(BuildContext context) {
-    // String formattedDate = DateFormat('MM/dd/yyyy').format(_initialTimestamp);
-    // String formattedTime = DateFormat('hh:mm a').format(_initialTimestamp);
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('Decision Map 1'),
         backgroundColor: const Color(0xFF4682B4),
         foregroundColor: Colors.white,
-        // toolbarHeight: 90.0,
-        // backgroundColor: const Color(0xFF4682B4),
-        // centerTitle: true,
-        // title: const Padding(
-        //   padding: EdgeInsets.only(top: 30.0),
-        //   child: Text(
-        //     'Decision Map 1',
-        //     textAlign: TextAlign.center,
-        //     style: TextStyle(
-        //       color: Colors.white,
-        //       fontSize: 25,
-        //       fontFamily: 'Karla',
-        //       fontWeight: FontWeight.w400,
-        //     ),
-        //   ),
-        // ),
       ),
       drawer: Drawer(
         child: Column(children: [DrawerHeader(child: Text('Menu'))],)
@@ -66,7 +50,7 @@ class _DecisionPageState extends State<DecisionPage> {
               const SizedBox(height: 20),
               // Text Instruction
               const Text(
-                'Think of a current decision that you have to make. Type it in the oval below.',
+                'Think of a current decision that you have to make. Type it in the oval below. Work quickly, without self-editing or any judgment.',
                 style: TextStyle(
                   color: Colors.black,
                   fontSize: 18,
@@ -83,7 +67,6 @@ class _DecisionPageState extends State<DecisionPage> {
                   decoration: BoxDecoration(
                     color: const Color(0xFFDDDDDD),
                     borderRadius: BorderRadius.circular(50),
-                    // border: Border.all(color: Colors.grey.shade400),
                   ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -126,23 +109,23 @@ class _DecisionPageState extends State<DecisionPage> {
                 ),
               ),
               const SizedBox(height: 30),
-              // "Next Step" Button in the body, centered
               Center(
                 child: ElevatedButton(
                   onPressed: () {
-  DecisionSession.instance.decisionText = _decisionController.text;
-  DecisionSession.instance.timestamp = _initialTimestamp;
+                    DecisionSession.instance.decisionText = _decisionController.text;
+                    // If you want the singleton to also hold this same timestamp, uncomment:
+                    // DecisionSession.instance.timestamp = _initialTimestamp;
 
-  Navigator.push(
-    context,
-    MaterialPageRoute(
-      builder: (context) => ThoughtPage(
-        decisionText: _decisionController.text,
-        initialTimestamp: _initialTimestamp,
-      ),
-    ),
-  );
-},
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => ThoughtPage(
+                          decisionText: _decisionController.text,
+                          initialTimestamp: _initialTimestamp,
+                        ),
+                      ),
+                    );
+                  },
                   // next step button 
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color.fromARGB(255, 73, 153, 218),

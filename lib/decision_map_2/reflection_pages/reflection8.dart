@@ -22,34 +22,11 @@ class _Reflection8PageState extends State<Reflection8Page> {
 
   @override
   Widget build(BuildContext context) {
-    // String formattedDate = DateFormat(
-    //   'MM/dd/yyyy',
-    // ).format(widget.initialTimestamp);
-    // String formattedTime = DateFormat(
-    //   'hh:mm a',
-    // ).format(widget.initialTimestamp);
-
     return Scaffold(
       appBar: AppBar(
         title: const Text('Reflection'),
         backgroundColor: const Color(0xFF4682B4),
         foregroundColor: Colors.white,
-        // toolbarHeight: 90.0,
-        // backgroundColor: const Color(0xFF4682B4),
-        // centerTitle: true,
-        // title: const Padding(
-        //   padding: EdgeInsets.only(top: 30.0),
-        //   child: Text(
-        //     'Reflection',
-        //     textAlign: TextAlign.center,
-        //     style: TextStyle(
-        //       color: Colors.white,
-        //       fontSize: 25,
-        //       fontFamily: 'Karla',
-        //       fontWeight: FontWeight.w700,
-        //     ),
-        //   ),
-        // ),
       ),
       drawer: Drawer(
         child: Column(children: [DrawerHeader(child: Text('Menu'))]),

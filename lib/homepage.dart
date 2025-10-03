@@ -1,7 +1,5 @@
-// lib/homepage.dart
 import 'package:flutter/material.dart';
-import 'package:attempt1/decision_map_1/decision_page.dart';
-// import 'package:attempt1/models/decision_session.dart'; // ❌ remove
+import 'package:attempt1/decision_map_1/decision_map1.dart'; // ← updated target
 
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
@@ -12,8 +10,6 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -22,8 +18,8 @@ class _MyHomePageState extends State<MyHomePage> {
         backgroundColor: const Color(0xFF4682B4),
         foregroundColor: Colors.white,
       ),
-      drawer: Drawer(
-        child: Column(children: const [DrawerHeader(child: Text('Menu'))]),
+      drawer: const Drawer(
+        child: Column(children: [DrawerHeader(child: Text('Menu'))]),
       ),
       body: Container(
         padding: const EdgeInsets.all(50.0),
@@ -44,11 +40,12 @@ class _MyHomePageState extends State<MyHomePage> {
               ),
             ),
             ElevatedButton(
-              // ✅ Directly navigate to DecisionPage
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => const DecisionPage()),
+                  MaterialPageRoute(
+                    builder: (_) => const DecisionMap1Page(), // ← no timestamp here
+                  ),
                 );
               },
               style: ElevatedButton.styleFrom(

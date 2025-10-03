@@ -21,35 +21,14 @@ class DecisionMap2Page extends StatefulWidget {
 }
 
 class _DecisionMap2PageState extends State<DecisionMap2Page> {
-  // // Now _decisionText is retrieved from the widget's properties, not a placeholder
-  // String get _decisionText => widget.decisionText ?? "No decision entered";
 
   @override
   Widget build(BuildContext context) {
-    // String formattedDate = DateFormat('MM/dd/yyyy').format(widget.initialTimestamp);
-    // String formattedTime = DateFormat('hh:mm a').format(widget.initialTimestamp);
-
     return Scaffold(
       appBar: AppBar(
         title: const Text('Decision Map 2'),
         backgroundColor: const Color(0xFF4682B4),
         foregroundColor: Colors.white,
-        // toolbarHeight: 90.0,
-        // backgroundColor: const Color(0xFF4682B4),
-        // centerTitle: true,
-        // title: const Padding(
-        //   padding: EdgeInsets.only(top: 30.0),
-        //   child: Text(
-        //     'Decision Map 2',
-        //     textAlign: TextAlign.center,
-        //     style: TextStyle(
-        //       color: Colors.white,
-        //       fontSize: 25,
-        //       fontFamily: 'Karla',
-        //       fontWeight: FontWeight.w400,
-        //     ),
-        //   ),
-        // ),
       ),
       drawer: Drawer(
         child: Column(children: [DrawerHeader(child: Text('Menu'))],)
@@ -60,32 +39,10 @@ class _DecisionMap2PageState extends State<DecisionMap2Page> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Timestamp
-              // Row(
-              //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              //   children: [
-              //     Text(
-              //       formattedDate,
-              //       style: const TextStyle(
-              //         fontSize: 16,
-              //         fontFamily: 'Karla',
-              //         fontWeight: FontWeight.w400,
-              //       ),
-              //     ),
-              //     Text(
-              //       formattedTime,
-              //       style: const TextStyle(
-              //         fontSize: 16,
-              //         fontFamily: 'Karla',
-              //         fontWeight: FontWeight.w400,
-              //       ),
-              //     ),
-              //   ],
-              // ),
               const SizedBox(height: 20),
               // Instruction Text
               const Text(
-                'Before you continue, open yourself to your senses. Listen to background sounds, experience your body’s pressure on your seat, feel your feet on the floor, and notice your fingers as you hold your phone. If you have thoughts, gently return to listening to background sounds and tuning in to your senses. Once you feel settled, transition to the next page and start writing whatever comes to mind about the decision in the thought bubbles. Watch the words appear on the screen, keep feeling the phone in your hand, and listen to any background sounds. Write for a couple of minutes.',
+                'Before you continue, open yourself to your senses. Listen to background sounds, experience your body\’s pressure on your seat, feel your feet on the floor, and notice your fingers as you hold your phone. If you have thoughts, gently return to listening to background sounds and tuning in to your senses. Once you feel settled, transition to the next page and start writing whatever comes to mind about the decision in the thought boxes. Watch the words appear on the screen, keep feeling the phone in your hand, and listen to any background sounds. Write for a couple of minutes.',
                 style: TextStyle(
                   color: Colors.black,
                   fontSize: 18,

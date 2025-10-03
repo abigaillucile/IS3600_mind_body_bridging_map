@@ -80,7 +80,7 @@ class _Reflection3PageState extends State<Reflection3Page> {
               const SizedBox(height: 10),
               // Question Prompt
               const Text(
-                'List how and where your body is tense:',
+                'List where and how your body is tense:',
                 style: TextStyle(
                   color: Colors.black, 
                   fontSize: 18,
