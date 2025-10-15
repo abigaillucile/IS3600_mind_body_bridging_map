@@ -75,7 +75,6 @@ class _DecisionMap1PageState extends State<DecisionMap1Page> {
                   ],
                 ),
               ),
-
               const SizedBox(height: 50),
             ],
           ),
