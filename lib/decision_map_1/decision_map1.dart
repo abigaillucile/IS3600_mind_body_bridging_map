@@ -32,15 +32,17 @@ class _DecisionMap1PageState extends State<DecisionMap1Page> {
           padding: const EdgeInsets.symmetric(horizontal: 50.0, vertical: 20.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: const [
-              SizedBox(height: 20),
-              Text.rich(
-                TextSpan(
+            children: [
+              const SizedBox(height: 20),
+
+              RichText(
+                textAlign: TextAlign.left,
+                text: const TextSpan(
                   style: TextStyle(
                     color: Colors.black,
                     fontSize: 18,
                     fontFamily: 'Karla',
-                    fontWeight: FontWeight.w400, // default weight
+                    fontWeight: FontWeight.w400, // default
                   ),
                   children: [
                     // Bold 1
@@ -59,22 +61,22 @@ class _DecisionMap1PageState extends State<DecisionMap1Page> {
                       style: TextStyle(fontWeight: FontWeight.w700),
                     ),
 
-                    // Rest normal
+                    // Normal body
                     TextSpan(
                       text:
-                          ' In fact, it helps to include a variety of decisions as they arise in your life, from mundane to very significant. The aim of mind-body mapping is not to strive for a perfect outcome, mindfulness, or a quiet mind, but rather to do the exercises and gain awareness of your dominate thinking mode. The transformative power of this training comes from consistently doing mind-body mapping exercises and recognizing the signs of your impaired functioning thinking mode. These scientifically designed exercises, done consistently, will automatically rewire your brain, liberate your innate decision-making abilities, and optimize your performance in daily activities. ',
+                          ' In fact, it helps to include a variety of decisions as they arise in your life, from mundane to very significant. The aim of mind-body mapping is not to strive for a perfect outcome, mindfulness, or a quiet mind, but rather to do the exercises and gain awareness of your dominant thinking mode. The transformative power of this training comes from consistently doing mind-body mapping exercises and recognizing the signs of your impaired functioning thinking mode. These scientifically designed exercises, done consistently, will automatically rewire your brain, liberate your innate decision-making abilities, and optimize your performance in daily activities. ',
                     ),
 
                     // Bold 3
                     TextSpan(
-                      text: 'When you are ready to begin, click ‘continue.’',
+                      text: 'When you are ready to begin, click “continue.”',
                       style: TextStyle(fontWeight: FontWeight.w700),
                     ),
                   ],
                 ),
-                textAlign: TextAlign.left,
               ),
-              SizedBox(height: 50),
+
+              const SizedBox(height: 50),
             ],
           ),
         ),
