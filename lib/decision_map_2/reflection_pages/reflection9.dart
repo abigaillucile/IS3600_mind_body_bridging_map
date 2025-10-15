@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:attempt1/decision_map_2/reflection_pages/reflection7.dart';
+import 'package:attempt1/decision_map_2/reflection_pages/reflection10.dart';
 import 'package:attempt1/models/decision_session.dart';
-
-class Reflection6Page extends StatefulWidget {
+// was reflection 6
+class Reflection9Page extends StatefulWidget {
   final DateTime initialTimestamp;
 
-  const Reflection6Page({super.key, required this.initialTimestamp});
+  const Reflection9Page({super.key, required this.initialTimestamp});
 
   @override
-  State<Reflection6Page> createState() => _Reflection6PageState();
+  State<Reflection9Page> createState() => _Reflection6PageState();
 }
 
-class _Reflection6PageState extends State<Reflection6Page> {
+class _Reflection6PageState extends State<Reflection9Page> {
   final TextEditingController _responseController = TextEditingController();
 
   @override
@@ -63,7 +63,7 @@ class _Reflection6PageState extends State<Reflection6Page> {
               const SizedBox(height: 20),
               Center(
                 child: const Text(
-                  '2 of 4',
+                  '5 of 7',
                   style: TextStyle(
                     color: Colors.black,
                     fontSize: 20,
@@ -123,13 +123,13 @@ class _Reflection6PageState extends State<Reflection6Page> {
               Center(
                 child: ElevatedButton(
                   onPressed: () {
-                    DecisionSession.instance.reflections['reflection6'] =
+                    DecisionSession.instance.reflections['reflection9'] =
                         _responseController.text.trim();
 
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => Reflection7Page(
+                        builder: (context) => Reflection10Page(
                           initialTimestamp: widget.initialTimestamp,
                         ),
                       ),

@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:attempt1/decision_map_2/reflection_pages/reflection8.dart'; // Import next reflection page
+import 'package:attempt1/decision_map_2/reflection_pages/reflection11.dart'; // Import next reflection page
 import 'package:attempt1/models/decision_session.dart';
+// was reflection 7
 
-class Reflection7Page extends StatefulWidget {
+class Reflection10Page extends StatefulWidget {
   final DateTime initialTimestamp;
 
-  const Reflection7Page({super.key, required this.initialTimestamp});
+  const Reflection10Page({super.key, required this.initialTimestamp});
 
   @override
-  State<Reflection7Page> createState() => _Reflection7PageState();
+  State<Reflection10Page> createState() => _Reflection10PageState();
 }
 
-class _Reflection7PageState extends State<Reflection7Page> {
+class _Reflection10PageState extends State<Reflection10Page> {
   final TextEditingController _responseController = TextEditingController();
 
   @override
@@ -47,7 +48,7 @@ class _Reflection7PageState extends State<Reflection7Page> {
               const SizedBox(height: 20),
               Center(
                 child: const Text(
-                  '3 of 4',
+                  '6 of 7',
                   style: TextStyle(
                     color: Colors.black,
                     fontSize: 20,
@@ -107,13 +108,13 @@ class _Reflection7PageState extends State<Reflection7Page> {
               Center(
                 child: ElevatedButton(
                   onPressed: () {
-                    DecisionSession.instance.reflections['reflection7'] =
+                    DecisionSession.instance.reflections['reflection10'] =
                         _responseController.text.trim();
 
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => Reflection8Page(
+                        builder: (context) => Reflection11Page(
                           initialTimestamp: widget.initialTimestamp,
                         ),
                       ),

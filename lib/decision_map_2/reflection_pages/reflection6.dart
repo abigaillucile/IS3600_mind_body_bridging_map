@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:attempt1/decision_map_2/reflection_pages/reflection8.dart'; 
+import 'package:attempt1/decision_map_2/reflection_pages/reflection7.dart'; 
 import 'package:attempt1/models/decision_session.dart';
 
-// was refelction 5
-class Reflection7Page extends StatefulWidget {
+// changing to reflection 6
+class Reflection6Page extends StatefulWidget {
   final DateTime initialTimestamp;
 
-  const Reflection7Page({super.key, required this.initialTimestamp});
+  const Reflection6Page({super.key, required this.initialTimestamp});
 
   @override
-  State<Reflection7Page> createState() => _Reflection7PageState();
+  State<Reflection6Page> createState() => _Reflection6PageState();
 }
 
-class _Reflection7PageState extends State<Reflection7Page> {
+class _Reflection6PageState extends State<Reflection6Page> {
   final TextEditingController _responseController = TextEditingController();
 
   @override
@@ -117,13 +117,13 @@ class _Reflection7PageState extends State<Reflection7Page> {
               Center(
                 child: ElevatedButton(
                   onPressed: () {
-  DecisionSession.instance.reflections['reflection7'] =
+  DecisionSession.instance.reflections['reflection6'] =
       _responseController.text.trim();
 
   Navigator.push(
     context,
     MaterialPageRoute(
-      builder: (context) => Reflection8Page(
+      builder: (context) => Reflection7Page(
         initialTimestamp: widget.initialTimestamp,
       ),
     ),

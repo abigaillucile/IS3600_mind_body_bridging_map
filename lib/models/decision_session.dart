@@ -19,6 +19,9 @@ class DecisionSession {
     'reflection6': '',
     'reflection7': '',
     'reflection8': '',
+    'reflection9': '',
+    'reflection10': '',
+    'reflection11': '',
   };
 
   // Private constructor
