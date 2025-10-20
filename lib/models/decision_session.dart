@@ -10,22 +10,13 @@ class DecisionSession {
   List<String> thoughts2 = [];
 
   // Reflections
-  Map<String, String> reflections = {
-    'reflection1': '',
-    'reflection2': '',
-    'reflection3': '',
-    'reflection4': '',
-    'reflection5': '',
-    'reflection6': '',
-    'reflection7': '',
-    'reflection8': '',
-    'reflection9': '',
-    'reflection10': '',
-    'reflection11': '',
-  };
+  Map<String, String> reflections = {}; // emptied this so it fits the varied reflection questions in day 3
 
   // Private constructor
   DecisionSession._internal();
+
+  String? sessionKey;
+
 
   // Reset all fields
   void reset() {
@@ -34,6 +25,7 @@ class DecisionSession {
     thoughts1.clear();
     thoughts2.clear();
     reflections.updateAll((key, value) => '');
+    sessionKey = null;
   }
 
   // Optional: useful for uploading to Firestore or another backend

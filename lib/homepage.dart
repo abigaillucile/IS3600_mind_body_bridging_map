@@ -1,5 +1,5 @@
+import 'package:attempt1/days/day_overview_page.dart';
 import 'package:flutter/material.dart';
-import 'package:attempt1/decision_map_1/decision_map1.dart'; // ← updated target
 
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
@@ -44,7 +44,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => const DecisionMap1Page(), // ← no timestamp here
+                    builder: (_) => const DayOverviewPage(), // ← no timestamp here
                   ),
                 );
               },

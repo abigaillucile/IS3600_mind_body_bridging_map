@@ -1,7 +1,6 @@
 import 'package:attempt1/models/decision_session.dart';
 import 'package:flutter/material.dart';
-import 'package:attempt1/decision_map_2/thought_page_2.dart'; 
-
+import 'package:attempt1/decision_map_2/thought_page_2.dart';
 
 // You might navigate back to homepage or a new flow from here
 // import 'package:attempt1/homepage.dart';
@@ -21,7 +20,6 @@ class DecisionMap2Page extends StatefulWidget {
 }
 
 class _DecisionMap2PageState extends State<DecisionMap2Page> {
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -31,7 +29,7 @@ class _DecisionMap2PageState extends State<DecisionMap2Page> {
         foregroundColor: Colors.white,
       ),
       drawer: Drawer(
-        child: Column(children: [DrawerHeader(child: Text('Menu'))],)
+        child: Column(children: [DrawerHeader(child: Text('Menu'))]),
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -42,7 +40,7 @@ class _DecisionMap2PageState extends State<DecisionMap2Page> {
               const SizedBox(height: 20),
               // Instruction Text
               const Text(
-                'Before you continue, open yourself to your senses. Listen to background sounds, experience your body\’s pressure on your seat, feel your feet on the floor, and notice your fingers as you hold your phone. If you have thoughts, gently return to listening to background sounds and tuning in to your senses. Once you feel settled, transition to the next page and start writing whatever comes to mind about the decision in the thought boxes. Watch the words appear on the screen, keep feeling the phone in your hand, and listen to any background sounds. Write for a couple of minutes.',
+                "Before you continue, open yourself to your senses. Listen to background sounds, experience your body's pressure on your seat, feel your feet on the floor, and notice your fingers as you hold your phone. If you have thoughts, gently return to listening to background sounds and tuning in to your senses. Once you feel settled, transition to the next page and start writing whatever comes to mind about the decision in the thought boxes. Watch the words appear on the screen, keep feeling the phone in your hand, and listen to any background sounds. Write for a couple of minutes.",
                 style: TextStyle(
                   color: Colors.black,
                   fontSize: 18,
@@ -62,7 +60,7 @@ class _DecisionMap2PageState extends State<DecisionMap2Page> {
                       MaterialPageRoute(
                         builder: (context) => ThoughtPage2(
                           decisionText: DecisionSession.instance.decisionText,
-      initialTimestamp: DecisionSession.instance.timestamp!,
+                          initialTimestamp: widget.initialTimestamp,
                         ),
                       ),
                     );
@@ -72,7 +70,10 @@ class _DecisionMap2PageState extends State<DecisionMap2Page> {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 15,
+                      vertical: 8,
+                    ),
                   ),
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,

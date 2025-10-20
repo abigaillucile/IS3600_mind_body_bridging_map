@@ -95,7 +95,7 @@ class _ThoughtPage2State extends State<ThoughtPage2> {
               children: [
                 const SizedBox(height: 20),
                 const Text(
-                  'Next, take a couple of minutes to jot down whatever thoughts that come to mind about your decision. Put one thought per box and be as specific as you can. Work quickly, without self-editing or any judgment. When you\’re ready to add another thought, tap/click anywhere outside the current box and a new one will appear.',
+                  "Next, take a couple of minutes to jot down whatever thoughts that come to mind about your decision. Put one thought per box and be as specific as you can. Work quickly, without self-editing or any judgment. When you’re ready to add another thought, tap/click anywhere outside the current box and a new one will appear.",
                   style: TextStyle(
                     color: Colors.black,
                     fontSize: 18,
