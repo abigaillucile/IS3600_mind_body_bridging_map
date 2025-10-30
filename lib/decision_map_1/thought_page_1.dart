@@ -2,15 +2,23 @@
 import 'package:flutter/material.dart';
 import 'package:attempt1/decision_map_1/reflection_pages/reflection1.dart';
 import 'package:attempt1/models/decision_session.dart';
+import 'package:attempt1/services/progress_service.dart'; // ← added
+
 
 class ThoughtPage extends StatefulWidget {
   final String? decisionText;
   final DateTime initialTimestamp;
 
+  // ↓↓↓ added
+  final int day;        // ← added
+  final int mapping;    // ← added
+
   const ThoughtPage({
     super.key,
     this.decisionText,
     required this.initialTimestamp,
+    required this.day,        // ← added
+    required this.mapping,    // ← added
   });
 
   @override
@@ -27,6 +35,18 @@ class _ThoughtPageState extends State<ThoughtPage> {
   void initState() {
     super.initState();
     _thoughtFocusNode.addListener(_handleFocusChange);
+
+    // Guard against out-of-order access
+    final unlocked = ProgressService.instance.isUnlocked(widget.day, widget.mapping);
+    if (!unlocked) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('That step is locked.')),
+        );
+        Navigator.pop(context);
+      });
+    }
   }
 
   void _handleFocusChange() {
@@ -42,22 +62,22 @@ class _ThoughtPageState extends State<ThoughtPage> {
   }
 
   void _addThought() {
-  final String newThought = _thoughtController.text.trim();
-  if (newThought.isNotEmpty) {
-    // 🔧 This is the correct spot to add:
-    DecisionSession.instance.thoughts1.add(newThought);
+    final String newThought = _thoughtController.text.trim();
+    if (newThought.isNotEmpty) {
+      // Persist in session model
+      DecisionSession.instance.thoughts1.add(newThought);
 
-    setState(() {
-      _thoughts.add(newThought);
-      _thoughtController.clear();
-      _isAddingThought = false;
-    });
-  } else {
-    setState(() {
-      _isAddingThought = false;
-    });
+      setState(() {
+        _thoughts.add(newThought);
+        _thoughtController.clear();
+        _isAddingThought = false;
+      });
+    } else {
+      setState(() {
+        _isAddingThought = false;
+      });
+    }
   }
-}
 
   @override
   void dispose() {
@@ -69,42 +89,17 @@ class _ThoughtPageState extends State<ThoughtPage> {
 
   @override
   Widget build(BuildContext context) {
-    // String formattedDate = DateFormat(
-    //   'MM/dd/yyyy',
-    // ).format(widget.initialTimestamp);
-    // String formattedTime = DateFormat(
-    //   'hh:mm a',
-    // ).format(widget.initialTimestamp);
-
     return Scaffold(
       appBar: AppBar(
         title: const Text('Decision Map 1'),
         backgroundColor: const Color(0xFF4682B4),
         foregroundColor: Colors.white,
-        // toolbarHeight: 90.0,
-        // backgroundColor: const Color(0xFF4682B4),
-        // centerTitle: true,
-        // title: const Padding(
-        //   padding: EdgeInsets.only(top: 30.0),
-        //   child: Text(
-        //     'Decision Map 1',
-        //     textAlign: TextAlign.center,
-        //     style: TextStyle(
-        //       color: Colors.white,
-        //       fontSize: 25,
-        //       fontFamily: 'Karla',
-        //       fontWeight: FontWeight.w400,
-        //     ),
-        //   ),
-        // ),
       ),
       drawer: Drawer(
         child: Column(children: [DrawerHeader(child: Text('Menu'))]),
       ),
       body: GestureDetector(
-        onTap: () {
-          FocusScope.of(context).unfocus();
-        },
+        onTap: () => FocusScope.of(context).unfocus(),
         child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 50.0, vertical: 20.0),
@@ -125,14 +120,10 @@ class _ThoughtPageState extends State<ThoughtPage> {
                 Center(
                   child: Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 20.0,
-                      horizontal: 20.0,
-                    ),
+                    padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
                     decoration: BoxDecoration(
                       color: const Color(0xFFDDDDDD),
                       borderRadius: BorderRadius.circular(50),
-                      // border: Border.all(color: Colors.grey.shade400),
                     ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
@@ -178,7 +169,6 @@ class _ThoughtPageState extends State<ThoughtPage> {
                 else
                   _buildThoughtInputField(),
                 const SizedBox(height: 30),
-                // The reflection button is now part of the scrollable content
                 Center(
                   child: ElevatedButton(
                     onPressed: () {
@@ -187,7 +177,8 @@ class _ThoughtPageState extends State<ThoughtPage> {
                         MaterialPageRoute(
                           builder: (context) => Reflection1Page(
                             initialTimestamp: widget.initialTimestamp,
-                            
+                            day: widget.day,                // ← pass through
+                            mapping: widget.mapping,        // ← pass through
                           ),
                         ),
                       );
@@ -202,10 +193,7 @@ class _ThoughtPageState extends State<ThoughtPage> {
                     child: const Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          'Reflection',
-                          style: TextStyle(color: Colors.white, fontSize: 16),
-                        ),
+                        Text('Reflection', style: TextStyle(color: Colors.white, fontSize: 16)),
                         Icon(Icons.arrow_forward, color: Colors.white, size: 16),
                       ],
                     ),
@@ -293,7 +281,7 @@ class _ThoughtPageState extends State<ThoughtPage> {
         keyboardType: TextInputType.multiline,
         onSubmitted: (value) {
           _addThought();
-          FocusScope.of(context).unfocus(); // Added to dismiss keyboard and save
+          FocusScope.of(context).unfocus();
         },
         decoration: const InputDecoration(
           border: InputBorder.none,

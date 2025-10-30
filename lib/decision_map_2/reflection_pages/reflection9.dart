@@ -1,17 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:attempt1/decision_map_2/reflection_pages/reflection10.dart';
 import 'package:attempt1/models/decision_session.dart';
-// was reflection 6
+
 class Reflection9Page extends StatefulWidget {
   final DateTime initialTimestamp;
 
-  const Reflection9Page({super.key, required this.initialTimestamp});
+  // ↓ added
+  final int day;
+  final int mapping;
+
+  const Reflection9Page({
+    super.key,
+    required this.initialTimestamp,
+    required this.day,       // ← added
+    required this.mapping,   // ← added
+  });
 
   @override
-  State<Reflection9Page> createState() => _Reflection6PageState();
+  State<Reflection9Page> createState() => _Reflection9PageState(); // ← fixed name
 }
 
-class _Reflection6PageState extends State<Reflection9Page> {
+class _Reflection9PageState extends State<Reflection9Page> {        // ← fixed name
   final TextEditingController _responseController = TextEditingController();
 
   @override
@@ -22,36 +31,13 @@ class _Reflection6PageState extends State<Reflection9Page> {
 
   @override
   Widget build(BuildContext context) {
-    // String formattedDate = DateFormat(
-    //   'MM/dd/yyyy',
-    // ).format(widget.initialTimestamp);
-    // String formattedTime = DateFormat(
-    //   'hh:mm a',
-    // ).format(widget.initialTimestamp);
-
     return Scaffold(
       appBar: AppBar(
         title: const Text('Reflection'),
         backgroundColor: const Color(0xFF4682B4),
         foregroundColor: Colors.white,
-        // toolbarHeight: 90.0,
-        // backgroundColor: const Color(0xFF4682B4),
-        // centerTitle: true,
-        // title: const Padding(
-        //   padding: EdgeInsets.only(top: 30.0),
-        //   child: Text(
-        //     'Reflection',
-        //     textAlign: TextAlign.center,
-        //     style: TextStyle(
-        //       color: Colors.white,
-        //       fontSize: 25,
-        //       fontFamily: 'Karla',
-        //       fontWeight: FontWeight.w700,
-        //     ),
-        //   ),
-        // ),
       ),
-      drawer: Drawer(
+      drawer: const Drawer(
         child: Column(children: [DrawerHeader(child: Text('Menu'))]),
       ),
       body: SingleChildScrollView(
@@ -61,8 +47,8 @@ class _Reflection6PageState extends State<Reflection9Page> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 20),
-              Center(
-                child: const Text(
+              const Center(
+                child: Text(
                   '5 of 7',
                   style: TextStyle(
                     color: Colors.black,
@@ -85,14 +71,10 @@ class _Reflection6PageState extends State<Reflection9Page> {
               const SizedBox(height: 30),
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(
-                  vertical: 20.0,
-                  horizontal: 20.0,
-                ),
+                padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
                 decoration: BoxDecoration(
                   color: const Color(0xFFDDDDDD),
                   borderRadius: BorderRadius.circular(10),
-                  // border: Border.all(color: Colors.grey.shade400),
                 ),
                 child: TextField(
                   controller: _responseController,
@@ -131,29 +113,21 @@ class _Reflection6PageState extends State<Reflection9Page> {
                       MaterialPageRoute(
                         builder: (context) => Reflection10Page(
                           initialTimestamp: widget.initialTimestamp,
+                          day: widget.day,           // ← pass through
+                          mapping: widget.mapping,   // ← pass through
                         ),
                       ),
                     );
                   },
-
-                  // next step button
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color.fromARGB(255, 73, 153, 218),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 15,
-                      vertical: 8,
-                    ),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                    padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
                   ),
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
-                        'Next Question',
-                        style: TextStyle(color: Colors.white, fontSize: 16),
-                      ),
+                      Text('Next Question', style: TextStyle(color: Colors.white, fontSize: 16)),
                       Icon(Icons.arrow_forward, color: Colors.white, size: 16),
                     ],
                   ),

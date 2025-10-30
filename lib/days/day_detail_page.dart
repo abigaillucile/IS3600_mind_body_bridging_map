@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:attempt1/services/progress_service.dart';
+import 'package:attempt1/decision_map_1/decision_map1.dart'; // ← added
 
 class DayDetailPage extends StatelessWidget {
   final int day;
@@ -36,12 +37,19 @@ class DayDetailPage extends StatelessWidget {
                       : const Icon(Icons.lock),
               onTap: unlocked
                   ? () async {
-                      // Example action: mark complete for demo
-                      await ProgressService.instance.complete(day, mapping);
-                      // ignore: use_build_context_synchronously
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Marked Day $day • Map $mapping complete')),
-                      );
+                      // Start this mapping session, then route into the intro page
+                      await ProgressService.instance.beginMapping(day, mapping);
+                      if (context.mounted) {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => DecisionMap1Page(
+                              day: day,           // ← pass through
+                              mapping: mapping,   // ← pass through
+                            ),
+                          ),
+                        );
+                      }
                     }
                   : null,
             ),

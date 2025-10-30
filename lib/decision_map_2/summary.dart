@@ -1,11 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:attempt1/services/pdf_service.dart';
+import 'package:attempt1/days/day_detail_page.dart';
 
 class SummaryPage extends StatelessWidget {
   final DateTime initialTimestamp;
 
-  const SummaryPage({super.key, required this.initialTimestamp});
+  // ↓ added
+  final int day;
+  final int mapping;
+
+  const SummaryPage({
+    super.key,
+    required this.initialTimestamp,
+    required this.day,       // ← added
+    required this.mapping,   // ← added
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -15,11 +25,9 @@ class SummaryPage extends StatelessWidget {
     return Scaffold(
       body: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            maxWidth: 720,
-          ), // tweak width as you like
+          constraints: const BoxConstraints(maxWidth: 720),
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(20), // moved padding here
+            padding: const EdgeInsets.all(20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
@@ -40,15 +48,9 @@ class SummaryPage extends StatelessWidget {
                   style: const TextStyle(fontSize: 16, color: Colors.grey),
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 40),
-                const Text(
-                  'All your decisions, thoughts, and reflections are now complete.',
-                  style: TextStyle(fontSize: 18, fontStyle: FontStyle.italic),
-                  textAlign: TextAlign.center,
-                ),
                 const SizedBox(height: 50),
 
-                // Buttons...
+                // Keep your existing PDF button as-is
                 const SizedBox(height: 20),
                 ElevatedButton(
                   onPressed: () async {
@@ -65,26 +67,15 @@ class SummaryPage extends StatelessWidget {
                     style: TextStyle(color: Colors.white, fontSize: 16),
                   ),
                 ),
-                // const SizedBox(height: 20),
-                // ElevatedButton(
-                //   onPressed: () async {
-                //     await PdfService.instance.downloadCombinedTextPdf();
-                //   },
-                //   style: ElevatedButton.styleFrom(
-                //     backgroundColor: const Color(0xFF4682B4),
-                //     shape: RoundedRectangleBorder(
-                //       borderRadius: BorderRadius.circular(10),
-                //     ),
-                //   ),
-                //   child: const Text(
-                //     'Download Text Report PDF',
-                //     style: TextStyle(color: Colors.white, fontSize: 16),
-                //   ),
-                // ),
+
                 const SizedBox(height: 50),
                 ElevatedButton(
                   onPressed: () {
-                    Navigator.popUntil(context, (route) => route.isFirst);
+                    // Return to the Day detail you came from
+                    Navigator.of(context).pushAndRemoveUntil(
+                      MaterialPageRoute(builder: (_) => DayDetailPage(day: day)),
+                      (route) => route.isFirst,
+                    );
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color.fromARGB(255, 73, 153, 218),

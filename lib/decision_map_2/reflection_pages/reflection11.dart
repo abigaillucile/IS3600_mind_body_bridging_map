@@ -2,17 +2,28 @@ import 'package:flutter/material.dart';
 import 'package:attempt1/decision_map_2/summary.dart';
 import 'package:attempt1/services/session_repository.dart';
 import 'package:attempt1/models/decision_session.dart';
+import 'package:attempt1/services/progress_service.dart'; // ← added
 
 class Reflection11Page extends StatefulWidget {
   final DateTime initialTimestamp;
 
-  const Reflection11Page({super.key, required this.initialTimestamp});
+  // ↓ added
+  final int day;
+  final int mapping;
+
+  const Reflection11Page({
+    super.key,
+    required this.initialTimestamp,
+    required this.day, // ← added
+    required this.mapping, // ← added
+  });
 
   @override
-  State<Reflection11Page> createState() => _Reflection8PageState();
+  State<Reflection11Page> createState() => _Reflection11PageState(); // ← fixed
 }
 
-class _Reflection8PageState extends State<Reflection11Page> {
+class _Reflection11PageState extends State<Reflection11Page> {
+  // ← fixed
   final TextEditingController _responseController = TextEditingController();
 
   @override
@@ -29,7 +40,7 @@ class _Reflection8PageState extends State<Reflection11Page> {
         backgroundColor: const Color(0xFF4682B4),
         foregroundColor: Colors.white,
       ),
-      drawer: Drawer(
+      drawer: const Drawer(
         child: Column(children: [DrawerHeader(child: Text('Menu'))]),
       ),
       body: SingleChildScrollView(
@@ -100,12 +111,11 @@ class _Reflection8PageState extends State<Reflection11Page> {
               Center(
                 child: ElevatedButton(
                   onPressed: () async {
-                    // Save the final reflection into the singleton.
-                    // Use the key name you want to keep consistent in Firestore.
+                    // Save final reflection answer locally.
                     DecisionSession.instance.reflections['reflection11'] =
                         _responseController.text.trim();
 
-                    // Show a simple blocking loader.
+                    // Blocking loader.
                     showDialog(
                       context: context,
                       barrierDismissible: false,
@@ -114,24 +124,34 @@ class _Reflection8PageState extends State<Reflection11Page> {
                     );
 
                     try {
+                      // Persist session to backend.
                       await SessionRepository.instance.submitCurrentSession();
 
-                      // Dismiss the loader.
+                      // Mark this mapping complete for gating (local unlocks).
+                      await ProgressService.instance.complete(
+                        widget.day,
+                        widget.mapping,
+                      );
+
+                      // Close loader.
                       if (context.mounted) Navigator.of(context).pop();
 
-                      // Navigate to Summary (use the timestamp you passed in).
+                      // Go to Summary.
                       if (context.mounted) {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
                             builder: (_) => SummaryPage(
                               initialTimestamp: widget.initialTimestamp,
+                              day: widget.day, // ← add
+                              mapping: widget.mapping,
                             ),
                           ),
                         );
                       }
                     } catch (e) {
-                      if (context.mounted) Navigator.of(context).pop(); // close loader
+                      if (context.mounted)
+                        Navigator.of(context).pop(); // close loader
                       if (context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(content: Text('Could not save session: $e')),

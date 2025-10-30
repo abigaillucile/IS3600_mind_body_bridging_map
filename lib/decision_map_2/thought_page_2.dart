@@ -6,10 +6,16 @@ class ThoughtPage2 extends StatefulWidget {
   final String? decisionText;
   final DateTime initialTimestamp;
 
+  // ↓ added
+  final int day;
+  final int mapping;
+
   const ThoughtPage2({
     super.key,
     this.decisionText,
     required this.initialTimestamp,
+    required this.day,       // ← added
+    required this.mapping,   // ← added
   });
 
   @override
@@ -68,7 +74,6 @@ class _ThoughtPage2State extends State<ThoughtPage2> {
 
   @override
   Widget build(BuildContext context) {
-    // Prefer the passed decisionText; fall back to singleton; else placeholder.
     final String decisionToShow =
         (widget.decisionText?.trim().isNotEmpty == true)
             ? widget.decisionText!.trim()
@@ -82,10 +87,10 @@ class _ThoughtPage2State extends State<ThoughtPage2> {
         backgroundColor: const Color(0xFF4682B4),
         foregroundColor: Colors.white,
       ),
-      drawer: Drawer(
-        child: Column(children: const [DrawerHeader(child: Text('Menu'))]),
+      drawer: const Drawer(
+        child: Column(children: [DrawerHeader(child: Text('Menu'))]),
       ),
-      body: GestureDetector( // ← match Map 1 behavior
+      body: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         child: SingleChildScrollView(
           child: Padding(
@@ -162,6 +167,8 @@ class _ThoughtPage2State extends State<ThoughtPage2> {
                         MaterialPageRoute(
                           builder: (context) => Reflection5Page(
                             initialTimestamp: widget.initialTimestamp,
+                            day: widget.day,             // ← pass through
+                            mapping: widget.mapping,     // ← pass through
                           ),
                         ),
                       );
@@ -176,10 +183,7 @@ class _ThoughtPage2State extends State<ThoughtPage2> {
                     child: const Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          'Reflection',
-                          style: TextStyle(color: Colors.white, fontSize: 16),
-                        ),
+                        Text('Reflection', style: TextStyle(color: Colors.white, fontSize: 16)),
                         Icon(Icons.arrow_forward, color: Colors.white, size: 16),
                       ],
                     ),
@@ -265,7 +269,7 @@ class _ThoughtPage2State extends State<ThoughtPage2> {
         textAlign: TextAlign.start,
         maxLines: null,
         keyboardType: TextInputType.multiline,
-        onSubmitted: (value) {           // ← match Map 1 behavior
+        onSubmitted: (value) {
           _addThought();
           FocusScope.of(context).unfocus();
         },
