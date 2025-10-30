@@ -1,10 +1,9 @@
-// lib/services/progress_service.dart
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Tracks local progress for the 5-day x 3-mapping flow using SharedPreferences.
 /// - Unlock/complete per (day, mapping)
-/// - Persist a last-session key (e.g. "day2_map3") for resume
-/// - Sensible defaults: Day 1 / Mapping 1 is unlocked by default; all others locked
+/// - Persist a last-session key (e.g., "day2_map3") for resume
+/// - Default: Day 1 / Mapping 1 is unlocked
 class ProgressService {
   ProgressService._();
   static final ProgressService instance = ProgressService._();
@@ -27,7 +26,7 @@ class ProgressService {
   static const String _kCurrentMapping = 'current_mapping';
 
   // -------------------------
-  // Defaults / Guards
+  // Guards
   // -------------------------
   void _ensureInit() {
     if (_prefs == null) {
@@ -37,21 +36,23 @@ class ProgressService {
     }
   }
 
-  /// Returns true if (day, mapping) is unlocked.
-  /// By default, Day 1 / Mapping 1 is unlocked (first step of the whole program).
+  // -------------------------
+  // Queries
+  // -------------------------
   bool isUnlocked(int day, int mapping) {
     _ensureInit();
-    if (day == 1 && mapping == 1) return true;
+    if (day == 1 && mapping == 1) return true; // default unlocked start
     return _prefs!.getBool(_kUnlocked(day, mapping)) ?? false;
   }
 
-  /// Returns true if (day, mapping) is completed.
   bool isCompleted(int day, int mapping) {
     _ensureInit();
     return _prefs!.getBool(_kCompleted(day, mapping)) ?? false;
   }
 
-  /// Unlock a specific (day, mapping).
+  // -------------------------
+  // Mutations
+  // -------------------------
   Future<void> unlock(int day, int mapping) async {
     _ensureInit();
     await _prefs!.setBool(_kUnlocked(day, mapping), true);
@@ -75,10 +76,8 @@ class ProgressService {
   }
 
   // -------------------------
-  // Resume / Session key
+  // Session helpers
   // -------------------------
-  /// Store something like "day2_map3" while a mapping flow is in progress,
-  /// so you can resume later.
   Future<void> setSessionKey(String? key) async {
     _ensureInit();
     if (key == null || key.isEmpty) {
@@ -93,8 +92,6 @@ class ProgressService {
     return _prefs!.getString(_kLastSessionKey);
   }
 
-  /// Convenience: call when the user taps a Mapping card to begin.
-  /// This stores the "current" selection and a sessionKey for resume.
   Future<void> beginMapping(int day, int mapping) async {
     _ensureInit();
     await _prefs!.setInt(_kCurrentDay, day);
@@ -112,21 +109,7 @@ class ProgressService {
     return _prefs!.getInt(_kCurrentMapping);
   }
 
-  /// Clear the "current" selection and last session key.
-  Future<void> clearCurrentSelection() async {
-    _ensureInit();
-    await _prefs!.remove(_kCurrentDay);
-    await _prefs!.remove(_kCurrentMapping);
-    await _prefs!.remove(_kLastSessionKey);
-  }
-
-  // -------------------------
-  // Utilities
-  // -------------------------
-
-  /// Returns the first (day, mapping) that is unlocked but not completed.
-  /// If everything finished, returns null.
-  /// Useful to auto-scroll / auto-resume the next actionable step.
+  /// First unlocked-but-not-completed (day, mapping), or null if all done.
   Map<String, int>? firstActionableStep() {
     _ensureInit();
     for (var d = 1; d <= 5; d++) {
@@ -139,7 +122,7 @@ class ProgressService {
     return null;
   }
 
-  /// Nukes all progress (use with caution, e.g., for a "Reset all" dev tool).
+  /// Reset all progress; re-unlocks Day 1 / Mapping 1.
   Future<void> resetAll() async {
     _ensureInit();
     final keysToRemove = <String>[];
@@ -155,7 +138,6 @@ class ProgressService {
       await _prefs!.remove(k);
     }
 
-    // Re-establish default: Day 1 / Mapping 1 unlocked
-    await unlock(1, 1);
+    await unlock(1, 1); // default starting point
   }
 }

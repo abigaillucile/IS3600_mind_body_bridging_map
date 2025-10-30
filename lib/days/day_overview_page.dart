@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:attempt1/services/progress_service.dart';
-import 'package:attempt1/days/day_detail_page.dart'; // we'll create this next
+import 'package:attempt1/days/day_detail_page.dart';
 
 class DayOverviewPage extends StatelessWidget {
   const DayOverviewPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // Keep the look/feel consistent with the rest of your app
     return Scaffold(
       appBar: AppBar(
         title: const Text('Training — Days 1–5'),
@@ -40,8 +39,10 @@ class DayOverviewPage extends StatelessWidget {
                   const SizedBox(height: 24),
                   ...List.generate(5, (i) {
                     final day = i + 1;
-                    final unlocked = ProgressService.instance.isDayUnlocked(day);
-                    final complete = ProgressService.instance.isDayComplete(day);
+                    // Day unlocked if Mapping 1 is unlocked
+                    final unlocked = ProgressService.instance.isUnlocked(day, 1);
+                    // Day complete if Mapping 3 is completed
+                    final complete = ProgressService.instance.isCompleted(day, 3);
 
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 14.0),
@@ -58,7 +59,7 @@ class DayOverviewPage extends StatelessWidget {
                                   ),
                                 );
                               }
-                            : null, // locked: do nothing
+                            : null,
                       ),
                     );
                   }),
