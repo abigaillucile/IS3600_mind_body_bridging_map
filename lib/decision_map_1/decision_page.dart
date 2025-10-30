@@ -1,11 +1,20 @@
-// lib/decision_page.dart
+// lib/decision_map_1/decision_page.dart
 import 'package:flutter/material.dart';
 import 'package:attempt1/models/decision_session.dart';
 import 'package:attempt1/decision_map_1/thought_page_1.dart';
+import 'package:attempt1/services/progress_service.dart'; // ← added
 
 class DecisionPage extends StatefulWidget {
-  const DecisionPage({super.key, this.initialTimestamp}); // ← accepts optional timestamp
-  final DateTime? initialTimestamp;                        // ← added field
+  const DecisionPage({
+    super.key,
+    required this.day, // ← added
+    required this.mapping, // ← added
+    this.initialTimestamp,
+  });
+
+  final int day; // ← added
+  final int mapping; // ← added
+  final DateTime? initialTimestamp;
 
   @override
   State<DecisionPage> createState() => _DecisionPageState();
@@ -13,14 +22,27 @@ class DecisionPage extends StatefulWidget {
 
 class _DecisionPageState extends State<DecisionPage> {
   final TextEditingController _decisionController = TextEditingController();
-
   late DateTime _initialTimestamp;
 
   @override
   void initState() {
     super.initState();
-    // Use the timestamp passed from DecisionMap1Page, or fall back to "now"
-    _initialTimestamp = widget.initialTimestamp ?? DateTime.now(); // ← updated
+    _initialTimestamp = widget.initialTimestamp ?? DateTime.now();
+
+    // Guard: prevent out-of-order access (required)
+    final unlocked = ProgressService.instance.isUnlocked(
+      widget.day,
+      widget.mapping,
+    );
+    if (!unlocked) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('That step is locked.')));
+        Navigator.pop(context);
+      });
+    }
   }
 
   @override
@@ -31,7 +53,6 @@ class _DecisionPageState extends State<DecisionPage> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       appBar: AppBar(
         title: const Text('Decision Map 1'),
@@ -39,16 +60,15 @@ class _DecisionPageState extends State<DecisionPage> {
         foregroundColor: Colors.white,
       ),
       drawer: Drawer(
-        child: Column(children: [DrawerHeader(child: Text('Menu'))],)
+        child: Column(children: [DrawerHeader(child: Text('Menu'))]),
       ),
-      body: SingleChildScrollView( // <--- Added SingleChildScrollView here
+      body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 50.0, vertical: 20.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 20),
-              // Text Instruction
               const Text(
                 'Think of a current decision that you have to make. Type it in the oval below. Work quickly, without self-editing or any judgment.',
                 style: TextStyle(
@@ -59,11 +79,13 @@ class _DecisionPageState extends State<DecisionPage> {
                 ),
               ),
               const SizedBox(height: 30),
-              // Oval Text Input Field
               Center(
                 child: Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 20.0,
+                    horizontal: 20.0,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFDDDDDD),
                     borderRadius: BorderRadius.circular(50),
@@ -112,27 +134,31 @@ class _DecisionPageState extends State<DecisionPage> {
               Center(
                 child: ElevatedButton(
                   onPressed: () {
-                    DecisionSession.instance.decisionText = _decisionController.text;
-                    // If you want the singleton to also hold this same timestamp, uncomment:
-                    // DecisionSession.instance.timestamp = _initialTimestamp;
+                    DecisionSession.instance.decisionText =
+                        _decisionController.text;
+                    // DecisionSession.instance.timestamp = _initialTimestamp; // optional
 
                     Navigator.push(
                       context,
                       MaterialPageRoute(
                         builder: (context) => ThoughtPage(
+                          day: widget.day, 
+                          mapping: widget.mapping,
                           decisionText: _decisionController.text,
                           initialTimestamp: _initialTimestamp,
                         ),
                       ),
                     );
                   },
-                  // next step button 
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color.fromARGB(255, 73, 153, 218),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 15,
+                      vertical: 8,
+                    ),
                   ),
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
