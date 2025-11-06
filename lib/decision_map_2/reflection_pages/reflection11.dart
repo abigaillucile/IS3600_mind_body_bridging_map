@@ -150,8 +150,9 @@ class _Reflection11PageState extends State<Reflection11Page> {
                         );
                       }
                     } catch (e) {
-                      if (context.mounted)
+                      if (context.mounted) {
                         Navigator.of(context).pop(); // close loader
+                      }
                       if (context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(content: Text('Could not save session: $e')),
