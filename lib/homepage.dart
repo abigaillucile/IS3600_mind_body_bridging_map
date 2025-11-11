@@ -41,10 +41,10 @@ class _MyHomePageState extends State<MyHomePage> {
             ),
             ElevatedButton(
               onPressed: () {
-                Navigator.push(
-                  context,
+                Navigator.of(context).pushReplacement(
                   MaterialPageRoute(
-                    builder: (_) => const DayOverviewPage(), // ← no timestamp here
+                    settings: const RouteSettings(name: 'DayOverview'),
+                    builder: (_) => const DayOverviewPage(),
                   ),
                 );
               },

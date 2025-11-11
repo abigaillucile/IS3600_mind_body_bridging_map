@@ -49,7 +49,7 @@ class _Reflection7PageState extends State<Reflection7Page> {
               const SizedBox(height: 20),
               const Center(
                 child: Text(
-                  '2 of 7',
+                  '3 of 7',
                   style: TextStyle(
                     color: Colors.black,
                     fontSize: 18,

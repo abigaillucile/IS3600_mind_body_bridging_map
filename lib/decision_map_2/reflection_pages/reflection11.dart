@@ -2,20 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:attempt1/decision_map_2/summary.dart';
 import 'package:attempt1/services/session_repository.dart';
 import 'package:attempt1/models/decision_session.dart';
-import 'package:attempt1/services/progress_service.dart'; // ← added
+import 'package:attempt1/services/progress_service.dart'; 
 
 class Reflection11Page extends StatefulWidget {
   final DateTime initialTimestamp;
 
-  // ↓ added
+
   final int day;
   final int mapping;
 
   const Reflection11Page({
     super.key,
     required this.initialTimestamp,
-    required this.day, // ← added
-    required this.mapping, // ← added
+    required this.day, 
+    required this.mapping,
   });
 
   @override
@@ -23,7 +23,6 @@ class Reflection11Page extends StatefulWidget {
 }
 
 class _Reflection11PageState extends State<Reflection11Page> {
-  // ← fixed
   final TextEditingController _responseController = TextEditingController();
 
   @override

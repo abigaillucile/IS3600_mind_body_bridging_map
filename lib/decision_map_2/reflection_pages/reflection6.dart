@@ -47,7 +47,7 @@ class _Reflection6PageState extends State<Reflection6Page> {
               const SizedBox(height: 20),
               const Center(
                 child: Text(
-                  '3 of 7',
+                  '2 of 7',
                   style: TextStyle(
                     color: Colors.black,
                     fontSize: 20,
