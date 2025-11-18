@@ -1,6 +1,7 @@
+import 'package:attempt1/decision_map_1/decision_map1_again.dart';
 import 'package:flutter/material.dart';
 import 'package:attempt1/services/progress_service.dart';
-import 'package:attempt1/decision_map_1/decision_map1.dart'; // ← added
+import 'package:attempt1/decision_map_1/decision_map1_new.dart'; // ← added
 
 class DayDetailPage extends StatelessWidget {
   final int day;
@@ -43,9 +44,9 @@ class DayDetailPage extends StatelessWidget {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (_) => DecisionMap1Page(
-                              day: day,           // ← pass through
-                              mapping: mapping,   // ← pass through
+                            builder: (_) => DecisionMap1againPage(
+                              // day: day,           // ← pass through
+                              // mapping: mapping,   // ← pass through
                             ),
                           ),
                         );

@@ -50,26 +50,30 @@ class _DecisionMap1PageState extends State<DecisionMap1Page> {
         child: Column(children: [DrawerHeader(child: Text('Menu'))]),
       ),
       body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 50.0, vertical: 20.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: const [
-              SizedBox(height: 20),
-              Text(
-                "Before you continue, open yourself to your senses. Listen to background sounds, experience your body's pressure on your seat, feel your feet on the floor, and notice your fingers as you hold your phone. If you have thoughts, gently return to listening to background sounds and tuning in to your senses. Once you feel settled, transition to the next page and start writing whatever comes to mind about the decision in the thought boxes. Watch the words appear on the screen, keep feeling the phone in your hand, and listen to any background sounds. Write for a couple of minutes.",
-                style: TextStyle(
-                  color: Colors.black,
-                  fontSize: 18,
-                  fontFamily: 'Karla',
-                  fontWeight: FontWeight.w400,
-                ),
-              ),
-              SizedBox(height: 50),
-            ],
-          ),
-        ),
-      ),
+        child: Text("Hello")),
+
+
+      // body: SingleChildScrollView(
+      //   child: Padding(
+      //     padding: const EdgeInsets.symmetric(horizontal: 50.0, vertical: 20.0),
+      //     child: Column(
+      //       crossAxisAlignment: CrossAxisAlignment.start,
+      //       children: const [
+      //         SizedBox(height: 20),
+      //         Text(
+      //           "Before you continue, open yourself to your senses. Listen to background sounds, experience your body's pressure on your seat, feel your feet on the floor, and notice your fingers as you hold your phone. If you have thoughts, gently return to listening to background sounds and tuning in to your senses. Once you feel settled, transition to the next page and start writing whatever comes to mind about the decision in the thought boxes. Watch the words appear on the screen, keep feeling the phone in your hand, and listen to any background sounds. Write for a couple of minutes.",
+      //           style: TextStyle(
+      //             color: Colors.black,
+      //             fontSize: 18,
+      //             fontFamily: 'Karla',
+      //             fontWeight: FontWeight.w400,
+      //           ),
+      //         ),
+      //         SizedBox(height: 50),
+      //       ],
+      //     ),
+      //   ),
+      // ),
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.only(bottom: 20.0),
