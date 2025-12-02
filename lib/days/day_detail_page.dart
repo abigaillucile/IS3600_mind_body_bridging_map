@@ -1,7 +1,8 @@
-import 'package:attempt1/decision_map_1/decision_map1_again.dart';
 import 'package:flutter/material.dart';
 import 'package:attempt1/services/progress_service.dart';
-import 'package:attempt1/decision_map_1/decision_map1_new.dart'; // ← added
+// Point this import to the actual file that defines the class you push.
+// If your class is in decision_map1_bare.dart and named `DecisionMap1`, import that:
+import 'package:attempt1/decision_map_1/decision_map1.dart'; // ← adjust if needed
 
 class DayDetailPage extends StatelessWidget {
   final int day;
@@ -28,9 +29,9 @@ class DayDetailPage extends StatelessWidget {
             margin: const EdgeInsets.only(bottom: 12),
             child: ListTile(
               title: Text('Mapping $mapping'),
-              subtitle: Text(unlocked
-                  ? (completed ? 'Completed' : 'Unlocked')
-                  : 'Locked'),
+              subtitle: Text(
+                unlocked ? (completed ? 'Completed' : 'Unlocked') : 'Locked',
+              ),
               trailing: completed
                   ? const Icon(Icons.check_circle, color: Colors.green)
                   : unlocked
@@ -38,15 +39,15 @@ class DayDetailPage extends StatelessWidget {
                       : const Icon(Icons.lock),
               onTap: unlocked
                   ? () async {
-                      // Start this mapping session, then route into the intro page
                       await ProgressService.instance.beginMapping(day, mapping);
                       if (context.mounted) {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (_) => DecisionMap1againPage(
-                              // day: day,           // ← pass through
-                              // mapping: mapping,   // ← pass through
+                            // If your intro class is `DecisionMap1` in decision_map1_bare.dart:
+                            builder: (_) => DecisionMap1(
+                              day: day,
+                              mapping: mapping,
                             ),
                           ),
                         );

@@ -31,22 +31,6 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'admApp',
-      // theme: ThemeData(
-      //   useMaterial3: true,
-      //   colorScheme: const ColorScheme(
-      //     brightness: Brightness.light,
-      //     primary: Color(0xFF4682B4),
-      //     onPrimary: Color(0xFF4682B4),
-      //     primaryContainer: Color(0xFF1F4466),
-      //     onPrimaryContainer: Colors.white,
-      //     secondary: Color(0xFF4A89B3),
-      //     onSecondary: Colors.white,
-      //     surface: Colors.white,
-      //     onSurface: Colors.black,
-      //     error: Colors.red,
-      //     onError: Colors.white,
-      //   ),
-      // ),
       home: const MyHomePage(title: 'Home'),
     );
   }
