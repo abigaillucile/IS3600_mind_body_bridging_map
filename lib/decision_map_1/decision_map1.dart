@@ -6,7 +6,8 @@ class DecisionMap1 extends StatefulWidget {
   final int day;
   final int mapping;
 
-  const DecisionMap1({Key? key, required this.day, required this.mapping}) : super(key: key);
+  const DecisionMap1({Key? key, required this.day, required this.mapping})
+      : super(key: key);
 
   @override
   _DecisionMap1State createState() => _DecisionMap1State();
@@ -49,42 +50,44 @@ class _DecisionMap1State extends State<DecisionMap1> {
                 ),
               ),
               const SizedBox(height: 50),
-            ],
-          ),
-        ),
-      ),
-      bottomNavigationBar: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.only(bottom: 20.0),
-          child: Center(
-            child: ElevatedButton(
-              onPressed: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => DecisionPage(
-                      day: widget.day,
-                      mapping: widget.mapping,
-                      initialTimestamp: _initialTimestamp,
+              Center(
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => DecisionPage(
+                          day: widget.day,
+                          mapping: widget.mapping,
+                          initialTimestamp: _initialTimestamp,
+                        ),
+                      ),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF4999DA),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 15,
+                      vertical: 8,
                     ),
                   ),
-                );
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF4999DA),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Continue',
+                        style: TextStyle(color: Colors.white, fontSize: 16),
+                      ),
+                      SizedBox(width: 6),
+                      Icon(Icons.arrow_forward, color: Colors.white, size: 16),
+                    ],
+                  ),
                 ),
-                padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
               ),
-              child: const Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text('Continue', style: TextStyle(color: Colors.white, fontSize: 16)),
-                  SizedBox(width: 6),
-                  Icon(Icons.arrow_forward, color: Colors.white, size: 16),
-                ],
-              ),
-            ),
+              const SizedBox(height: 20),
+            ],
           ),
         ),
       ),
