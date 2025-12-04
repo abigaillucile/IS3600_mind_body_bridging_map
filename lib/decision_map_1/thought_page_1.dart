@@ -30,7 +30,7 @@ class _ThoughtPageState extends State<ThoughtPage> {
   bool _isAddingThought = false;
   final FocusNode _thoughtFocusNode = FocusNode();
 
-  // ***** NEW: helper to detect Day 3, Map 1 or 3 for special copy *****
+  // helper to detect Day 3, Map 1 or 3 for special copy
   bool get _isDay3Special =>
       widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3);
 
@@ -93,18 +93,24 @@ class _ThoughtPageState extends State<ThoughtPage> {
 
   @override
   Widget build(BuildContext context) {
-    // ***** NEW: default guidance (all days/maps except Day 3 Map 1/3) *****
+    // default guidance (all days/maps except Day 3 Map 1/3)
     const String defaultGuidance =
         "Next, take a couple of minutes to jot down whatever thoughts that come to mind about your decision. "
         "Put one thought per box and be as specific as you can. Work quickly, without self-editing or any judgment. "
         "When you’re ready to add another thought, tap/click anywhere outside the current box and a new one will appear.";
 
-    // ***** NEW: Day 3 (Map 1 or 3) specific guidance — put your actual copy here *****
+    // Day 3 (Map 1 or 3) specific guidance — your custom text can replace this later
     const String day3Guidance =
-        "TODO(day3) Day 3 (Map 1 or Map 3) guidance for Thought Page 1 goes here…";
+        "Next, take a couple of minutes to jot down whatever thoughts come to mind about the difficulty around the oval. Put one thought per box and be as specific as you can. Work quickly, without self-editing or any judgment. When you’re ready to add another thought, tap/click anywhere outside the current box and a new one will appear.";
 
-    // ***** NEW: choose which guidance to show *****
+    // choose which guidance to show (unchanged from your version)
     final String guidanceText = _isDay3Special ? day3Guidance : defaultGuidance;
+
+    // >>> MINIMAL CHANGE START: swap 'Decision' bubble to 'Difficulty' on Day 3 Map 1/3
+    final String bubbleLabel = _isDay3Special ? 'Difficulty' : 'Decision';
+    final String centerText = widget.decisionText ??
+        (_isDay3Special ? 'No difficulty entered.' : 'No decision entered.');
+    // <<< MINIMAL CHANGE END
 
     return Scaffold(
       appBar: AppBar(
@@ -125,7 +131,7 @@ class _ThoughtPageState extends State<ThoughtPage> {
               children: [
                 const SizedBox(height: 20),
 
-                // ***** CHANGED: this instruction block now uses conditional guidanceText *****
+                // instruction block using conditional guidanceText
                 Text(
                   guidanceText,
                   style: const TextStyle(
@@ -149,9 +155,10 @@ class _ThoughtPageState extends State<ThoughtPage> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Text(
-                          'Decision',
-                          style: TextStyle(
+                        // >>> MINIMAL CHANGE: was const Text('Decision')
+                        Text(
+                          bubbleLabel,
+                          style: const TextStyle(
                             color: Colors.black,
                             fontSize: 20,
                             fontFamily: 'Karla',
@@ -159,8 +166,9 @@ class _ThoughtPageState extends State<ThoughtPage> {
                           ),
                         ),
                         const SizedBox(height: 10),
+                        // >>> MINIMAL CHANGE: was widget.decisionText ?? 'No decision entered.'
                         Text(
-                          widget.decisionText ?? 'No decision entered.',
+                          centerText,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: Colors.grey.shade800,

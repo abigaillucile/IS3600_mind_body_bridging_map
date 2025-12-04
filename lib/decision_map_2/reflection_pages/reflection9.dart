@@ -45,7 +45,7 @@ class _Reflection9PageState extends State<Reflection9Page> {
   Widget build(BuildContext context) {
     // ✨ NEW: Conditional prompt (you will paste your real day-3 text below)
     final String prompt = _isDay3Alt
-        ? 'DAY 3 (Map 1/3) — PLACEHOLDER: Provide the special Reflection 9 prompt text for Day 3 here.'
+        ? 'Describe which of your thinking modes is dominant on your maps:'
         : 'Describe the changes in your thinking, feeling, and actions between map 1 and map 2:';
 
     return Scaffold(

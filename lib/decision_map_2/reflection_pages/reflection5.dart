@@ -46,7 +46,7 @@ class _Reflection5PageState extends State<Reflection5Page> {        // ← fixed
   Widget build(BuildContext context) {
     // ✨ NEW: Conditionally override the prompt for Day 3 (placeholder text shown — replace with your exact copy)
     final String promptText = _isDay3Alt
-        ? 'DAY 3 — REFLECTION 5 (PLACEHOLDER): Provide the Day 3-specific prompt here.'
+        ? 'Is your mind cluttered or clear?'
         : 'Is your mind cluttered or clear?';
 
     return Scaffold(

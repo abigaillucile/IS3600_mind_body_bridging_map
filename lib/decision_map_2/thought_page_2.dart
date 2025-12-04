@@ -96,7 +96,7 @@ class _ThoughtPage2State extends State<ThoughtPage2> {
 
     // Conditional pre-writing guidance (placeholder kept as-is)
     final String guidance = _isDay3Alt
-        ? 'DAY 3 (Map 1/3) — PLACEHOLDER: Provide the special pre-writing guidance for Day 3 here.'
+        ? 'Next, take a couple of minutes to jot down whatever thoughts come to mind about the difficulty around the oval. Put one thought per box and be as specific as you can. Work quickly, without self-editing or any judgment. When you’re ready to add another thought, tap/click anywhere outside the current box and a new one will appear.'
         : "Next, take a couple of minutes to jot down whatever thoughts that come to mind about your decision. Put one thought per box and be as specific as you can. Work quickly, without self-editing or any judgment. When you’re ready to add another thought, tap/click anywhere outside the current box and a new one will appear.";
 
     // ✨ MINIMAL CHANGE: compute bubble label + center text

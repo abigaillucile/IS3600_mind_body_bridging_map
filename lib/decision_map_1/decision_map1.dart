@@ -36,7 +36,7 @@ class _DecisionMap1State extends State<DecisionMap1> {
 
     // ***** NEW: Day 3 (Map 1 or 3) special intro text — put your actual copy here *****
     const String day3Intro =
-        "TODO(day3) Decision Map 1/3 intro text goes here…";
+        "Welcome! This mapping will be different than the others. Rather than identifying a decision, you will identify a difficulty you have been facing while completing the training. As before, the importance of the difficulty that you choose to work on doesn't matter. The aim of mind-body mapping is not to strive for a perfect outcome, mindfulness, or a quiet mind, but rather to do the exercises and gain awareness of your dominant thinking mode. The transformative power of this training comes from consistently doing mind-body mapping exercises and recognizing the signs of your impaired functioning thinking mode. These scientifically designed exercises, done consistently, will automatically rewire your brain, liberate your innate decision-making abilities, and optimize your performance in daily activities. When you are ready to begin, click \"Continue\".";
 
     // ***** NEW: choose which intro to show based on day/mapping *****
     final introText = _isDay3Special ? day3Intro : defaultIntro;
@@ -48,8 +48,9 @@ class _DecisionMap1State extends State<DecisionMap1> {
         foregroundColor: Colors.white,
       ),
       // (unchanged) simple drawer stub
-      drawer:
-          const Drawer(child: Column(children: [DrawerHeader(child: Text('Menu'))])),
+      drawer: const Drawer(
+        child: Column(children: [DrawerHeader(child: Text('Menu'))]),
+      ),
       body: SingleChildScrollView(
         child: Padding(
           padding:
@@ -69,46 +70,53 @@ class _DecisionMap1State extends State<DecisionMap1> {
                 ),
               ),
               const SizedBox(height: 50),
-            ],
-          ),
-        ),
-      ),
-      bottomNavigationBar: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.only(bottom: 20.0),
-          child: Center(
-            child: ElevatedButton(
-              onPressed: () {
-                // ***** CHANGED: pass through day/mapping AND the preserved _initialTimestamp *****
-                Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => DecisionPage(
-                      day: widget.day,                 // ← passes current day
-                      mapping: widget.mapping,         // ← passes current mapping
-                      initialTimestamp: _initialTimestamp, // ← stable timestamp for this flow
+
+              // ✅ NEW: Button moved into the body to match Map 2 UI layout
+              Center(
+                child: ElevatedButton(
+                  onPressed: () {
+                    // ***** CHANGED: pass through day/mapping AND the preserved _initialTimestamp *****
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => DecisionPage(
+                          day: widget.day, // ← passes current day
+                          mapping:
+                              widget.mapping, // ← passes current mapping
+                          initialTimestamp:
+                              _initialTimestamp, // ← stable timestamp for this flow
+                        ),
+                      ),
+                    );
+                  },
+                  // Match Map 2 button style
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor:
+                        const Color.fromARGB(255, 73, 153, 218),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 15,
+                      vertical: 8,
                     ),
                   ),
-                );
-              },
-              // (unchanged) button style & label
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF4999DA),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Continue',
+                        style: TextStyle(color: Colors.white, fontSize: 16),
+                      ),
+                      SizedBox(width: 6),
+                      Icon(Icons.arrow_forward,
+                          color: Colors.white, size: 16),
+                    ],
+                  ),
                 ),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
               ),
-              child: const Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text('Continue',
-                      style: TextStyle(color: Colors.white, fontSize: 16)),
-                  SizedBox(width: 6),
-                  Icon(Icons.arrow_forward, color: Colors.white, size: 16),
-                ],
-              ),
-            ),
+
+              const SizedBox(height: 20),
+            ],
           ),
         ),
       ),

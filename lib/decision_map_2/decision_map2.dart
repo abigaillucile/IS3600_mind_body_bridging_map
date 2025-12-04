@@ -37,10 +37,14 @@ class _DecisionMap2PageState extends State<DecisionMap2Page> {
     // ✅ Day-3-only copy for Maps 1 & 3
     if (widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3)) {
       return
-          // 🔁 PLACEHOLDER — replace with your Day-3 specific pre-writing guidance
-          'DAY 3 (Map ${widget.mapping}) — placeholder pre-writing guidance.\n'
-          'Replace this with your Day-3 version of the instruction text for Maps 1 and 3.\n\n'
-          'Open yourself to your senses … (Day-3 specific wording here).';
+        // 🔁 PLACEHOLDER — replace with your Day-3 specific pre-writing guidance
+        'Before you continue, open yourself to your senses. Listen to background sounds, '
+        'experience your body\'s pressure on your seat, feel your feet on the floor, and '
+        'notice your fingers as you hold your phone. If you have thoughts, gently return to '
+        'listening to background sounds and tuning in to your senses. Once you feel settled, '
+        'transition to the next page and start writing whatever comes to mind about the difficulty '
+        'in the thought boxes. Watch the words appear on the screen, keep feeling the phone in '
+        'your hand, and listen to any background sounds. Write for a couple of minutes.';
     }
 
     // 🔁 Default copy (all other days/maps)

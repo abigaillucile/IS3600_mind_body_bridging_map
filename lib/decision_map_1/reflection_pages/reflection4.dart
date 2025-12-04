@@ -31,12 +31,15 @@ class _Reflection4PageState extends State<Reflection4Page> {
     super.dispose();
   }
 
-  // ✅ NEW: small helper to decide if we should show 4.5 (only Day 3, Map 1 or 3)
+  // ✅ Helper: only Day 3, Map 1 or 3 get the extra 4.5 page
   bool get _shouldShow4_5 =>
       widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3);
 
   @override
   Widget build(BuildContext context) {
+    // ✅ ONLY CHANGE FOR NUMBERING: show "4 of 5" on Day 3 Map 1/3, else "4 of 4"
+    final int _totalQuestions = _shouldShow4_5 ? 5 : 4;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Reflection'),
@@ -53,11 +56,11 @@ class _Reflection4PageState extends State<Reflection4Page> {
             children: [
               const SizedBox(height: 20),
 
-              // 🔹 Numbering remains "4 of 4" — we keep UI stable; Day 3 will just insert 4.5 after this
-              const Center(
+              // ✅ UPDATED: dynamic total in counter
+              Center(
                 child: Text(
-                  '4 of 4',
-                  style: TextStyle(
+                  '4 of $_totalQuestions',
+                  style: const TextStyle(
                     color: Colors.black,
                     fontSize: 20,
                     fontFamily: 'Karla',
@@ -124,7 +127,8 @@ class _Reflection4PageState extends State<Reflection4Page> {
                     DecisionSession.instance.reflections['reflection4'] =
                         _responseController.text.trim();
 
-                    // ✅ CHANGE: conditional hop ONLY on Day 3, Mapping 1 or 3 → Reflection4_5Page
+                    // ✅ CONDITIONAL NAV:
+                    // Day 3 (Map 1 or 3) → Reflection 4.5
                     if (_shouldShow4_5) {
                       Navigator.push(
                         context,
@@ -137,7 +141,7 @@ class _Reflection4PageState extends State<Reflection4Page> {
                         ),
                       );
                     } else {
-                      // ✅ DEFAULT: go to Map 2 intro page (unchanged path for other days/maps)
+                      // Others → Decision Map 2 (unchanged)
                       Navigator.push(
                         context,
                         MaterialPageRoute(

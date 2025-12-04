@@ -6,15 +6,15 @@ import 'package:attempt1/models/decision_session.dart';
 class Reflection1Page extends StatefulWidget {
   final DateTime initialTimestamp;
 
-  // ✅ ADDED: carry day/mapping so we can branch later pages for Day 3
+  // ✅ carry day/mapping so we can branch later pages for Day 3
   final int day;        // which day this mapping belongs to
   final int mapping;    // which mapping (1..3)
 
   const Reflection1Page({
     super.key,
     required this.initialTimestamp,
-    required this.day,       // ← added
-    required this.mapping,   // ← added
+    required this.day,
+    required this.mapping,
   });
 
   @override
@@ -33,6 +33,10 @@ class _Reflection1PageState extends State<Reflection1Page> {
 
   @override
   Widget build(BuildContext context) {
+    // 🔁 ONLY CHANGE: make the “X of Y” total conditional
+    final bool _isDay3Special = widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3);
+    final int _totalQuestions = _isDay3Special ? 5 : 4;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Reflection'),
@@ -50,10 +54,12 @@ class _Reflection1PageState extends State<Reflection1Page> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 20),
-              const Center(
+
+              // 🔁 ONLY CHANGE APPLIED HERE: use conditional total in the label
+              Center(
                 child: Text(
-                  '1 of 4',
-                  style: TextStyle(
+                  '1 of $_totalQuestions',
+                  style: const TextStyle(
                     color: Colors.black,
                     fontSize: 18,
                     fontFamily: 'Karla',
@@ -61,9 +67,10 @@ class _Reflection1PageState extends State<Reflection1Page> {
                   ),
                 ),
               ),
+
               const SizedBox(height: 10),
 
-              // 🔹 PROMPT: Same for all days (no Day-3-specific copy here)
+              // Prompt (unchanged)
               const Text(
                 'Is your mind cluttered or clear?',
                 style: TextStyle(
@@ -122,18 +129,18 @@ class _Reflection1PageState extends State<Reflection1Page> {
               Center(
                 child: ElevatedButton(
                   onPressed: () {
-                    // ✅ SAVE: store label (unchanged behavior)
+                    // Save (unchanged)
                     DecisionSession.instance.reflections['reflection1'] =
                         _sliderLabels[_sliderValue] ?? '';
 
-                    // ✅ NAV: thread day/mapping forward so later pages can branch for Day 3
+                    // Nav (unchanged)
                     Navigator.push(
                       context,
                       MaterialPageRoute(
                         builder: (context) => Reflection2Page(
                           initialTimestamp: widget.initialTimestamp,
-                          day: widget.day,         // ← keep threading
-                          mapping: widget.mapping, // ← keep threading
+                          day: widget.day,
+                          mapping: widget.mapping,
                         ),
                       ),
                     );

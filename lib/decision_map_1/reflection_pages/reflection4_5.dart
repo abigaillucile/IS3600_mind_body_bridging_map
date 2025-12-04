@@ -41,7 +41,7 @@ class _Reflection4_5PageState extends State<Reflection4_5Page> {
     // 🔎 UI mirrors your other reflection pages for a seamless look/feel
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Reflection (Day 3 Extra)'),
+        title: const Text('Reflection'),
         backgroundColor: const Color(0xFF4682B4),
         foregroundColor: Colors.white,
       ),
@@ -59,7 +59,7 @@ class _Reflection4_5PageState extends State<Reflection4_5Page> {
               // 🔢 Numbering: call this “4.5” to clearly indicate the inserted item on Day 3
               const Center(
                 child: Text(
-                  '4.5 (Day 3 only)',
+                  '5 of 5',
                   style: TextStyle(
                     color: Colors.black,
                     fontSize: 20,
@@ -73,8 +73,7 @@ class _Reflection4_5PageState extends State<Reflection4_5Page> {
 
               // 📝 PLACEHOLDER PROMPT — replace with your actual Day-3 extra question text
               const Text(
-                'DAY 3 EXTRA QUESTION — placeholder text. '
-                'Replace this with your specific Day 3, Map 1/3 extra reflection prompt.',
+                'Describe how that thinking mode influences your behavior:',
                 style: TextStyle(
                   color: Colors.black,
                   fontSize: 18,

@@ -24,7 +24,7 @@ class _DecisionPageState extends State<DecisionPage> {
   final TextEditingController _decisionController = TextEditingController();
   late DateTime _initialTimestamp;
 
-  // ***** NEW: helper to detect Day 3, Map 1 or 3 for special copy *****
+  // ***** (existing) Helper: Day 3 + Map 1 or 3 trigger special copy *****
   bool get _isDay3Special =>
       widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3);
 
@@ -54,18 +54,19 @@ class _DecisionPageState extends State<DecisionPage> {
 
   @override
   Widget build(BuildContext context) {
-    // ***** NEW: default decision prompt (all days/maps except Day 3 Map 1/3) *****
+    // (existing) Default vs Day 3 prompt
     const String defaultDecisionPrompt =
         'Think of a current decision that you have to make. Type it in the oval below. '
         'Work quickly, without self-editing or any judgment.';
-
-    // ***** NEW: Day 3 (Map 1 or 3) specific decision prompt — put your actual copy here *****
     const String day3DecisionPrompt =
-        'TODO(day3) Decision prompt for Day 3 (Map 1 or Map 3) goes here…';
-
-    // ***** NEW: choose which prompt to show *****
+        'Think of the difficulties you are having doing the maps three times a day. Type your main difficulty (e.g., too busy) in the oval below. Work quickly, without self-editing or any judgment.';
     final String prompt =
         _isDay3Special ? day3DecisionPrompt : defaultDecisionPrompt;
+
+    // ***** NEW (minimal): conditionally swap the bubble label + hint *****
+    final String bubbleLabel = _isDay3Special ? 'Difficulty' : 'Decision'; // ← CHANGED
+    final String bubbleHint =                                                          // ← CHANGED
+        _isDay3Special ? 'Write your difficulty here...' : 'Write your decision here...';
 
     return Scaffold(
       appBar: AppBar(
@@ -84,7 +85,7 @@ class _DecisionPageState extends State<DecisionPage> {
             children: [
               const SizedBox(height: 20),
 
-              // ***** CHANGED: this Text now uses the conditional 'prompt' instead of a fixed string *****
+              // (existing) Prompt now uses the chosen 'prompt'
               Text(
                 prompt,
                 style: const TextStyle(
@@ -110,9 +111,10 @@ class _DecisionPageState extends State<DecisionPage> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Text(
-                        'Decision',
-                        style: TextStyle(
+                      // ***** CHANGED: was const Text('Decision'); now uses variable label *****
+                      Text( // ← CHANGED
+                        bubbleLabel, // ← CHANGED
+                        style: const TextStyle(
                           color: Colors.black,
                           fontSize: 20,
                           fontFamily: 'Karla',
@@ -125,7 +127,8 @@ class _DecisionPageState extends State<DecisionPage> {
                         textAlign: TextAlign.center,
                         maxLines: null,
                         decoration: InputDecoration(
-                          hintText: 'Write your decision here...',
+                          // ***** CHANGED: dynamic hint text *****
+                          hintText: bubbleHint, // ← CHANGED
                           hintStyle: TextStyle(
                             color: Colors.grey.shade600,
                             fontSize: 15,
@@ -158,7 +161,6 @@ class _DecisionPageState extends State<DecisionPage> {
                       context,
                       MaterialPageRoute(
                         builder: (context) => ThoughtPage(
-                          // ***** UNCHANGED: continue passing day/mapping/timestamp *****
                           day: widget.day,
                           mapping: widget.mapping,
                           decisionText: _decisionController.text,

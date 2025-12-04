@@ -48,7 +48,7 @@ class _Reflection11PageState extends State<Reflection11Page> {
   Widget build(BuildContext context) {
     // ✨ NEW: Conditional prompt (replace placeholder with your Day 3 copy)
     final String prompt = _isDay3Alt
-        ? 'DAY 3 (Map 1/3) — PLACEHOLDER: Provide the special Reflection 11 prompt text for Day 3 here.'
+        ? 'Describe examples in your life where your impaired functioning thinking mode adversely influenced you:'
         : 'Is your decision-making ability better after you do the maps? Describe how:';
 
     return Scaffold(
