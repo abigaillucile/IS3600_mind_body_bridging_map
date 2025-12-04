@@ -1,3 +1,4 @@
+// lib/decision_map_2/summary.dart  (or your current path)
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:attempt1/services/pdf_service.dart';
@@ -50,11 +51,18 @@ class SummaryPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 50),
 
-                // Keep your existing PDF button as-is
+                // ✅ CHANGED: PDF button now passes day/mapping and correct center label
                 const SizedBox(height: 20),
                 ElevatedButton(
                   onPressed: () async {
-                    await PdfService.instance.downloadCombinedDiagramPdf();
+                    // Day 3 maps 1 & 3 use "Difficulty"; all others use "Decision"
+                    final bool isDay3Special = (day == 3) && (mapping == 1 || mapping == 3);
+                    await PdfService.instance.downloadCombinedDiagramPdf(
+                      day: day,
+                      mapping: mapping,
+                      name: null, // supply a name here if/when you collect it
+                      centerLabel: isDay3Special ? 'Difficulty' : 'Decision',
+                    );
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF4682B4),

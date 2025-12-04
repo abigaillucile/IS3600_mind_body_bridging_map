@@ -3,6 +3,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:file_saver/file_saver.dart';
 import 'package:attempt1/models/decision_session.dart';
+import 'package:intl/intl.dart';
 
 class PdfService {
   PdfService._();
@@ -20,38 +21,59 @@ class PdfService {
   }) async {
     final session = DecisionSession.instance;
 
+    final DateTime pdfGeneratedAt = DateTime.now(); // ⟵ declare it
+    final String pdfGeneratedAtStr = DateFormat(
+      'MM/dd/yyyy hh:mm a',
+    ).format(pdfGeneratedAt); // optional pretty string
+
     final pdf = pw.Document();
 
     // App brand color (#4682B4) and simple type scale
     const int _appBlueInt = 0xFF4682B4;
     final appBlue = PdfColor.fromInt(_appBlueInt);
 
-    final hMain   = pw.TextStyle(fontSize: 22, fontWeight: pw.FontWeight.bold, color: appBlue);
-    final hMap    = pw.TextStyle(fontSize: 20, fontWeight: pw.FontWeight.bold, color: appBlue);
-    final hSection= pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold);
-    final body    = pw.TextStyle(fontSize: 12);
-    final faint   = PdfColors.grey600;
+    final hMain = pw.TextStyle(
+      fontSize: 22,
+      fontWeight: pw.FontWeight.bold,
+      color: appBlue,
+    );
+    final hMap = pw.TextStyle(
+      fontSize: 20,
+      fontWeight: pw.FontWeight.bold,
+      color: appBlue,
+    );
+    final hSection = pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold);
+    final body = pw.TextStyle(fontSize: 12);
+    final faint = PdfColors.grey600;
 
     String _dashIfEmpty(String? s) =>
         (s != null && s.trim().isNotEmpty) ? s.trim() : '—';
 
-    // Use recorded timestamp (if you ever set DecisionSession.timestamp),
-    // else fallback to "not recorded" text.
-    final sessionStartText = session.timestamp != null
-        ? session.timestamp!.toIso8601String()
-        : 'not recorded';
+    // // Use recorded timestamp (if you ever set DecisionSession.timestamp),
+    // // else fallback to "not recorded" text.
+    // final sessionStartText = session.timestamp != null
+    //     ? session.timestamp!.toIso8601String()
+    //     : 'not recorded';date
 
     // Decide reflection groupings:
     // Map 1: 1..4 + optional 4_5 (if present in the data)
     final List<String> map1RefKeys = [
-      'reflection1','reflection2','reflection3','reflection4',
+      'reflection1',
+      'reflection2',
+      'reflection3',
+      'reflection4',
       if (session.reflections.containsKey('reflection4_5')) 'reflection4_5',
     ];
 
     // Map 2: 5..11 (whatever exists will render; missing show as empty/dash)
     final List<String> map2RefKeys = [
-      'reflection5','reflection6','reflection7','reflection8',
-      'reflection9','reflection10','reflection11',
+      'reflection5',
+      'reflection6',
+      'reflection7',
+      'reflection8',
+      'reflection9',
+      'reflection10',
+      'reflection11',
     ];
 
     /// Personal Info row helper (uses colon in header, values with dashes if empty)
@@ -59,14 +81,9 @@ class PdfService {
       return pw.Row(
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
-          pw.Container(
-            width: 100,
-            child: pw.Text('$label:', style: hSection),
-          ),
+          pw.Container(width: 100, child: pw.Text('$label:', style: hSection)),
           pw.SizedBox(width: 8),
-          pw.Expanded(
-            child: pw.Text(_dashIfEmpty(value), style: body),
-          ),
+          pw.Expanded(child: pw.Text(_dashIfEmpty(value), style: body)),
         ],
       );
     }
@@ -102,54 +119,55 @@ class PdfService {
           else
             pw.Column(
               crossAxisAlignment: pw.CrossAxisAlignment.start,
-              children: thoughts.map((t) => pw.Bullet(text: _dashIfEmpty(t), style: body)).toList(),
+              children: thoughts
+                  .map((t) => pw.Bullet(text: _dashIfEmpty(t), style: body))
+                  .toList(),
             ),
         ],
       );
     }
 
-  
     /// Render one map section (Map 1 or Map 2)
-pw.Widget _mapSection({
-  required String mapTitle,
-  required List<String> thoughts,
-  required List<String> reflectionKeys,
-  required int reflectionStartNumber, // numbering label prefix
-}) {
-  return pw.Column(
-    crossAxisAlignment: pw.CrossAxisAlignment.start,
-    children: [
-      // MAP heading – the biggest section headers on the page
-      pw.Text(mapTitle, style: hMap),
-      pw.SizedBox(height: 10),
-
-      // Thoughts
-      _bulletedThoughts('Thoughts', thoughts),
-      pw.SizedBox(height: 14),
-
-      // Reflections (ONE PER LINE)
-      pw.Text('Reflections', style: hSection),
-      pw.SizedBox(height: 6),
-
-      // ⬇️ This Column replaces the previous Wrap ⬇️
-      pw.Column(
-        crossAxisAlignment: pw.CrossAxisAlignment.stretch, // let boxes fill width
+    pw.Widget _mapSection({
+      required String mapTitle,
+      required List<String> thoughts,
+      required List<String> reflectionKeys,
+      required int reflectionStartNumber, // numbering label prefix
+    }) {
+      return pw.Column(
+        crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
-          for (int i = 0; i < reflectionKeys.length; i++)
-            pw.Padding(
-              padding: const pw.EdgeInsets.only(bottom: 10),
-              child: _reflectionBox(
-                // e.g., "1.", "2.", "3.", ... "4.5." if you’ve preinserted that key
-                '${reflectionStartNumber + i}.',
-                session.reflections[reflectionKeys[i]] ?? '',
-              ),
-            ),
-        ],
-      ),
-    ],
-  );
-}
+          // MAP heading – the biggest section headers on the page
+          pw.Text(mapTitle, style: hMap),
+          pw.SizedBox(height: 10),
 
+          // Thoughts
+          _bulletedThoughts('Thoughts', thoughts),
+          pw.SizedBox(height: 14),
+
+          // Reflections (ONE PER LINE)
+          pw.Text('Reflections', style: hSection),
+          pw.SizedBox(height: 6),
+
+          // ⬇️ This Column replaces the previous Wrap ⬇️
+          pw.Column(
+            crossAxisAlignment:
+                pw.CrossAxisAlignment.stretch, // let boxes fill width
+            children: [
+              for (int i = 0; i < reflectionKeys.length; i++)
+                pw.Padding(
+                  padding: const pw.EdgeInsets.only(bottom: 10),
+                  child: _reflectionBox(
+                    // e.g., "1.", "2.", "3.", ... "4.5." if you’ve preinserted that key
+                    '${reflectionStartNumber + i}.',
+                    session.reflections[reflectionKeys[i]] ?? '',
+                  ),
+                ),
+            ],
+          ),
+        ],
+      );
+    }
 
     // MAIN PAGE
     pdf.addPage(
@@ -164,10 +182,13 @@ pw.Widget _mapSection({
           // Personal Information (with colons)
           pw.Text('Personal Information', style: hSection),
           pw.SizedBox(height: 6),
-          _infoRow('Name', name),
+          pw.Text(
+            'Name: ______________________________________',
+            style: hSection,
+          ),
           _infoRow('Day', day?.toString()),
           _infoRow('Mapping', mapping?.toString()),
-          _infoRow('Session Start', sessionStartText),
+          _infoRow('PDF Generated', pdfGeneratedAtStr),
 
           pw.SizedBox(height: 16),
 
@@ -219,7 +240,10 @@ pw.Widget _mapSection({
   }
 
   String _generateFileName(String type) {
-    final ts = DateTime.now().toIso8601String().replaceAll(':', '').replaceAll('-', '');
+    final ts = DateTime.now()
+        .toIso8601String()
+        .replaceAll(':', '')
+        .replaceAll('-', '');
     return 'ADM_Session_${ts}_$type.pdf';
     // Example: ADM_Session_20251204T130956.414_Diagram.pdf
   }
