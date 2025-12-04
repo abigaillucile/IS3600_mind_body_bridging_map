@@ -1,19 +1,21 @@
-import 'package:attempt1/decision_map_2/decision_map2.dart';
+// lib/decision_map_1/reflection_pages/reflection4.dart
 import 'package:flutter/material.dart';
+import 'package:attempt1/decision_map_2/decision_map2.dart';                // ✅ unchanged: normal next step
 import 'package:attempt1/models/decision_session.dart';
+import 'package:attempt1/decision_map_1/reflection_pages/reflection4_5.dart'; // ✅ NEW: day-3-only extra page
 
 class Reflection4Page extends StatefulWidget {
   final DateTime initialTimestamp;
 
-  // ↓ added
+  // ✅ KEPT: thread day/mapping so we can branch on Day 3, Map 1 or 3
   final int day;
   final int mapping;
 
   const Reflection4Page({
     super.key,
     required this.initialTimestamp,
-    required this.day,       // ← added
-    required this.mapping,   // ← added
+    required this.day,       // ← keep threading
+    required this.mapping,   // ← keep threading
   });
 
   @override
@@ -29,6 +31,10 @@ class _Reflection4PageState extends State<Reflection4Page> {
     super.dispose();
   }
 
+  // ✅ NEW: small helper to decide if we should show 4.5 (only Day 3, Map 1 or 3)
+  bool get _shouldShow4_5 =>
+      widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -37,14 +43,17 @@ class _Reflection4PageState extends State<Reflection4Page> {
         backgroundColor: const Color(0xFF4682B4),
         foregroundColor: Colors.white,
       ),
-      drawer: Drawer(child: Column(children: const [DrawerHeader(child: Text('Menu'))])),
+      drawer: const Drawer(child: Column(children: [DrawerHeader(child: Text('Menu'))])),
       body: SingleChildScrollView(
         child: Padding(
+          // (UI only — unchanged)
           padding: const EdgeInsets.symmetric(horizontal: 50.0, vertical: 20.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 20),
+
+              // 🔹 Numbering remains "4 of 4" — we keep UI stable; Day 3 will just insert 4.5 after this
               const Center(
                 child: Text(
                   '4 of 4',
@@ -56,7 +65,10 @@ class _Reflection4PageState extends State<Reflection4Page> {
                   ),
                 ),
               ),
+
               const SizedBox(height: 10),
+
+              // 🔹 Prompt stays the same across days
               const Text(
                 'Describe what the impaired functioning thinking mode does to your thoughts, feelings, and actions:',
                 style: TextStyle(
@@ -66,7 +78,10 @@ class _Reflection4PageState extends State<Reflection4Page> {
                   fontWeight: FontWeight.w400,
                 ),
               ),
+
               const SizedBox(height: 30),
+
+              // (UI container)
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
@@ -99,23 +114,41 @@ class _Reflection4PageState extends State<Reflection4Page> {
                   ),
                 ),
               ),
+
               const SizedBox(height: 40),
+
               Center(
                 child: ElevatedButton(
                   onPressed: () {
+                    // ✅ SAVE: works for all days
                     DecisionSession.instance.reflections['reflection4'] =
                         _responseController.text.trim();
 
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => DecisionMap2Page(
-                          initialTimestamp: widget.initialTimestamp,
-                          day: widget.day,           // ← pass through
-                          mapping: widget.mapping,   // ← pass through
+                    // ✅ CHANGE: conditional hop ONLY on Day 3, Mapping 1 or 3 → Reflection4_5Page
+                    if (_shouldShow4_5) {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => Reflection4_5Page(
+                            initialTimestamp: widget.initialTimestamp,
+                            day: widget.day,         // ← keep threading
+                            mapping: widget.mapping, // ← keep threading
+                          ),
                         ),
-                      ),
-                    );
+                      );
+                    } else {
+                      // ✅ DEFAULT: go to Map 2 intro page (unchanged path for other days/maps)
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => DecisionMap2Page(
+                            initialTimestamp: widget.initialTimestamp,
+                            day: widget.day,         // ← keep threading
+                            mapping: widget.mapping, // ← keep threading
+                          ),
+                        ),
+                      );
+                    }
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color.fromARGB(255, 73, 153, 218),
@@ -127,12 +160,14 @@ class _Reflection4PageState extends State<Reflection4Page> {
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      // ✅ Button label can stay "Next Question" for consistency
                       Text('Next Question', style: TextStyle(color: Colors.white, fontSize: 16)),
                       Icon(Icons.arrow_forward, color: Colors.white, size: 16),
                     ],
                   ),
                 ),
               ),
+
               const SizedBox(height: 20),
             ],
           ),
