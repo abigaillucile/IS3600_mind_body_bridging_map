@@ -1,3 +1,4 @@
+// lib/decision_map_1/reflection_pages/reflection2.dart
 import 'package:flutter/material.dart';
 import 'package:attempt1/decision_map_1/reflection_pages/reflection3.dart';
 import 'package:attempt1/models/decision_session.dart';
@@ -5,15 +6,15 @@ import 'package:attempt1/models/decision_session.dart';
 class Reflection2Page extends StatefulWidget {
   final DateTime initialTimestamp;
 
-  // ↓ added
-  final int day;
-  final int mapping;
+  // ✅ ADDED: carry day/mapping so later pages can branch for Day 3
+  final int day; // which day this mapping belongs to
+  final int mapping; // which mapping (1..3)
 
   const Reflection2Page({
     super.key,
     required this.initialTimestamp,
-    required this.day,       // ← added
-    required this.mapping,   // ← added
+    required this.day, // ← keep threading Day
+    required this.mapping, // ← keep threading Mapping
   });
 
   @override
@@ -38,9 +39,12 @@ class _Reflection2PageState extends State<Reflection2Page> {
         backgroundColor: const Color(0xFF4682B4),
         foregroundColor: Colors.white,
       ),
-      drawer: Drawer(child: Column(children: [DrawerHeader(child: Text('Menu'))])),
+      drawer: const Drawer(
+        child: Column(children: [DrawerHeader(child: Text('Menu'))]),
+      ),
       body: SingleChildScrollView(
         child: Padding(
+          // (UI only — unchanged)
           padding: const EdgeInsets.symmetric(horizontal: 50.0, vertical: 20.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,6 +62,8 @@ class _Reflection2PageState extends State<Reflection2Page> {
                 ),
               ),
               const SizedBox(height: 10),
+
+              // 🔹 PROMPT: same across days
               const Text(
                 'Is your body tense or relaxed?',
                 style: TextStyle(
@@ -67,10 +73,16 @@ class _Reflection2PageState extends State<Reflection2Page> {
                   fontWeight: FontWeight.w400,
                 ),
               ),
+
               const SizedBox(height: 30),
+
+              // (UI container)
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
+                padding: const EdgeInsets.symmetric(
+                  vertical: 20.0,
+                  horizontal: 20.0,
+                ),
                 decoration: BoxDecoration(
                   color: const Color(0xFFDDDDDD),
                   borderRadius: BorderRadius.circular(10),
@@ -92,9 +104,7 @@ class _Reflection2PageState extends State<Reflection2Page> {
                       max: 5.0,
                       divisions: 4,
                       onChanged: (double newValue) {
-                        setState(() {
-                          _sliderValue = newValue;
-                        });
+                        setState(() => _sliderValue = newValue);
                       },
                       activeColor: const Color(0xFF4682B4),
                       inactiveColor: Colors.grey.shade50,
@@ -102,45 +112,64 @@ class _Reflection2PageState extends State<Reflection2Page> {
                     const Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Tense', style: TextStyle(fontSize: 14, color: Colors.black54)),
-                        Text('Relaxed', style: TextStyle(fontSize: 14, color: Colors.black54)),
+                        Text(
+                          'Tense',
+                          style: TextStyle(fontSize: 14, color: Colors.black54),
+                        ),
+                        Text(
+                          'Relaxed',
+                          style: TextStyle(fontSize: 14, color: Colors.black54),
+                        ),
                       ],
                     ),
                   ],
                 ),
               ),
+
               const SizedBox(height: 40),
+
               Center(
                 child: ElevatedButton(
                   onPressed: () {
+                    // ✅ SAVE: same behavior for all days
                     DecisionSession.instance.reflections['reflection2'] =
                         _sliderLabels[_sliderValue] ?? '';
 
+                    // ✅ NAV: pass day/mapping forward (needed for Day-3 branching later)
                     Navigator.push(
                       context,
                       MaterialPageRoute(
                         builder: (context) => Reflection3Page(
                           initialTimestamp: widget.initialTimestamp,
-                          day: widget.day,           // ← pass through
-                          mapping: widget.mapping,   // ← pass through
+                          day: widget.day, // ← keep threading
+                          mapping: widget.mapping, // ← keep threading
                         ),
                       ),
                     );
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color.fromARGB(255, 73, 153, 218),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                    padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 15,
+                      vertical: 8,
+                    ),
                   ),
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text('Next Question', style: TextStyle(color: Colors.white, fontSize: 16)),
+                      Text(
+                        'Next Question',
+                        style: TextStyle(color: Colors.white, fontSize: 16),
+                      ),
                       Icon(Icons.arrow_forward, color: Colors.white, size: 16),
                     ],
                   ),
                 ),
               ),
+
               const SizedBox(height: 20),
             ],
           ),

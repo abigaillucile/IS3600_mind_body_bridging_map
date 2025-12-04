@@ -1,3 +1,12 @@
+// lib/decision_map_2/reflection_pages/reflection5.dart
+//
+// ✅ UPDATED FILE (full page)
+// What changed (clearly commented):
+// 1) ✨ NEW: Accepts `day` and `mapping` so we can branch on Day 3 Map 1/3.
+// 2) ✨ NEW: Conditional prompt override for Day 3 — replace the prompt text when (day == 3 && (mapping == 1 || mapping == 3)).
+// 3) ✨ NEW: Threads `day` & `mapping` forward to Reflection6Page.
+// 4) 🧭 Everything else (slider behavior, storage) remains the same.
+
 import 'package:flutter/material.dart';
 import 'package:attempt1/decision_map_2/reflection_pages/reflection6.dart';
 import 'package:attempt1/models/decision_session.dart';
@@ -5,19 +14,19 @@ import 'package:attempt1/models/decision_session.dart';
 class Reflection5Page extends StatefulWidget {
   final DateTime initialTimestamp;
 
-  // ↓ added
-  final int day;
-  final int mapping;
+  // ✨ NEW: thread day & mapping for Day 3 branching downstream
+  final int day;       // ← NEW
+  final int mapping;   // ← NEW
 
   const Reflection5Page({
     super.key,
     required this.initialTimestamp,
-    required this.day,       // ← added
-    required this.mapping,   // ← added
+    required this.day,       // ← NEW
+    required this.mapping,   // ← NEW
   });
 
   @override
-  State<Reflection5Page> createState() => _Reflection5PageState(); // ← fixed name
+  State<Reflection5Page> createState() => _Reflection5PageState();
 }
 
 class _Reflection5PageState extends State<Reflection5Page> {        // ← fixed name
@@ -30,15 +39,25 @@ class _Reflection5PageState extends State<Reflection5Page> {        // ← fixed
     5.0: 'Clear',
   };
 
+  // ✨ NEW: convenience getter — Day 3 special copy only for Map 1 or Map 3
+  bool get _isDay3Alt => widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3);
+
   @override
   Widget build(BuildContext context) {
+    // ✨ NEW: Conditionally override the prompt for Day 3 (placeholder text shown — replace with your exact copy)
+    final String promptText = _isDay3Alt
+        ? 'DAY 3 — REFLECTION 5 (PLACEHOLDER): Provide the Day 3-specific prompt here.'
+        : 'Is your mind cluttered or clear?';
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Reflection'),
         backgroundColor: const Color(0xFF4682B4),
         foregroundColor: Colors.white,
       ),
-      drawer: Drawer(child: Column(children: const [DrawerHeader(child: Text('Menu'))])),
+      drawer: const Drawer(
+        child: Column(children: [DrawerHeader(child: Text('Menu'))]),
+      ),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 50.0, vertical: 20.0),
@@ -46,6 +65,8 @@ class _Reflection5PageState extends State<Reflection5Page> {        // ← fixed
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 20),
+
+              // Progress text stays 1 of 7 for Reflection 5 in Map 2
               const Center(
                 child: Text(
                   '1 of 7',
@@ -57,20 +78,29 @@ class _Reflection5PageState extends State<Reflection5Page> {        // ← fixed
                   ),
                 ),
               ),
+
               const SizedBox(height: 10),
-              const Text(
-                'Is your mind cluttered or clear?',
-                style: TextStyle(
+
+              // ✨ NEW: prompt now conditionally changes for Day 3
+              Text(
+                promptText,
+                style: const TextStyle(
                   color: Colors.black,
                   fontSize: 20,
                   fontFamily: 'Karla',
                   fontWeight: FontWeight.w400,
                 ),
               ),
+
               const SizedBox(height: 30),
+
+              // Slider container
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
+                padding: const EdgeInsets.symmetric(
+                  vertical: 20.0,
+                  horizontal: 20.0,
+                ),
                 decoration: BoxDecoration(
                   color: const Color(0xFFDDDDDD),
                   borderRadius: BorderRadius.circular(10),
@@ -109,28 +139,37 @@ class _Reflection5PageState extends State<Reflection5Page> {        // ← fixed
                   ],
                 ),
               ),
+
               const SizedBox(height: 40),
+
               Center(
                 child: ElevatedButton(
                   onPressed: () {
+                    // Save the selected label (you can also store the numeric value if desired)
                     DecisionSession.instance.reflections['reflection5'] =
                         _sliderLabels[_sliderValue] ?? '';
 
+                    // ✨ NEW: thread day/mapping forward so later reflections can branch on Day 3 as well
                     Navigator.push(
                       context,
                       MaterialPageRoute(
                         builder: (context) => Reflection6Page(
                           initialTimestamp: widget.initialTimestamp,
-                          day: widget.day,           // ← pass through
-                          mapping: widget.mapping,   // ← pass through
+                          day: widget.day,         // ← NEW
+                          mapping: widget.mapping, // ← NEW
                         ),
                       ),
                     );
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color.fromARGB(255, 73, 153, 218),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                    padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 15,
+                      vertical: 8,
+                    ),
                   ),
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
@@ -141,6 +180,7 @@ class _Reflection5PageState extends State<Reflection5Page> {        // ← fixed
                   ),
                 ),
               ),
+
               const SizedBox(height: 20),
             ],
           ),

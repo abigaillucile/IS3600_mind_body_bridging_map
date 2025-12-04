@@ -1,3 +1,4 @@
+// lib/decision_map_1/reflection_pages/reflection3.dart
 import 'package:flutter/material.dart';
 import 'package:attempt1/decision_map_1/reflection_pages/reflection4.dart';
 import 'package:attempt1/models/decision_session.dart';
@@ -5,15 +6,15 @@ import 'package:attempt1/models/decision_session.dart';
 class Reflection3Page extends StatefulWidget {
   final DateTime initialTimestamp;
 
-  // ↓ added
-  final int day;
-  final int mapping;
+  // ✅ ADDED/KEPT: carry day/mapping so later pages can branch for Day 3
+  final int day;        // which day this mapping belongs to
+  final int mapping;    // which mapping (1..3)
 
   const Reflection3Page({
     super.key,
     required this.initialTimestamp,
-    required this.day,       // ← added
-    required this.mapping,   // ← added
+    required this.day,       // ← keep threading Day
+    required this.mapping,   // ← keep threading Mapping
   });
 
   @override
@@ -37,14 +38,19 @@ class _Reflection3PageState extends State<Reflection3Page> {
         backgroundColor: const Color(0xFF4682B4),
         foregroundColor: Colors.white,
       ),
-      drawer: Drawer(child: Column(children: [DrawerHeader(child: Text('Menu'))])),
+      drawer: const Drawer(
+        child: Column(children: [DrawerHeader(child: Text('Menu'))]),
+      ),
       body: SingleChildScrollView(
         child: Padding(
+          // (UI only — unchanged)
           padding: const EdgeInsets.symmetric(horizontal: 50.0, vertical: 20.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 20),
+
+              // 🔹 Numbering: unchanged
               const Center(
                 child: Text(
                   '3 of 4',
@@ -56,7 +62,10 @@ class _Reflection3PageState extends State<Reflection3Page> {
                   ),
                 ),
               ),
+
               const SizedBox(height: 10),
+
+              // 🔹 PROMPT: same across days (no Day 3 special casing here)
               const Text(
                 'List where and how your body is tense:',
                 style: TextStyle(
@@ -66,7 +75,10 @@ class _Reflection3PageState extends State<Reflection3Page> {
                   fontWeight: FontWeight.w400,
                 ),
               ),
+
               const SizedBox(height: 30),
+
+              // (UI container)
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
@@ -99,27 +111,33 @@ class _Reflection3PageState extends State<Reflection3Page> {
                   ),
                 ),
               ),
+
               const SizedBox(height: 40),
+
               Center(
                 child: ElevatedButton(
                   onPressed: () {
+                    // ✅ SAVE: works for all days
                     DecisionSession.instance.reflections['reflection3'] =
                         _responseController.text.trim();
 
+                    // ✅ NAV: pass day/mapping to Reflection4 so it can branch to Reflection4_5 on Day 3
                     Navigator.push(
                       context,
                       MaterialPageRoute(
                         builder: (context) => Reflection4Page(
                           initialTimestamp: widget.initialTimestamp,
-                          day: widget.day,           // ← pass through
-                          mapping: widget.mapping,   // ← pass through
+                          day: widget.day,         // ← keep threading
+                          mapping: widget.mapping, // ← keep threading
                         ),
                       ),
                     );
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color.fromARGB(255, 73, 153, 218),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
                     padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
                   ),
                   child: const Row(
@@ -131,6 +149,7 @@ class _Reflection3PageState extends State<Reflection3Page> {
                   ),
                 ),
               ),
+
               const SizedBox(height: 20),
             ],
           ),

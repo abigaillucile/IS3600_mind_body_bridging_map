@@ -2,23 +2,22 @@
 import 'package:flutter/material.dart';
 import 'package:attempt1/decision_map_1/reflection_pages/reflection1.dart';
 import 'package:attempt1/models/decision_session.dart';
-import 'package:attempt1/services/progress_service.dart'; // ← added
-
+import 'package:attempt1/services/progress_service.dart';
 
 class ThoughtPage extends StatefulWidget {
   final String? decisionText;
   final DateTime initialTimestamp;
 
-  // ↓↓↓ added
-  final int day;        // ← added
-  final int mapping;    // ← added
+  // carried through your flow
+  final int day;
+  final int mapping;
 
   const ThoughtPage({
     super.key,
     this.decisionText,
     required this.initialTimestamp,
-    required this.day,        // ← added
-    required this.mapping,    // ← added
+    required this.day,
+    required this.mapping,
   });
 
   @override
@@ -31,13 +30,18 @@ class _ThoughtPageState extends State<ThoughtPage> {
   bool _isAddingThought = false;
   final FocusNode _thoughtFocusNode = FocusNode();
 
+  // ***** NEW: helper to detect Day 3, Map 1 or 3 for special copy *****
+  bool get _isDay3Special =>
+      widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3);
+
   @override
   void initState() {
     super.initState();
     _thoughtFocusNode.addListener(_handleFocusChange);
 
-    // Guard against out-of-order access
-    final unlocked = ProgressService.instance.isUnlocked(widget.day, widget.mapping);
+    // Guard against out-of-order access (unchanged)
+    final unlocked =
+        ProgressService.instance.isUnlocked(widget.day, widget.mapping);
     if (!unlocked) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
@@ -64,7 +68,7 @@ class _ThoughtPageState extends State<ThoughtPage> {
   void _addThought() {
     final String newThought = _thoughtController.text.trim();
     if (newThought.isNotEmpty) {
-      // Persist in session model
+      // Persist in session model (unchanged)
       DecisionSession.instance.thoughts1.add(newThought);
 
       setState(() {
@@ -89,6 +93,19 @@ class _ThoughtPageState extends State<ThoughtPage> {
 
   @override
   Widget build(BuildContext context) {
+    // ***** NEW: default guidance (all days/maps except Day 3 Map 1/3) *****
+    const String defaultGuidance =
+        "Next, take a couple of minutes to jot down whatever thoughts that come to mind about your decision. "
+        "Put one thought per box and be as specific as you can. Work quickly, without self-editing or any judgment. "
+        "When you’re ready to add another thought, tap/click anywhere outside the current box and a new one will appear.";
+
+    // ***** NEW: Day 3 (Map 1 or 3) specific guidance — put your actual copy here *****
+    const String day3Guidance =
+        "TODO(day3) Day 3 (Map 1 or Map 3) guidance for Thought Page 1 goes here…";
+
+    // ***** NEW: choose which guidance to show *****
+    final String guidanceText = _isDay3Special ? day3Guidance : defaultGuidance;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Decision Map 1'),
@@ -96,7 +113,7 @@ class _ThoughtPageState extends State<ThoughtPage> {
         foregroundColor: Colors.white,
       ),
       drawer: Drawer(
-        child: Column(children: [DrawerHeader(child: Text('Menu'))]),
+        child: Column(children: const [DrawerHeader(child: Text('Menu'))]),
       ),
       body: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
@@ -107,20 +124,24 @@ class _ThoughtPageState extends State<ThoughtPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 20),
-                const Text(
-                  "Next, take a couple of minutes to jot down whatever thoughts that come to mind about your decision. Put one thought per box and be as specific as you can. Work quickly, without self-editing or any judgment. When you’re ready to add another thought, tap/click anywhere outside the current box and a new one will appear.",
-                  style: TextStyle(
+
+                // ***** CHANGED: this instruction block now uses conditional guidanceText *****
+                Text(
+                  guidanceText,
+                  style: const TextStyle(
                     color: Colors.black,
                     fontSize: 18,
                     fontFamily: 'Karla',
                     fontWeight: FontWeight.w400,
                   ),
                 ),
+
                 const SizedBox(height: 30),
                 Center(
                   child: Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 20.0, horizontal: 20.0),
                     decoration: BoxDecoration(
                       color: const Color(0xFFDDDDDD),
                       borderRadius: BorderRadius.circular(50),
@@ -177,8 +198,8 @@ class _ThoughtPageState extends State<ThoughtPage> {
                         MaterialPageRoute(
                           builder: (context) => Reflection1Page(
                             initialTimestamp: widget.initialTimestamp,
-                            day: widget.day,                // ← pass through
-                            mapping: widget.mapping,        // ← pass through
+                            day: widget.day, // pass through (unchanged)
+                            mapping: widget.mapping, // pass through (unchanged)
                           ),
                         ),
                       );
@@ -188,13 +209,17 @@ class _ThoughtPageState extends State<ThoughtPage> {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 15, vertical: 8),
                     ),
                     child: const Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text('Reflection', style: TextStyle(color: Colors.white, fontSize: 16)),
-                        Icon(Icons.arrow_forward, color: Colors.white, size: 16),
+                        Text('Reflection',
+                            style:
+                                TextStyle(color: Colors.white, fontSize: 16)),
+                        Icon(Icons.arrow_forward,
+                            color: Colors.white, size: 16),
                       ],
                     ),
                   ),
@@ -211,7 +236,8 @@ class _ThoughtPageState extends State<ThoughtPage> {
   Widget _buildSavedThoughtContainer(String thoughtText) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
+      padding:
+          const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
       decoration: BoxDecoration(
         color: const Color(0xFFDDDDDD),
         borderRadius: BorderRadius.circular(3),
@@ -240,7 +266,8 @@ class _ThoughtPageState extends State<ThoughtPage> {
       },
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
+        padding:
+            const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
         decoration: BoxDecoration(
           color: const Color(0xFFDDDDDD),
           borderRadius: BorderRadius.circular(3),
@@ -268,7 +295,8 @@ class _ThoughtPageState extends State<ThoughtPage> {
   Widget _buildThoughtInputField() {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
+      padding:
+          const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
       decoration: BoxDecoration(
         color: const Color(0xFFDDDDDD),
         borderRadius: BorderRadius.circular(3),

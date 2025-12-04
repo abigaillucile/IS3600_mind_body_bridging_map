@@ -1,29 +1,42 @@
+// lib/decision_map_2/reflection_pages/reflection11.dart
+//
+// ✅ UPDATED FILE (full page)
+// What changed (clearly commented):
+// 1) ✨ NEW: Day-3 override logic — if (day == 3 && (mapping == 1 || mapping == 3))
+//    we swap the prompt text with a placeholder for your Day 3 copy.
+// 2) 🔗 Keeps passing `day`/`mapping` through to SummaryPage (unchanged from your latest).
+// 3) 💾 Saves answer to DecisionSession and persists via SessionRepository (same behavior).
+// 4) 🧭 Marks mapping complete in ProgressService and routes back to the DayDetail flow via SummaryPage.
+
 import 'package:flutter/material.dart';
 import 'package:attempt1/decision_map_2/summary.dart';
 import 'package:attempt1/services/session_repository.dart';
 import 'package:attempt1/models/decision_session.dart';
-import 'package:attempt1/services/progress_service.dart'; 
+import 'package:attempt1/services/progress_service.dart';
 
 class Reflection11Page extends StatefulWidget {
   final DateTime initialTimestamp;
 
-
+  // Keep threading day/mapping
   final int day;
   final int mapping;
 
   const Reflection11Page({
     super.key,
     required this.initialTimestamp,
-    required this.day, 
+    required this.day,
     required this.mapping,
   });
 
   @override
-  State<Reflection11Page> createState() => _Reflection11PageState(); // ← fixed
+  State<Reflection11Page> createState() => _Reflection11PageState();
 }
 
 class _Reflection11PageState extends State<Reflection11Page> {
   final TextEditingController _responseController = TextEditingController();
+
+  // ✨ NEW: convenience for branching on Day 3 / Map 1 or 3
+  bool get _isDay3Alt => widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3);
 
   @override
   void dispose() {
@@ -33,6 +46,11 @@ class _Reflection11PageState extends State<Reflection11Page> {
 
   @override
   Widget build(BuildContext context) {
+    // ✨ NEW: Conditional prompt (replace placeholder with your Day 3 copy)
+    final String prompt = _isDay3Alt
+        ? 'DAY 3 (Map 1/3) — PLACEHOLDER: Provide the special Reflection 11 prompt text for Day 3 here.'
+        : 'Is your decision-making ability better after you do the maps? Describe how:';
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Reflection'),
@@ -49,6 +67,7 @@ class _Reflection11PageState extends State<Reflection11Page> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 20),
+
               const Center(
                 child: Text(
                   '7 of 7',
@@ -60,17 +79,22 @@ class _Reflection11PageState extends State<Reflection11Page> {
                   ),
                 ),
               ),
+
               const SizedBox(height: 10),
-              const Text(
-                'Is your decision-making ability better after you do the maps? Describe how:',
-                style: TextStyle(
+
+              // ✨ NEW: uses the conditional prompt text
+              Text(
+                prompt,
+                style: const TextStyle(
                   color: Colors.black,
                   fontSize: 18,
                   fontFamily: 'Karla',
                   fontWeight: FontWeight.w400,
                 ),
               ),
+
               const SizedBox(height: 30),
+
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(
@@ -106,44 +130,45 @@ class _Reflection11PageState extends State<Reflection11Page> {
                   ),
                 ),
               ),
+
               const SizedBox(height: 40),
+
               Center(
                 child: ElevatedButton(
                   onPressed: () async {
-                    // Save final reflection answer locally.
+                    // 💾 Save final reflection locally
                     DecisionSession.instance.reflections['reflection11'] =
                         _responseController.text.trim();
 
-                    // Blocking loader.
+                    // Simple blocking loader
                     showDialog(
                       context: context,
                       barrierDismissible: false,
-                      builder: (_) =>
-                          const Center(child: CircularProgressIndicator()),
+                      builder: (_) => const Center(child: CircularProgressIndicator()),
                     );
 
                     try {
-                      // Persist session to backend.
+                      // 💾 Persist the session to backend
                       await SessionRepository.instance.submitCurrentSession();
 
-                      // Mark this mapping complete for gating (local unlocks).
+                      // 🧭 Mark this mapping complete for gating/unlocks
                       await ProgressService.instance.complete(
                         widget.day,
                         widget.mapping,
                       );
 
-                      // Close loader.
+                      // Close loader
                       if (context.mounted) Navigator.of(context).pop();
 
-                      // Go to Summary.
+                      // 🔗 Navigate to Summary (which returns to Day detail)
                       if (context.mounted) {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
                             builder: (_) => SummaryPage(
                               initialTimestamp: widget.initialTimestamp,
-                              day: widget.day, // ← add
-                              mapping: widget.mapping,
+                              day: widget.day,         // ← keep threading
+                              mapping: widget.mapping, // ← keep threading
                             ),
                           ),
                         );
@@ -151,8 +176,6 @@ class _Reflection11PageState extends State<Reflection11Page> {
                     } catch (e) {
                       if (context.mounted) {
                         Navigator.of(context).pop(); // close loader
-                      }
-                      if (context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(content: Text('Could not save session: $e')),
                         );
@@ -181,6 +204,7 @@ class _Reflection11PageState extends State<Reflection11Page> {
                   ),
                 ),
               ),
+
             ],
           ),
         ),

@@ -1,19 +1,29 @@
+// lib/decision_map_2/reflection_pages/reflection10.dart
+//
+// ✅ UPDATED FILE (full page)
+// What changed (clearly commented):
+// 1) ✨ NEW: Accepts `day` and `mapping` (you already had this; keeping it).
+// 2) ✨ NEW: Day-3 override logic — if (day == 3 && (mapping == 1 || mapping == 3))
+//    we swap the prompt text with a placeholder for your day-3 copy.
+// 3) 🔗 Ensures `day`/`mapping` are passed forward to Reflection11Page.
+// 4) 🧭 All other behavior remains the same.
+
 import 'package:flutter/material.dart';
-import 'package:attempt1/decision_map_2/reflection_pages/reflection11.dart';
 import 'package:attempt1/models/decision_session.dart';
+import 'package:attempt1/decision_map_2/reflection_pages/reflection11.dart';
 
 class Reflection10Page extends StatefulWidget {
   final DateTime initialTimestamp;
 
-  // ↓ added
-  final int day;
-  final int mapping;
+  // ✨ Keep threading day/mapping through
+  final int day;        // ← ensures correct Day 3 logic
+  final int mapping;    // ← ensures Map 1/3 branching on Day 3
 
   const Reflection10Page({
     super.key,
     required this.initialTimestamp,
-    required this.day,       // ← added
-    required this.mapping,   // ← added
+    required this.day,       // ← keep
+    required this.mapping,   // ← keep
   });
 
   @override
@@ -29,8 +39,16 @@ class _Reflection10PageState extends State<Reflection10Page> {
     super.dispose();
   }
 
+  // ✨ NEW: Convenience flag for Day 3 / Map 1 or 3
+  bool get _isDay3Alt => widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3);
+
   @override
   Widget build(BuildContext context) {
+    // ✨ NEW: Conditional prompt (replace placeholder with your Day 3 copy)
+    final String prompt = _isDay3Alt
+        ? 'DAY 3 (Map 1/3) — PLACEHOLDER: Provide the special Reflection 10 prompt text for Day 3 here.'
+        : 'Describe how being familiar with your two thinking modes positively impacts your decision-making:';
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Reflection'),
@@ -47,6 +65,7 @@ class _Reflection10PageState extends State<Reflection10Page> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 20),
+
               const Center(
                 child: Text(
                   '6 of 7',
@@ -58,17 +77,22 @@ class _Reflection10PageState extends State<Reflection10Page> {
                   ),
                 ),
               ),
+
               const SizedBox(height: 10),
-              const Text(
-                'Describe how being familiar with your two thinking modes positively impacts your decision-making:',
-                style: TextStyle(
+
+              // ✨ NEW: Uses the conditional prompt
+              Text(
+                prompt,
+                style: const TextStyle(
                   color: Colors.black,
                   fontSize: 18,
                   fontFamily: 'Karla',
                   fontWeight: FontWeight.w400,
                 ),
               ),
+
               const SizedBox(height: 30),
+
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
@@ -101,20 +125,24 @@ class _Reflection10PageState extends State<Reflection10Page> {
                   ),
                 ),
               ),
+
               const SizedBox(height: 40),
+
               Center(
                 child: ElevatedButton(
                   onPressed: () {
+                    // Store answer (key unchanged)
                     DecisionSession.instance.reflections['reflection10'] =
                         _responseController.text.trim();
 
+                    // 🔗 Thread day/mapping forward
                     Navigator.push(
                       context,
                       MaterialPageRoute(
                         builder: (context) => Reflection11Page(
                           initialTimestamp: widget.initialTimestamp,
-                          day: widget.day,           // ← pass through
-                          mapping: widget.mapping,   // ← pass through
+                          day: widget.day,         // ← keep threading
+                          mapping: widget.mapping, // ← keep threading
                         ),
                       ),
                     );
@@ -133,6 +161,7 @@ class _Reflection10PageState extends State<Reflection10Page> {
                   ),
                 ),
               ),
+
             ],
           ),
         ),

@@ -1,3 +1,4 @@
+// lib/decision_map_1/reflection_pages/reflection1.dart
 import 'package:flutter/material.dart';
 import 'package:attempt1/decision_map_1/reflection_pages/reflection2.dart';
 import 'package:attempt1/models/decision_session.dart';
@@ -5,7 +6,7 @@ import 'package:attempt1/models/decision_session.dart';
 class Reflection1Page extends StatefulWidget {
   final DateTime initialTimestamp;
 
-  // ↓↓↓ added
+  // ✅ ADDED: carry day/mapping so we can branch later pages for Day 3
   final int day;        // which day this mapping belongs to
   final int mapping;    // which mapping (1..3)
 
@@ -38,9 +39,12 @@ class _Reflection1PageState extends State<Reflection1Page> {
         backgroundColor: const Color(0xFF4682B4),
         foregroundColor: Colors.white,
       ),
-      drawer: Drawer(child: Column(children: [DrawerHeader(child: Text('Menu'))])),
+      drawer: const Drawer(
+        child: Column(children: [DrawerHeader(child: Text('Menu'))]),
+      ),
       body: SingleChildScrollView(
         child: Padding(
+          // (just UI — unchanged)
           padding: const EdgeInsets.symmetric(horizontal: 50.0, vertical: 20.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,6 +62,8 @@ class _Reflection1PageState extends State<Reflection1Page> {
                 ),
               ),
               const SizedBox(height: 10),
+
+              // 🔹 PROMPT: Same for all days (no Day-3-specific copy here)
               const Text(
                 'Is your mind cluttered or clear?',
                 style: TextStyle(
@@ -67,7 +73,10 @@ class _Reflection1PageState extends State<Reflection1Page> {
                   fontWeight: FontWeight.w400,
                 ),
               ),
+
               const SizedBox(height: 30),
+
+              // (UI container)
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20.0),
@@ -92,9 +101,7 @@ class _Reflection1PageState extends State<Reflection1Page> {
                       max: 5.0,
                       divisions: 4,
                       onChanged: (double newValue) {
-                        setState(() {
-                          _sliderValue = newValue;
-                        });
+                        setState(() => _sliderValue = newValue);
                       },
                       activeColor: const Color(0xFF4682B4),
                       inactiveColor: Colors.grey.shade50,
@@ -109,21 +116,24 @@ class _Reflection1PageState extends State<Reflection1Page> {
                   ],
                 ),
               ),
+
               const SizedBox(height: 40),
+
               Center(
                 child: ElevatedButton(
                   onPressed: () {
-                    // store label (you can also store numeric _sliderValue if you prefer)
+                    // ✅ SAVE: store label (unchanged behavior)
                     DecisionSession.instance.reflections['reflection1'] =
                         _sliderLabels[_sliderValue] ?? '';
 
+                    // ✅ NAV: thread day/mapping forward so later pages can branch for Day 3
                     Navigator.push(
                       context,
                       MaterialPageRoute(
                         builder: (context) => Reflection2Page(
                           initialTimestamp: widget.initialTimestamp,
-                          day: widget.day,           // ← pass through
-                          mapping: widget.mapping,   // ← pass through
+                          day: widget.day,         // ← keep threading
+                          mapping: widget.mapping, // ← keep threading
                         ),
                       ),
                     );
@@ -142,6 +152,7 @@ class _Reflection1PageState extends State<Reflection1Page> {
                   ),
                 ),
               ),
+
               const SizedBox(height: 20),
             ],
           ),
