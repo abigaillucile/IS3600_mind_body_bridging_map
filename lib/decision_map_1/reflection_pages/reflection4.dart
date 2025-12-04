@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:attempt1/decision_map_2/decision_map2.dart';                // ✅ unchanged: normal next step
 import 'package:attempt1/models/decision_session.dart';
-import 'package:attempt1/decision_map_1/reflection_pages/reflection4_5.dart'; // ✅ NEW: day-3-only extra page
+import 'package:attempt1/decision_map_1/reflection_pages/reflection4_5.dart'; // ✅ day-3-only extra page
 
 class Reflection4Page extends StatefulWidget {
   final DateTime initialTimestamp;
@@ -14,8 +14,8 @@ class Reflection4Page extends StatefulWidget {
   const Reflection4Page({
     super.key,
     required this.initialTimestamp,
-    required this.day,       // ← keep threading
-    required this.mapping,   // ← keep threading
+    required this.day,
+    required this.mapping,
   });
 
   @override
@@ -32,13 +32,19 @@ class _Reflection4PageState extends State<Reflection4Page> {
   }
 
   // ✅ Helper: only Day 3, Map 1 or 3 get the extra 4.5 page
-  bool get _shouldShow4_5 =>
-      widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3);
+  bool get _isDay3Special => widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3);
 
   @override
   Widget build(BuildContext context) {
-    // ✅ ONLY CHANGE FOR NUMBERING: show "4 of 5" on Day 3 Map 1/3, else "4 of 4"
-    final int _totalQuestions = _shouldShow4_5 ? 5 : 4;
+    // ✅ 1) Dynamic total: "4 of 5" for Day 3 Map 1/3, else "4 of 4"
+    final int _totalQuestions = _isDay3Special ? 5 : 4;
+
+    // ✅ 2) NEW alternate prompt text for Day 3 Map 1/3
+    const String _defaultPrompt =
+        'Describe what the impaired functioning thinking mode does to your thoughts, feelings, and actions:';
+    const String _day3AlternatePrompt =
+        'DAY 3 (Map 1/3) — PLACEHOLDER: Use the alternate Reflection 4 prompt text here.'; // ← replace with your real copy
+    final String _promptToShow = _isDay3Special ? _day3AlternatePrompt : _defaultPrompt;
 
     return Scaffold(
       appBar: AppBar(
@@ -56,7 +62,7 @@ class _Reflection4PageState extends State<Reflection4Page> {
             children: [
               const SizedBox(height: 20),
 
-              // ✅ UPDATED: dynamic total in counter
+              // ✅ UPDATED: dynamic counter
               Center(
                 child: Text(
                   '4 of $_totalQuestions',
@@ -71,10 +77,10 @@ class _Reflection4PageState extends State<Reflection4Page> {
 
               const SizedBox(height: 10),
 
-              // 🔹 Prompt stays the same across days
-              const Text(
-                'Describe what the impaired functioning thinking mode does to your thoughts, feelings, and actions:',
-                style: TextStyle(
+              // ✅ NEW: conditional prompt text
+              Text(
+                _promptToShow,
+                style: const TextStyle(
                   color: Colors.black,
                   fontSize: 18,
                   fontFamily: 'Karla',
@@ -123,32 +129,32 @@ class _Reflection4PageState extends State<Reflection4Page> {
               Center(
                 child: ElevatedButton(
                   onPressed: () {
-                    // ✅ SAVE: works for all days
+                    // ✅ SAVE
                     DecisionSession.instance.reflections['reflection4'] =
                         _responseController.text.trim();
 
                     // ✅ CONDITIONAL NAV:
-                    // Day 3 (Map 1 or 3) → Reflection 4.5
-                    if (_shouldShow4_5) {
+                    if (_isDay3Special) {
+                      // Day 3 Map 1/3 → Reflection 4.5
                       Navigator.push(
                         context,
                         MaterialPageRoute(
                           builder: (context) => Reflection4_5Page(
                             initialTimestamp: widget.initialTimestamp,
-                            day: widget.day,         // ← keep threading
-                            mapping: widget.mapping, // ← keep threading
+                            day: widget.day,
+                            mapping: widget.mapping,
                           ),
                         ),
                       );
                     } else {
-                      // Others → Decision Map 2 (unchanged)
+                      // Others → Decision Map 2
                       Navigator.push(
                         context,
                         MaterialPageRoute(
                           builder: (context) => DecisionMap2Page(
                             initialTimestamp: widget.initialTimestamp,
-                            day: widget.day,         // ← keep threading
-                            mapping: widget.mapping, // ← keep threading
+                            day: widget.day,
+                            mapping: widget.mapping,
                           ),
                         ),
                       );
@@ -164,7 +170,6 @@ class _Reflection4PageState extends State<Reflection4Page> {
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      // ✅ Button label can stay "Next Question" for consistency
                       Text('Next Question', style: TextStyle(color: Colors.white, fontSize: 16)),
                       Icon(Icons.arrow_forward, color: Colors.white, size: 16),
                     ],

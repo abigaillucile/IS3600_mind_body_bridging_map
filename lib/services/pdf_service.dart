@@ -1,3 +1,4 @@
+// lib/services/pdf_service.dart
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:file_saver/file_saver.dart';
@@ -7,170 +8,219 @@ class PdfService {
   PdfService._();
   static final PdfService instance = PdfService._();
 
-  /// Generates and downloads the Diagram Layout PDF
-  Future<void> downloadCombinedDiagramPdf() async {
+  /// Generate and download the "Map Pair" PDF for the just-finished flow.
+  /// Backwards compatible: can be called with no args.
+  /// - [day], [mapping], [name] are optional; if null they render as "—".
+  /// - [centerLabel] controls "Decision" vs "Difficulty" label above both maps.
+  Future<void> downloadCombinedDiagramPdf({
+    int? day,
+    int? mapping,
+    String? name,
+    String centerLabel = 'Decision / Difficulty',
+  }) async {
     final session = DecisionSession.instance;
 
     final pdf = pw.Document();
 
-    // Map 1 Diagram Page
-    pdf.addPage(
-      pw.Page(
-        build: (context) => _buildDiagramPage(
-          title: 'Map 1',
-          decision: session.decisionText,
-          timestamp: session.timestamp,
-          thoughts: session.thoughts1,
-          reflections: session.reflections,
-          reflectionKeys: ['reflection1', 'reflection2', 'reflection3', 'reflection4'],
-        ),
-      ),
-    );
+    // App brand color (#4682B4) and simple type scale
+    const int _appBlueInt = 0xFF4682B4;
+    final appBlue = PdfColor.fromInt(_appBlueInt);
 
-    // Map 2 Diagram Page
-    pdf.addPage(
-      pw.Page(
-        build: (context) => _buildDiagramPage(
-          title: 'Map 2',
-          decision: session.decisionText,
-          timestamp: session.timestamp,
-          thoughts: session.thoughts2,
-          reflections: session.reflections,
-          reflectionKeys: ['reflection5', 'reflection6', 'reflection7', 'reflection8'],
+    final hMain   = pw.TextStyle(fontSize: 22, fontWeight: pw.FontWeight.bold, color: appBlue);
+    final hMap    = pw.TextStyle(fontSize: 20, fontWeight: pw.FontWeight.bold, color: appBlue);
+    final hSection= pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold);
+    final body    = pw.TextStyle(fontSize: 12);
+    final faint   = PdfColors.grey600;
+
+    String _dashIfEmpty(String? s) =>
+        (s != null && s.trim().isNotEmpty) ? s.trim() : '—';
+
+    // Use recorded timestamp (if you ever set DecisionSession.timestamp),
+    // else fallback to "not recorded" text.
+    final sessionStartText = session.timestamp != null
+        ? session.timestamp!.toIso8601String()
+        : 'not recorded';
+
+    // Decide reflection groupings:
+    // Map 1: 1..4 + optional 4_5 (if present in the data)
+    final List<String> map1RefKeys = [
+      'reflection1','reflection2','reflection3','reflection4',
+      if (session.reflections.containsKey('reflection4_5')) 'reflection4_5',
+    ];
+
+    // Map 2: 5..11 (whatever exists will render; missing show as empty/dash)
+    final List<String> map2RefKeys = [
+      'reflection5','reflection6','reflection7','reflection8',
+      'reflection9','reflection10','reflection11',
+    ];
+
+    /// Personal Info row helper (uses colon in header, values with dashes if empty)
+    pw.Widget _infoRow(String label, String? value) {
+      return pw.Row(
+        crossAxisAlignment: pw.CrossAxisAlignment.start,
+        children: [
+          pw.Container(
+            width: 100,
+            child: pw.Text('$label:', style: hSection),
+          ),
+          pw.SizedBox(width: 8),
+          pw.Expanded(
+            child: pw.Text(_dashIfEmpty(value), style: body),
+          ),
+        ],
+      );
+    }
+
+    /// A rounded box with a label (used for reflection answers)
+    pw.Widget _reflectionBox(String label, String value) {
+      return pw.Container(
+        decoration: pw.BoxDecoration(
+          border: pw.Border.all(color: faint, width: 1),
+          borderRadius: pw.BorderRadius.circular(8),
         ),
+        padding: const pw.EdgeInsets.all(10),
+        child: pw.Column(
+          crossAxisAlignment: pw.CrossAxisAlignment.start,
+          children: [
+            pw.Text(label, style: hSection.copyWith(color: appBlue)),
+            pw.SizedBox(height: 6),
+            pw.Text(_dashIfEmpty(value), style: body),
+          ],
+        ),
+      );
+    }
+
+    /// Bulleted list for thoughts
+    pw.Widget _bulletedThoughts(String title, List<String> thoughts) {
+      return pw.Column(
+        crossAxisAlignment: pw.CrossAxisAlignment.start,
+        children: [
+          pw.Text(title, style: hSection),
+          pw.SizedBox(height: 6),
+          if (thoughts.isEmpty)
+            pw.Text('—', style: body)
+          else
+            pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: thoughts.map((t) => pw.Bullet(text: _dashIfEmpty(t), style: body)).toList(),
+            ),
+        ],
+      );
+    }
+
+  
+    /// Render one map section (Map 1 or Map 2)
+pw.Widget _mapSection({
+  required String mapTitle,
+  required List<String> thoughts,
+  required List<String> reflectionKeys,
+  required int reflectionStartNumber, // numbering label prefix
+}) {
+  return pw.Column(
+    crossAxisAlignment: pw.CrossAxisAlignment.start,
+    children: [
+      // MAP heading – the biggest section headers on the page
+      pw.Text(mapTitle, style: hMap),
+      pw.SizedBox(height: 10),
+
+      // Thoughts
+      _bulletedThoughts('Thoughts', thoughts),
+      pw.SizedBox(height: 14),
+
+      // Reflections (ONE PER LINE)
+      pw.Text('Reflections', style: hSection),
+      pw.SizedBox(height: 6),
+
+      // ⬇️ This Column replaces the previous Wrap ⬇️
+      pw.Column(
+        crossAxisAlignment: pw.CrossAxisAlignment.stretch, // let boxes fill width
+        children: [
+          for (int i = 0; i < reflectionKeys.length; i++)
+            pw.Padding(
+              padding: const pw.EdgeInsets.only(bottom: 10),
+              child: _reflectionBox(
+                // e.g., "1.", "2.", "3.", ... "4.5." if you’ve preinserted that key
+                '${reflectionStartNumber + i}.',
+                session.reflections[reflectionKeys[i]] ?? '',
+              ),
+            ),
+        ],
+      ),
+    ],
+  );
+}
+
+
+    // MAIN PAGE
+    pdf.addPage(
+      pw.MultiPage(
+        pageFormat: PdfPageFormat.a4,
+        margin: const pw.EdgeInsets.symmetric(horizontal: 40, vertical: 36),
+        build: (context) => [
+          // Main centered header
+          pw.Center(child: pw.Text('Active Decision-Making Map', style: hMain)),
+          pw.SizedBox(height: 10),
+
+          // Personal Information (with colons)
+          pw.Text('Personal Information', style: hSection),
+          pw.SizedBox(height: 6),
+          _infoRow('Name', name),
+          _infoRow('Day', day?.toString()),
+          _infoRow('Mapping', mapping?.toString()),
+          _infoRow('Session Start', sessionStartText),
+
+          pw.SizedBox(height: 16),
+
+          // Decision/Difficulty (single place above both maps)
+          pw.Text(centerLabel, style: hSection),
+          pw.SizedBox(height: 6),
+          pw.Container(
+            decoration: pw.BoxDecoration(
+              border: pw.Border.all(color: faint, width: 1),
+              borderRadius: pw.BorderRadius.circular(8),
+            ),
+            padding: const pw.EdgeInsets.all(10),
+            child: pw.Text(_dashIfEmpty(session.decisionText), style: body),
+          ),
+
+          pw.SizedBox(height: 20),
+
+          // MAP 1 section
+          _mapSection(
+            mapTitle: 'MAP 1',
+            thoughts: session.thoughts1,
+            reflectionKeys: map1RefKeys,
+            reflectionStartNumber: 1,
+          ),
+
+          pw.SizedBox(height: 22),
+
+          // MAP 2 section
+          _mapSection(
+            mapTitle: 'MAP 2',
+            thoughts: session.thoughts2,
+            reflectionKeys: map2RefKeys,
+            // number continues after Map 1’s last reflection
+            reflectionStartNumber: 1 + map1RefKeys.length,
+          ),
+        ],
       ),
     );
 
     // Save the PDF
     final fileName = _generateFileName('Diagram');
     final bytes = await pdf.save();
-    await FileSaver.instance.saveFile(name: fileName,
-  bytes: bytes,
-  fileExtension: 'pdf',
-  mimeType: MimeType.pdf,);
-  }
-
-  // /// Generates and downloads the Text Report PDF
-  // Future<void> downloadCombinedTextPdf() async {
-  //   final session = DecisionSession.instance;
-
-  //   final pdf = pw.Document();
-
-  // //   // Add the Text Report Page
-  //   pdf.addPage(
-  //     pw.MultiPage(
-  //       pageFormat: PdfPageFormat.a4,
-  //       build: (context) => [
-  //         _buildTextReportSection(
-  //           title: 'Session Info',
-  //           content: [
-  //             'Decision: ${session.decisionText}',
-  //             'Date: ${session.timestamp?.toIso8601String() ?? 'N/A'}',
-  //           ],
-  //         ),
-  //         _buildTextReportSection(
-  //           title: 'Map 1',
-  //           content: [
-  //             'Thoughts:',
-  //             ...session.thoughts1.map((thought) => '- $thought'),
-  //             'Reflections:',
-  //             ...['1', '2', '3', '4'].map((key) => '$key. ${session.reflections[key] ?? ''}'),
-  //           ],
-  //         ),
-  //         _buildTextReportSection(
-  //           title: 'Map 2',
-  //           content: [
-  //             'Thoughts:',
-  //             ...session.thoughts2.map((thought) => '- $thought'),
-  //             'Reflections:',
-  //             ...['5', '6', '7', '8'].map((key) => '${(int.parse(key) - 4)}. ${session.reflections[key] ?? ''}'),
-  //           ],
-  //         ),
-  //       ],
-  //     ),
-  //   );
-
-  //   // Save the PDF
-  //   final fileName = _generateFileName('Report');
-  //   final bytes = await pdf.save();
-  //   await FileSaver.instance.saveFile(name: fileName, bytes: bytes,
-  // fileExtension: 'pdf',
-  // mimeType: MimeType.pdf,);
-  // }
-
-  /// Helper method to build a diagram page
-  pw.Widget _buildDiagramPage({
-    required String title,
-    required String decision,
-    required DateTime? timestamp,
-    required List<String> thoughts,
-    required Map<String, String> reflections,
-    required List<String> reflectionKeys,
-  }) {
-    return pw.Column(
-      crossAxisAlignment: pw.CrossAxisAlignment.start,
-      children: [
-        pw.Text(
-          title,
-          style: pw.TextStyle(
-            fontSize: 24,
-            fontWeight: pw.FontWeight.bold,
-            color: PdfColors.blue,
-          ),
-        ),
-        pw.SizedBox(height: 10),
-        pw.Text('Decision: $decision'),
-        pw.Text('Date: ${timestamp?.toIso8601String() ?? 'N/A'}'),
-        pw.SizedBox(height: 20),
-        pw.Text('Thoughts:', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
-        pw.Wrap(
-          children: thoughts.map((thought) => pw.Text('- $thought')).toList(),
-        ),
-        pw.SizedBox(height: 20),
-        pw.Text('Reflections:', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
-        pw.Column(
-          children: reflectionKeys
-              // .map((key) => pw.Text('${key.replaceAll('reflection', '')}. ${reflections[key] ?? ''}'))
-              .asMap()
-              .entries
-              .map((entry) {
-                final idx = entry.key;          // 0..3
-                final key = entry.value;        // reflectionN
-                final val = reflections[key] ?? '';
-                return pw.Text('${idx + 1}. $val');
-                })
-              .toList(),
-        ),
-      ],
+    await FileSaver.instance.saveFile(
+      name: fileName,
+      bytes: bytes,
+      fileExtension: 'pdf',
+      mimeType: MimeType.pdf,
     );
   }
 
-  // /// Helper method to build a text report section
-  // pw.Widget _buildTextReportSection({
-  //   required String title,
-  //   required List<String> content,
-  // }) {
-  //   return pw.Column(
-  //     crossAxisAlignment: pw.CrossAxisAlignment.start,
-  //     children: [
-  //       pw.Text(
-  //         title,
-  //         style: pw.TextStyle(
-  //           fontSize: 18,
-  //           fontWeight: pw.FontWeight.bold,
-  //           color: PdfColors.blue,
-  //         ),
-  //       ),
-  //       pw.SizedBox(height: 10),
-  //       ...content.map((line) => pw.Text(line)),
-  //       pw.SizedBox(height: 20),
-  //     ],
-  //   );
-  // }
-
-  /// Helper method to generate a file name
   String _generateFileName(String type) {
-    final timestamp = DateTime.now().toIso8601String().replaceAll(':', '').replaceAll('-', '');
-    return 'ADM_Session_${timestamp}_$type.pdf';
+    final ts = DateTime.now().toIso8601String().replaceAll(':', '').replaceAll('-', '');
+    return 'ADM_Session_${ts}_$type.pdf';
+    // Example: ADM_Session_20251204T130956.414_Diagram.pdf
   }
 }

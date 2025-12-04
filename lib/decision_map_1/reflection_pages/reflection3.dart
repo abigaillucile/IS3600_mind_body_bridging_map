@@ -6,15 +6,15 @@ import 'package:attempt1/models/decision_session.dart';
 class Reflection3Page extends StatefulWidget {
   final DateTime initialTimestamp;
 
-  // ✅ ADDED/KEPT: carry day/mapping so later pages can branch for Day 3
+  // ✅ carry day/mapping so later pages can branch for Day 3
   final int day;        // which day this mapping belongs to
   final int mapping;    // which mapping (1..3)
 
   const Reflection3Page({
     super.key,
     required this.initialTimestamp,
-    required this.day,       // ← keep threading Day
-    required this.mapping,   // ← keep threading Mapping
+    required this.day,
+    required this.mapping,
   });
 
   @override
@@ -32,6 +32,10 @@ class _Reflection3PageState extends State<Reflection3Page> {
 
   @override
   Widget build(BuildContext context) {
+    // 🔁 ONLY CHANGE: compute total questions dynamically
+    final bool _isDay3Special = widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3);
+    final int _totalQuestions = _isDay3Special ? 5 : 4;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Reflection'),
@@ -50,11 +54,11 @@ class _Reflection3PageState extends State<Reflection3Page> {
             children: [
               const SizedBox(height: 20),
 
-              // 🔹 Numbering: unchanged
-              const Center(
+              // 🔁 ONLY CHANGE APPLIED HERE: use conditional total in the label
+              Center(
                 child: Text(
-                  '3 of 4',
-                  style: TextStyle(
+                  '3 of $_totalQuestions',
+                  style: const TextStyle(
                     color: Colors.black,
                     fontSize: 20,
                     fontFamily: 'Karla',
