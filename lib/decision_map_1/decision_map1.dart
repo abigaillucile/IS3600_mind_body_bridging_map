@@ -6,8 +6,7 @@ class DecisionMap1 extends StatefulWidget {
   final int day;
   final int mapping;
 
-  const DecisionMap1({Key? key, required this.day, required this.mapping})
-      : super(key: key);
+  const DecisionMap1({super.key, required this.day, required this.mapping});
 
   @override
   _DecisionMap1State createState() => _DecisionMap1State();

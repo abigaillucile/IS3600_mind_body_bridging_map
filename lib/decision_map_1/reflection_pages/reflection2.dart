@@ -34,8 +34,8 @@ class _Reflection2PageState extends State<Reflection2Page> {
   @override
   Widget build(BuildContext context) {
     // 🔁 ONLY CHANGE: compute total questions dynamically
-    final bool _isDay3Special = widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3);
-    final int _totalQuestions = _isDay3Special ? 5 : 4;
+    final bool isDay3Special = widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3);
+    final int totalQuestions = isDay3Special ? 5 : 4;
 
     return Scaffold(
       appBar: AppBar(
@@ -58,7 +58,7 @@ class _Reflection2PageState extends State<Reflection2Page> {
               // 🔁 ONLY CHANGE APPLIED HERE: use conditional total in the label
               Center(
                 child: Text(
-                  '2 of $_totalQuestions',
+                  '2 of $totalQuestions',
                   style: const TextStyle(
                     color: Colors.black,
                     fontSize: 18,

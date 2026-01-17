@@ -37,14 +37,14 @@ class _Reflection4PageState extends State<Reflection4Page> {
   @override
   Widget build(BuildContext context) {
     // ✅ 1) Dynamic total: "4 of 5" for Day 3 Map 1/3, else "4 of 4"
-    final int _totalQuestions = _isDay3Special ? 5 : 4;
+    final int totalQuestions = _isDay3Special ? 5 : 4;
 
     // ✅ 2) NEW alternate prompt text for Day 3 Map 1/3
-    const String _defaultPrompt =
+    const String defaultPrompt =
         'Describe what the impaired functioning thinking mode does to your thoughts, feelings, and actions:';
-    const String _day3AlternatePrompt =
+    const String day3AlternatePrompt =
         'Describe which thinking mode is dominant and how you know:'; // ← replace with your real copy
-    final String _promptToShow = _isDay3Special ? _day3AlternatePrompt : _defaultPrompt;
+    final String promptToShow = _isDay3Special ? day3AlternatePrompt : defaultPrompt;
 
     return Scaffold(
       appBar: AppBar(
@@ -65,7 +65,7 @@ class _Reflection4PageState extends State<Reflection4Page> {
               // ✅ UPDATED: dynamic counter
               Center(
                 child: Text(
-                  '4 of $_totalQuestions',
+                  '4 of $totalQuestions',
                   style: const TextStyle(
                     color: Colors.black,
                     fontSize: 20,
@@ -79,7 +79,7 @@ class _Reflection4PageState extends State<Reflection4Page> {
 
               // ✅ NEW: conditional prompt text
               Text(
-                _promptToShow,
+                promptToShow,
                 style: const TextStyle(
                   color: Colors.black,
                   fontSize: 18,

@@ -29,8 +29,8 @@ class PdfService {
     final pdf = pw.Document();
 
     // App brand color (#4682B4) and simple type scale
-    const int _appBlueInt = 0xFF4682B4;
-    final appBlue = PdfColor.fromInt(_appBlueInt);
+    const int appBlueInt = 0xFF4682B4;
+    final appBlue = PdfColor.fromInt(appBlueInt);
 
     final hMain = pw.TextStyle(
       fontSize: 22,
@@ -46,7 +46,7 @@ class PdfService {
     final body = pw.TextStyle(fontSize: 12);
     final faint = PdfColors.grey600;
 
-    String _dashIfEmpty(String? s) =>
+    String dashIfEmpty(String? s) =>
         (s != null && s.trim().isNotEmpty) ? s.trim() : '—';
 
     // // Use recorded timestamp (if you ever set DecisionSession.timestamp),
@@ -77,19 +77,19 @@ class PdfService {
     ];
 
     /// Personal Info row helper (uses colon in header, values with dashes if empty)
-    pw.Widget _infoRow(String label, String? value) {
+    pw.Widget infoRow(String label, String? value) {
       return pw.Row(
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
           pw.Container(width: 100, child: pw.Text('$label:', style: hSection)),
           pw.SizedBox(width: 8),
-          pw.Expanded(child: pw.Text(_dashIfEmpty(value), style: body)),
+          pw.Expanded(child: pw.Text(dashIfEmpty(value), style: body)),
         ],
       );
     }
 
     /// A rounded box with a label (used for reflection answers)
-    pw.Widget _reflectionBox(String label, String value) {
+    pw.Widget reflectionBox(String label, String value) {
       return pw.Container(
         decoration: pw.BoxDecoration(
           border: pw.Border.all(color: faint, width: 1),
@@ -101,14 +101,14 @@ class PdfService {
           children: [
             pw.Text(label, style: hSection.copyWith(color: appBlue)),
             pw.SizedBox(height: 6),
-            pw.Text(_dashIfEmpty(value), style: body),
+            pw.Text(dashIfEmpty(value), style: body),
           ],
         ),
       );
     }
 
     /// Bulleted list for thoughts
-    pw.Widget _bulletedThoughts(String title, List<String> thoughts) {
+    pw.Widget bulletedThoughts(String title, List<String> thoughts) {
       return pw.Column(
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
@@ -120,7 +120,7 @@ class PdfService {
             pw.Column(
               crossAxisAlignment: pw.CrossAxisAlignment.start,
               children: thoughts
-                  .map((t) => pw.Bullet(text: _dashIfEmpty(t), style: body))
+                  .map((t) => pw.Bullet(text: dashIfEmpty(t), style: body))
                   .toList(),
             ),
         ],
@@ -128,7 +128,7 @@ class PdfService {
     }
 
     /// Render one map section (Map 1 or Map 2)
-    pw.Widget _mapSection({
+    pw.Widget mapSection({
       required String mapTitle,
       required List<String> thoughts,
       required List<String> reflectionKeys,
@@ -142,7 +142,7 @@ class PdfService {
           pw.SizedBox(height: 10),
 
           // Thoughts
-          _bulletedThoughts('Thoughts', thoughts),
+          bulletedThoughts('Thoughts', thoughts),
           pw.SizedBox(height: 14),
 
           // Reflections (ONE PER LINE)
@@ -157,7 +157,7 @@ class PdfService {
               for (int i = 0; i < reflectionKeys.length; i++)
                 pw.Padding(
                   padding: const pw.EdgeInsets.only(bottom: 10),
-                  child: _reflectionBox(
+                  child: reflectionBox(
                     // e.g., "1.", "2.", "3.", ... "4.5." if you’ve preinserted that key
                     '${reflectionStartNumber + i}.',
                     session.reflections[reflectionKeys[i]] ?? '',
@@ -186,9 +186,9 @@ class PdfService {
             'Name: ______________________________________',
             style: hSection,
           ),
-          _infoRow('Day', day?.toString()),
-          _infoRow('Mapping', mapping?.toString()),
-          _infoRow('PDF Generated', pdfGeneratedAtStr),
+          infoRow('Day', day?.toString()),
+          infoRow('Mapping', mapping?.toString()),
+          infoRow('PDF Generated', pdfGeneratedAtStr),
 
           pw.SizedBox(height: 16),
 
@@ -201,13 +201,13 @@ class PdfService {
               borderRadius: pw.BorderRadius.circular(8),
             ),
             padding: const pw.EdgeInsets.all(10),
-            child: pw.Text(_dashIfEmpty(session.decisionText), style: body),
+            child: pw.Text(dashIfEmpty(session.decisionText), style: body),
           ),
 
           pw.SizedBox(height: 20),
 
           // MAP 1 section
-          _mapSection(
+          mapSection(
             mapTitle: 'MAP 1',
             thoughts: session.thoughts1,
             reflectionKeys: map1RefKeys,
@@ -217,7 +217,7 @@ class PdfService {
           pw.SizedBox(height: 22),
 
           // MAP 2 section
-          _mapSection(
+          mapSection(
             mapTitle: 'MAP 2',
             thoughts: session.thoughts2,
             reflectionKeys: map2RefKeys,
