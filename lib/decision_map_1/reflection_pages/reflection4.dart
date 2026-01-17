@@ -43,7 +43,7 @@ class _Reflection4PageState extends State<Reflection4Page> {
     const String _defaultPrompt =
         'Describe what the impaired functioning thinking mode does to your thoughts, feelings, and actions:';
     const String _day3AlternatePrompt =
-        'DAY 3 (Map 1/3) — PLACEHOLDER: Use the alternate Reflection 4 prompt text here.'; // ← replace with your real copy
+        'Describe which thinking mode is dominant and how you know:'; // ← replace with your real copy
     final String _promptToShow = _isDay3Special ? _day3AlternatePrompt : _defaultPrompt;
 
     return Scaffold(
