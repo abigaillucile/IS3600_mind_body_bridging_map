@@ -39,14 +39,20 @@ class _Reflection9PageState extends State<Reflection9Page> {
     super.dispose();
   }
 
-  bool get _isDay3Alt => widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3); // ✨ NEW
+  bool get _isDay3Alt => (widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3)) || (widget.day == 5 && widget.mapping == 2); // ✨ NEW: difficulty maps
+  bool get _isDay1Map1 => widget.day == 1 && widget.mapping == 1; // ✨ NEW: Day 1 Map 1 condition
 
   @override
   Widget build(BuildContext context) {
-    // ✨ NEW: Conditional prompt (you will paste your real day-3 text below)
+    // ✨ NEW: Conditional prompt with three cases:
+    // 1) Day 3 Maps 1 & 3: Day 3 specific prompt
+    // 2) Day 1 Map 1: "Describe the changes..." prompt
+    // 3) All other cases: "Describe how you recognize..." prompt
     final String prompt = _isDay3Alt
         ? 'Describe which of your thinking modes is dominant on your maps:'
-        : 'Describe the changes in your thinking, feeling, and actions between map 1 and map 2:';
+        : _isDay1Map1
+            ? 'Describe the changes in your thinking, feeling, and actions between map 1 and map 2:'
+            : 'Describe how you recognize each of your thinking modes on your maps and in daily life:';
 
     return Scaffold(
       appBar: AppBar(

@@ -34,8 +34,8 @@ class DecisionMap2Page extends StatefulWidget {
 class _DecisionMap2PageState extends State<DecisionMap2Page> {
   // ✅ Helper: choose text based on (day,mapping)
   String get _instructionText {
-    // ✅ Day-3-only copy for Maps 1 & 3
-    if (widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3)) {
+    // ✅ Difficulty maps copy (Day 3 Maps 1 & 3, or Day 5 Map 2)
+    if ((widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3)) || (widget.day == 5 && widget.mapping == 2)) {
       return
         // 🔁 PLACEHOLDER — replace with your Day-3 specific pre-writing guidance
         'Before you continue, open yourself to your senses. Listen to background sounds, '

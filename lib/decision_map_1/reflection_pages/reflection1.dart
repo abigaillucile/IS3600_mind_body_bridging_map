@@ -34,7 +34,7 @@ class _Reflection1PageState extends State<Reflection1Page> {
   @override
   Widget build(BuildContext context) {
     // 🔁 ONLY CHANGE: make the “X of Y” total conditional
-    final bool isDay3Special = widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3);
+    final bool isDay3Special = (widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3)) || (widget.day == 5 && widget.mapping == 2);
     final int totalQuestions = isDay3Special ? 5 : 4;
 
     return Scaffold(

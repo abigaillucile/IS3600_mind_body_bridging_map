@@ -37,8 +37,8 @@ class _ThoughtPage2State extends State<ThoughtPage2> {
   bool _isAddingThought = false;
   final FocusNode _thoughtFocusNode = FocusNode();
 
-  // convenience getter for Day 3 alt copy
-  bool get _isDay3Alt => widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3);
+  // convenience getter for difficulty maps (Day 3 Maps 1 & 3, or Day 5 Map 2)
+  bool get _isDay3Alt => (widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3)) || (widget.day == 5 && widget.mapping == 2);
 
   @override
   void initState() {

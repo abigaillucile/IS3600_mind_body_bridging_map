@@ -35,8 +35,8 @@ class Reflection11Page extends StatefulWidget {
 class _Reflection11PageState extends State<Reflection11Page> {
   final TextEditingController _responseController = TextEditingController();
 
-  // ✨ NEW: convenience for branching on Day 3 / Map 1 or 3
-  bool get _isDay3Alt => widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3);
+  // ✨ NEW: convenience for branching on difficulty maps (Day 3 Maps 1 & 3, or Day 5 Map 2)
+  bool get _isDay3Alt => (widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3)) || (widget.day == 5 && widget.mapping == 2);
 
   @override
   void dispose() {

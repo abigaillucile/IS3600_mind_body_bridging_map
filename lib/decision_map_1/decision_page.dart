@@ -24,9 +24,9 @@ class _DecisionPageState extends State<DecisionPage> {
   final TextEditingController _decisionController = TextEditingController();
   late DateTime _initialTimestamp;
 
-  // ***** (existing) Helper: Day 3 + Map 1 or 3 trigger special copy *****
+  // ***** (existing) Helper: Difficulty maps (Day 3 Maps 1 & 3, or Day 5 Map 2) trigger special copy *****
   bool get _isDay3Special =>
-      widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3);
+      (widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3)) || (widget.day == 5 && widget.mapping == 2);
 
   @override
   void initState() {

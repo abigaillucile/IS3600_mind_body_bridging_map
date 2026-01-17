@@ -163,9 +163,9 @@ class _SummaryPageState extends State<SummaryPage> {
                 // ✅ PDF button (unchanged behavior, just using widget.day/mapping)
                 ElevatedButton(
                   onPressed: () async {
-                    // Day 3 maps 1 & 3 use "Difficulty"; all others use "Decision"
-                    final bool isDay3Special = (widget.day == 3) &&
-                        (widget.mapping == 1 || widget.mapping == 3);
+                    // Difficulty maps (Day 3 Maps 1 & 3, or Day 5 Map 2) use "Difficulty"; all others use "Decision"
+                    final bool isDay3Special = ((widget.day == 3) &&
+                        (widget.mapping == 1 || widget.mapping == 3)) || (widget.day == 5 && widget.mapping == 2);
                     await PdfService.instance.downloadCombinedDiagramPdf(
                       day: widget.day,
                       mapping: widget.mapping,

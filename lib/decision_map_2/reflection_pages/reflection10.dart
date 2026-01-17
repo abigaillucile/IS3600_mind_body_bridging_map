@@ -39,8 +39,8 @@ class _Reflection10PageState extends State<Reflection10Page> {
     super.dispose();
   }
 
-  // ✨ NEW: Convenience flag for Day 3 / Map 1 or 3
-  bool get _isDay3Alt => widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3);
+  // ✨ NEW: Convenience flag for difficulty maps (Day 3 Maps 1 & 3, or Day 5 Map 2)
+  bool get _isDay3Alt => (widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3)) || (widget.day == 5 && widget.mapping == 2);
 
   @override
   Widget build(BuildContext context) {

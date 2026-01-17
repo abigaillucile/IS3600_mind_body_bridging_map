@@ -31,8 +31,8 @@ class _Reflection4PageState extends State<Reflection4Page> {
     super.dispose();
   }
 
-  // ✅ Helper: only Day 3, Map 1 or 3 get the extra 4.5 page
-  bool get _isDay3Special => widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3);
+  // ✅ Helper: difficulty maps (Day 3 Maps 1 & 3, or Day 5 Map 2) get the extra 4.5 page
+  bool get _isDay3Special => (widget.day == 3 && (widget.mapping == 1 || widget.mapping == 3)) || (widget.day == 5 && widget.mapping == 2);
 
   @override
   Widget build(BuildContext context) {
