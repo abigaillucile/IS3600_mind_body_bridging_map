@@ -6,21 +6,23 @@ This document explains the industry-standard data model structure for Step 2 of 
 ## Firebase Structure (Option B - Nested Sub-collections)
 
 ```
-step2_sessions/
-  └── {sessionId}/                    # One session document per user's Step 2 journey
-      ├── troubling_situation_sessions/
-      │   └── {docId}                  # Created when Troubling Situation Map completes
-      ├── troubling_situation_discussions/
-      │   └── {docId}                  # Created when Troubling Situation Discussion completes
-      ├── daily_thinking_modes_sessions/
-      │   └── {docId}                  # Created when Daily Thinking Modes completes
-      └── decision_mapping_discussions/
-          └── {docId}                  # Created when Decision Mapping Discussion completes
+users/
+  └── {userId}/
+      └── step2_sessions/
+          └── {sessionId}/                    # One session document per user's Step 2 journey
+              ├── troubling_situation_sessions/
+              │   └── {docId}                  # Created when Troubling Situation Map completes
+              ├── troubling_situation_discussions/
+              │   └── {docId}                  # Created when Troubling Situation Discussion completes
+              ├── daily_thinking_modes_sessions/
+              │   └── {docId}                  # Created when Daily Thinking Modes completes
+              └── decision_mapping_discussions/
+                  └── {docId}                  # Created when Decision Mapping Discussion completes
 ```
 
 ## Session Document Structure
 
-The `step2_sessions/{sessionId}` document contains:
+The `users/{userId}/step2_sessions/{sessionId}` document contains:
 ```json
 {
   "userId": "user123",
@@ -35,29 +37,34 @@ The `step2_sessions/{sessionId}` document contains:
 
 ### When Step 2 Starts:
 1. Call `Step2Repository.getOrCreateSessionId()`
-2. Creates or retrieves `step2_sessions/{sessionId}` document
+2. Creates or retrieves `users/{userId}/step2_sessions/{sessionId}` document
 3. Store `sessionId` for use throughout Step 2
+4. Repository automatically sets `userId` and `parentSessionId` in all sub-collection documents
 
 ### When Each Sub-section Completes (Summary Page Shown):
 
 **Troubling Situation Map Flow:**
 - Summary page appears → Call `Step2Repository.submitTroublingSituationSession(sessionId)`
-- Data pushed to: `step2_sessions/{sessionId}/troubling_situation_sessions/{docId}`
+- Data pushed to: `users/{userId}/step2_sessions/{sessionId}/troubling_situation_sessions/{docId}`
+- Payload includes: `userId`, `parentSessionId`, and all session data
 - Session document updated: `completedSections` array includes `"troubling_situation_map"`
 
 **Troubling Situation Discussion:**
 - Conclusion page appears → Call `Step2Repository.submitTroublingSituationDiscussion(sessionId)`
-- Data pushed to: `step2_sessions/{sessionId}/troubling_situation_discussions/{docId}`
+- Data pushed to: `users/{userId}/step2_sessions/{sessionId}/troubling_situation_discussions/{docId}`
+- Payload includes: `userId`, `parentSessionId`, and all discussion data
 - Session document updated: `completedSections` array includes `"troubling_situation_discussion"`
 
 **Daily Thinking Modes:**
 - Summary page appears → Call `Step2Repository.submitDailyThinkingModesSession(sessionId)`
-- Data pushed to: `step2_sessions/{sessionId}/daily_thinking_modes_sessions/{docId}`
+- Data pushed to: `users/{userId}/step2_sessions/{sessionId}/daily_thinking_modes_sessions/{docId}`
+- Payload includes: `userId`, `parentSessionId`, and all session data
 - Session document updated: `completedSections` array includes `"daily_thinking_modes"`
 
 **Decision Mapping Discussion:**
 - Conclusion page appears → Call `Step2Repository.submitDecisionMappingDiscussion(sessionId)`
-- Data pushed to: `step2_sessions/{sessionId}/decision_mapping_discussions/{docId}`
+- Data pushed to: `users/{userId}/step2_sessions/{sessionId}/decision_mapping_discussions/{docId}`
+- Payload includes: `userId`, `parentSessionId`, and all discussion data
 - Session document updated: `completedSections` array includes `"decision_mapping_discussion"`
 - If all 4 sections complete → `completed: true` and `completedAt` timestamp set
 
