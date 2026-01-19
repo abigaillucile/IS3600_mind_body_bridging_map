@@ -3,7 +3,6 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:file_saver/file_saver.dart';
 import 'package:attempt1/models/decision_session.dart';
-import 'package:attempt1/models/score_result.dart';
 import 'package:intl/intl.dart';
 
 class PdfService {
@@ -19,7 +18,6 @@ class PdfService {
     int? mapping,
     String? name,
     String centerLabel = 'Decision / Difficulty',
-    ScoreResult? scoreResult,
   }) async {
     final session = DecisionSession.instance;
 
@@ -50,6 +48,12 @@ class PdfService {
 
     String dashIfEmpty(String? s) =>
         (s != null && s.trim().isNotEmpty) ? s.trim() : '—';
+
+    // // Use recorded timestamp (if you ever set DecisionSession.timestamp),
+    // // else fallback to "not recorded" text.
+    // final sessionStartText = session.timestamp != null
+    //     ? session.timestamp!.toIso8601String()
+    //     : 'not recorded';date
 
     // Decide reflection groupings:
     // Map 1: 1..4 + optional 4_5 (if present in the data)
@@ -200,22 +204,6 @@ class PdfService {
             child: pw.Text(dashIfEmpty(session.decisionText), style: body),
           ),
 
-          // Optional Reflection Score section (if provided)
-          if (scoreResult != null) ...[
-            pw.SizedBox(height: 16),
-            pw.Text('Reflection Score', style: hSection),
-            pw.SizedBox(height: 6),
-            pw.Text(
-              'Score: ${scoreResult.scorePercent}%',
-              style: body,
-            ),
-            pw.SizedBox(height: 4),
-            pw.Text(
-              'Change classification: ${scoreResult.changeCategory}',
-              style: body,
-            ),
-          ],
-
           pw.SizedBox(height: 20),
 
           // MAP 1 section
@@ -256,7 +244,7 @@ class PdfService {
         .toIso8601String()
         .replaceAll(':', '')
         .replaceAll('-', '');
-    return 'ADM_Session_${ts}_type.pdf';
+    return 'ADM_Session_${ts}_$type.pdf';
     // Example: ADM_Session_20251204T130956.414_Diagram.pdf
   }
 }

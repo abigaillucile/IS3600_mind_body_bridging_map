@@ -9,19 +9,7 @@ import 'package:attempt1/services/progress_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
-  // ⛔ Firebase initialization and anonymous auth removed
-  // await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-
-  // // Ensure we always have a user (anonymous for now).
-  // final auth = FirebaseAuth.instance;
-  // if (auth.currentUser == null) {
-  //   await auth.signInAnonymously();
-  // }
-
-  // ✅ Initialize ProgressService so Day/Mapping gating has data immediately.
   await ProgressService.instance.init();
-
   runApp(const MyApp());
 }
 
@@ -38,3 +26,4 @@ class MyApp extends StatelessWidget {
     );
   }
 }
+
