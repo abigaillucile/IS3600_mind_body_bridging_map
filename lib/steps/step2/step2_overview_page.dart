@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:attempt1/services/progress_service.dart';
 import 'package:attempt1/steps/steps_overview_page.dart';
 import 'package:attempt1/steps/step2/troubling_situation/troubling_situation_map1.dart';
+import 'package:attempt1/steps/step2/troubling_situation_discussion/discussion_instruction_page.dart';
+import 'package:attempt1/steps/step2/daily_thinking_modes/daily_thinking_map1.dart';
+import 'package:attempt1/steps/step2/decision_mapping_discussion/discussion_instruction_page.dart';
 
 /// Step 2 Overview page - shows all Step 2 sub-sections.
 /// Similar UI to DayOverviewPage but for Step 2 sub-items.
@@ -66,10 +69,10 @@ class Step2OverviewPage extends StatelessWidget {
                     complete: ProgressService.instance.isStepCompleted('step2_troubling_situation_discussion'),
                     onTap: ProgressService.instance.isStepUnlocked('step2_troubling_situation_discussion')
                         ? () {
-                            // TODO: Navigate to Troubling Situation Discussion when implemented
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Troubling Situation Discussion coming soon'),
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const TroublingSituationDiscussionInstructionPage(),
                               ),
                             );
                           }
@@ -83,10 +86,10 @@ class Step2OverviewPage extends StatelessWidget {
                     complete: ProgressService.instance.isStepCompleted('step2_daily_thinking_modes'),
                     onTap: ProgressService.instance.isStepUnlocked('step2_daily_thinking_modes')
                         ? () {
-                            // TODO: Navigate to Daily Thinking Modes when implemented
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Daily Thinking Modes coming soon'),
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const DailyThinkingModesMap1(),
                               ),
                             );
                           }
@@ -100,10 +103,10 @@ class Step2OverviewPage extends StatelessWidget {
                     complete: ProgressService.instance.isStepCompleted('step2_decision_mapping_discussion'),
                     onTap: ProgressService.instance.isStepUnlocked('step2_decision_mapping_discussion')
                         ? () {
-                            // TODO: Navigate to Decision Mapping Discussion when implemented
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Decision Mapping Discussion coming soon'),
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const DecisionMappingDiscussionInstructionPage(),
                               ),
                             );
                           }
